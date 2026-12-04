@@ -1,9 +1,10 @@
 import type { Project, ProjectTemplate } from '@stackblitz/sdk'
 import type { ProjectInput } from './types'
-import { CHART_HEIGHT, PLEX_FONT_LINKS, toJson } from './shared'
+import { getChartHeight, PLEX_FONT_LINKS, escapeHtml, toJson } from './shared'
 import { runtimeDeps, toolchain } from './versions'
 
-export function getAngularProject({ title, optionSource }: ProjectInput): Project {
+export function getAngularProject({ title, optionSource, height }: ProjectInput): Project {
+  const chartHeight = getChartHeight(height)
   const packageJson = {
     name: 'carbon-echarts-angular-example',
     private: true,
@@ -32,7 +33,7 @@ export function getAngularProject({ title, optionSource }: ProjectInput): Projec
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${title}</title>
+    <title>${escapeHtml(title)}</title>
 ${PLEX_FONT_LINKS}
   </head>
   <body>
@@ -72,7 +73,7 @@ import { option } from './option'
   standalone: true,
   template: \`
     <div #wrap style="position: relative">
-      <div #chart style="height: ${CHART_HEIGHT}px; width: 100%"></div>
+      <div #chart style="height: ${chartHeight}; width: 100%"></div>
     </div>
   \`,
 })

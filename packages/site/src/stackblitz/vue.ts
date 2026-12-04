@@ -1,9 +1,10 @@
 import type { Project, ProjectTemplate } from '@stackblitz/sdk'
 import type { ProjectInput } from './types'
-import { CHART_HEIGHT, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
+import { getChartHeight, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
 import { runtimeDeps, toolchain } from './versions'
 
-export function getVueProject({ title, optionSource }: ProjectInput): Project {
+export function getVueProject({ title, optionSource, height }: ProjectInput): Project {
+  const chartHeight = getChartHeight(height)
   const packageJson = {
     name: 'carbon-echarts-vue-example',
     private: true,
@@ -65,7 +66,7 @@ onBeforeUnmount(() => cleanup?.())
 
 <template>
   <div ref="wrapRef" style="position: relative">
-    <div ref="chartRef" style="height: ${CHART_HEIGHT}px; width: 100%" />
+    <div ref="chartRef" style="height: ${chartHeight}; width: 100%" />
   </div>
 </template>
 `

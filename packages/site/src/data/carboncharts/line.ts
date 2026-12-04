@@ -53,6 +53,25 @@ const lineLongLabelOptions: LineChartOptions = {
   height: '400px',
 }
 
+const lineCustomDomainOptions: LineChartOptions = {
+  title: 'Custom domain (line)',
+  axes: {
+    bottom: {
+      title: '2023 Annual Sales Figures',
+      mapsTo: 'key',
+      scaleType: ScaleTypes.LABELS,
+      domain: ['Qty', 'More', 'Misc'],
+    },
+    left: {
+      domain: [10000, 50000],
+      mapsTo: 'value',
+      title: 'Conversion rate',
+      scaleType: ScaleTypes.LINEAR,
+    },
+  },
+  height: '400px',
+}
+
 const lineSelectedGroupsOptions: LineChartOptions = {
   title: 'Pre-selected groups (line)',
   data: {
@@ -538,6 +557,11 @@ export const lineLongLabelExample: Example = {
   options: lineLongLabelOptions,
   data: lineLongLabelData,
   tags: ['test', 'truncation'],
+}
+export const lineCustomDomainExample: Example = {
+  options: lineCustomDomainOptions,
+  data: lineData,
+  tags: ['test', 'axes'],
 }
 export const lineTimeSeriesExample: Example = {
   options: lineTimeSeriesOptions,

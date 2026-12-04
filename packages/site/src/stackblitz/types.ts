@@ -17,6 +17,8 @@ export interface ProjectInput {
   title: string
   /** Verbatim source of the variant file; it `export`s a single `option`. */
   optionSource: string
+  /** Height of the chart container in the generated project. */
+  height?: string | number
 }
 
 export type ProjectBuilder = (input: ProjectInput) => Project

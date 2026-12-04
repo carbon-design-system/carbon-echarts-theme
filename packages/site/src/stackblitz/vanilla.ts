@@ -1,9 +1,10 @@
 import type { Project, ProjectTemplate } from '@stackblitz/sdk'
 import type { ProjectInput } from './types'
-import { CHART_HEIGHT, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
+import { getChartHeight, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
 import { runtimeDeps, toolchain } from './versions'
 
-export function getVanillaProject({ title, optionSource }: ProjectInput): Project {
+export function getVanillaProject({ title, optionSource, height }: ProjectInput): Project {
+  const chartHeight = getChartHeight(height)
   const packageJson = {
     name: 'carbon-echarts-vanilla-example',
     private: true,
@@ -18,7 +19,7 @@ export function getVanillaProject({ title, optionSource }: ProjectInput): Projec
   }
 
   const bodyHtml = `    <div id="chart-wrap" style="position: relative">
-      <div id="chart" style="height: ${CHART_HEIGHT}px; width: 100%"></div>
+      <div id="chart" style="height: ${chartHeight}; width: 100%"></div>
     </div>`
 
   const mainTs = `import * as echarts from 'echarts'

@@ -1,9 +1,10 @@
 import type { Project, ProjectTemplate } from '@stackblitz/sdk'
 import type { ProjectInput } from './types'
-import { CHART_HEIGHT, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
+import { getChartHeight, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
 import { runtimeDeps, toolchain } from './versions'
 
-export function getSvelteProject({ title, optionSource }: ProjectInput): Project {
+export function getSvelteProject({ title, optionSource, height }: ProjectInput): Project {
+  const chartHeight = getChartHeight(height)
   const packageJson = {
     name: 'carbon-echarts-svelte-example',
     private: true,
@@ -60,7 +61,7 @@ mount(App, { target: document.getElementById('app')! })
 </script>
 
 <div bind:this={wrapEl} style="position: relative">
-  <div bind:this={chartEl} style="height: ${CHART_HEIGHT}px; width: 100%"></div>
+  <div bind:this={chartEl} style="height: ${chartHeight}; width: 100%"></div>
 </div>
 `
 

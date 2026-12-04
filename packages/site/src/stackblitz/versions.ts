@@ -1,6 +1,6 @@
 // Dependency versions for the generated StackBlitz projects.
 //
-// Carbon packages and echarts use `latest` so a project always picks up the newest
+// Carbon packages use `latest` so a project always picks up the newest
 // published theme/toolbar; unreleased changes on `main` are intentionally not reflected.
 // Toolchain versions are pinned to ranges known to work with the generated boilerplate.
 
@@ -9,7 +9,7 @@ export const runtimeDeps = {
   '@carbon/echarts-theme': 'latest',
   '@carbon/echarts-toolbar': 'latest',
   '@carbon/styles': 'latest',
-  echarts: 'latest',
+  echarts: '^6.1.0',
 } as const
 
 export const toolchain = {

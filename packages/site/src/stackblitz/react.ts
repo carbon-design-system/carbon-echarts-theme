@@ -1,11 +1,12 @@
 import type { Project, ProjectTemplate } from '@stackblitz/sdk'
 import type { ProjectInput } from './types'
-import { CHART_HEIGHT, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
+import { getChartHeight, STYLE_IMPORTS, toJson, viteIndexHtml } from './shared'
 import { runtimeDeps, toolchain } from './versions'
 
 export const reactMainFile = 'src/App.tsx'
 
-export function getReactProject({ title, optionSource }: ProjectInput): Project {
+export function getReactProject({ title, optionSource, height }: ProjectInput): Project {
+  const chartHeight = getChartHeight(height)
   const packageJson = {
     name: 'carbon-echarts-react-example',
     private: true,
@@ -72,7 +73,7 @@ export function App() {
 
   return (
     <div ref={wrapRef} style={{ position: 'relative' }}>
-      <div ref={chartRef} style={{ height: ${CHART_HEIGHT}, width: '100%' }} />
+      <div ref={chartRef} style={{ height: '${chartHeight}', width: '100%' }} />
     </div>
   )
 }

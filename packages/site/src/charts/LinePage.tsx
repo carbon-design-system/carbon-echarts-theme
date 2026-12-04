@@ -16,6 +16,7 @@ import {
   lineTimeSeriesExample,
   lineTimeSeriesDenseExample,
   lineDualAxisExample,
+  lineCustomDomainExample,
 } from '../data/carboncharts/line'
 
 export function LinePage() {
@@ -32,18 +33,21 @@ export function LinePage() {
             example="line"
             variant="rainfall"
             extended
+            height="360px"
           />
           <ExampleEmbed
             title="Weekly Stock Price Trends — 5-series smooth + dataZoom slider"
             example="line"
             variant="stock"
             extended
+            height="420px"
           />
           <ExampleEmbed
             title="Channel Traffic — stacked smooth area with gradient fills"
             example="line"
             variant="stacked-area"
             extended
+            height="360px"
           />
           <ExampleEmbed
             title="Server Alert States — step line with area fill"
@@ -62,9 +66,17 @@ export function LinePage() {
             example="line"
             variant="zoom"
             extended
+            height="400px"
           />
 
           {/* ── Carbon Charts parity ────────────────────────────────────────── */}
+          <ExampleEmbed
+            title="Line (custom domain)"
+            example="line"
+            variant="custom-domain"
+            carbonExample={lineCustomDomainExample}
+            chartClass={chartTypes.vanilla}
+          />
           <ExampleEmbed
             title="Line (discrete)"
             example="line"

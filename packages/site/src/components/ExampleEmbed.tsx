@@ -45,6 +45,8 @@ export interface ExampleEmbedProps {
   chartClass?: string
   /** Whether this is an extended chart (no Carbon Charts equivalent) */
   extended?: boolean
+  /** Override height of the chart */
+  height?: string
 }
 
 /**
@@ -58,12 +60,13 @@ export function ExampleEmbed({
   carbonExample,
   chartClass,
   extended,
+  height,
 }: ExampleEmbedProps) {
   const optionCode = React.useMemo(() => resolveOptionCode(example, variant), [example, variant])
   const echartsOption = React.useMemo(() => getEchartsOption(example, variant), [example, variant])
   const stackblitz = React.useMemo(
-    () => (optionCode ? { title, optionSource: optionCode } : undefined),
-    [title, optionCode],
+    () => (optionCode ? { title, optionSource: optionCode, height } : undefined),
+    [title, optionCode, height],
   )
 
   return (
@@ -74,6 +77,7 @@ export function ExampleEmbed({
       carbonExample={carbonExample}
       chartClass={chartClass}
       extended={extended}
+      height={height}
     />
   )
 }

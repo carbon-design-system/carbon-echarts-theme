@@ -195,13 +195,13 @@ export function Compare({
 
       {/* StackBlitz launchers — one runnable project per framework */}
       {stackblitz && (
-        <div className="compare__launchers" role="group" aria-label="Open in StackBlitz">
+        <div className="compare__launchers" role="group" aria-label={`Open ${title} in StackBlitz`}>
           {FRAMEWORKS.filter((fw) => getProject[fw]).map((fw) => (
             <button
               key={fw}
               type="button"
               className="compare__launcher"
-              aria-label={`Open ${FRAMEWORK_LABELS[fw]} example in StackBlitz`}
+              aria-label={`Open ${title} as ${FRAMEWORK_LABELS[fw]} example in StackBlitz (opens in a new tab)`}
               onClick={() => openStackBlitz(fw, stackblitz)}
             >
               <span>{FRAMEWORK_LABELS[fw]}</span>
