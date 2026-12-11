@@ -2,8 +2,8 @@ import React from 'react'
 import { ChartPage } from '../../components/ChartPage'
 import { Compare } from '../../components/Compare'
 import ThemeRiverMdx from '../../content/extended/theme-river.mdx'
-import { createThemeRiverOptions } from '@carbon/echarts-theme/presets'
-import type { ThemeRiverDatum } from '@carbon/echarts-theme/presets'
+import { createThemeRiverOptions } from '@carbon/echarts-theme/echarts'
+import type { ThemeRiverDatum } from '@carbon/echarts-theme/echarts'
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 //
@@ -112,8 +112,8 @@ export function ThemeRiverPage() {
           echartsOption={themeRiverOption}
           extended
           height="420px"
-          optionCode={`import { createThemeRiverOptions } from '@carbon/echarts-theme/presets'
-import type { ThemeRiverDatum } from '@carbon/echarts-theme/presets'
+          optionCode={`import { createThemeRiverOptions } from '@carbon/echarts-theme/echarts'
+import type { ThemeRiverDatum } from '@carbon/echarts-theme/echarts'
 
 const data: ThemeRiverDatum[] = [
   ['2023-01-01', 320, 'Pop'],

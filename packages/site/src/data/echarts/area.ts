@@ -10,12 +10,12 @@
  *  [4] optionsCurved        (natural curve, time series)  → areaNaturalCurve
  *  [5] optionsMultipleBounded (bounded highlights)        → areaBounded
  *  [6] optionsZoomBar       (zoombar)                     → areaZoombar
- *  [7] optionsSkeleton      (skeleton / loading)          → areaSkeleton    [showSkeleton() from @carbon/echarts-theme/skeleton]
+ *  [7] optionsSkeleton      (skeleton / loading)          → areaSkeleton    [showSkeleton() from @carbon/echarts-theme]
  *
  * ECharts limitations (documented, not implemented):
  *  - alwaysShowRulerTooltip: no ECharts equivalent; tooltip.trigger:'axis' shown on hover.
  *  - bounds (min/max bands): ECharts has no native bounded-area band; approximated as stacked.
- *  - Skeleton / loading state: ECharts has no built-in skeleton; use showSkeleton() from @carbon/echarts-theme/skeleton.
+ *  - Skeleton / loading state: ECharts has no built-in skeleton; use showSkeleton() from @carbon/echarts-theme.
  */
 import type { EChartsOption } from 'echarts'
 import {
@@ -23,7 +23,7 @@ import {
   createStackedAreaOptions,
   createBoundedAreaOptions,
   createSparklineOptions,
-} from '@carbon/echarts-theme/presets'
+} from '@carbon/echarts-theme/echarts'
 
 // ── Shared datasets (values match carboncharts/area.ts exactly) ───────────────
 
@@ -193,7 +193,7 @@ export const areaZoombar: EChartsOption = createBoundedAreaOptions(boundedData, 
 /**
  * [7] Skeleton / loading state.
  * The chart option is empty — the skeleton overlay is provided separately via
- * showSkeleton() from '@carbon/echarts-theme/skeleton', which is the ECharts
+ * showSkeleton() from '@carbon/echarts-theme', which is the ECharts
  * equivalent of Carbon Charts' `data: { loading: true }`.
  */
 export const areaSkeleton: EChartsOption = {}

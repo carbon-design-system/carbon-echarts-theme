@@ -1,5 +1,5 @@
 import type { EChartsOption } from 'echarts'
-import { createLineOptions } from '@carbon/echarts-theme/presets'
+import { createLineOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 'Qty', value: 34200 },

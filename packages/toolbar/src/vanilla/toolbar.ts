@@ -1,4 +1,4 @@
-import type { EChartsType } from 'echarts'
+import { toChartSource, type ChartSourceInput, type EChartsLike } from '../core/source'
 import {
   enterFullscreen,
   exitFullscreen,
@@ -24,18 +24,19 @@ export interface ChartToolbarOptions {
  * the DOM element passed to `echarts.init`. Pass it directly from your echarts
  * import so autoToolbar never needs to import echarts itself.
  */
-export type GetInstanceByDom = (el: HTMLElement) => EChartsType | undefined
+export type GetInstanceByDom = (el: HTMLElement) => EChartsLike | undefined
 
 export interface ChartToolbarHandle {
   /** Remove the toolbar and all event listeners from the DOM. */
   destroy(): void
-  /** Re-render the toolbar (e.g. after chartInstance changes). */
-  update(instance: EChartsType | null): void
+  /** Re-render the toolbar (e.g. after the chart instance/source changes). */
+  update(instance: ChartSourceInput | null): void
 }
 
 /**
- * Mounts a Carbon-styled toolbar onto `container` for the given ECharts instance.
- * Returns a handle — call destroy() on cleanup.
+ * Mounts a Carbon-styled toolbar onto `container` for the given chart.
+ * Accepts an ECharts instance, or a `ChartSource` for any other library
+ * (see `createSvgChartSource`). Returns a handle — call destroy() on cleanup.
  *
  * @example
  * const toolbar = createChartToolbar(wrapperEl, chartInstance, { title: 'My Chart' })
@@ -44,7 +45,7 @@ export interface ChartToolbarHandle {
  */
 export function createChartToolbar(
   container: HTMLElement,
-  instance: EChartsType | null,
+  instance: ChartSourceInput | null,
   options: ChartToolbarOptions = {},
 ): ChartToolbarHandle {
   const title = options.title ?? 'chart'
@@ -71,7 +72,7 @@ export function createChartToolbar(
     }
     destroyModal = createTableModal({
       title,
-      instance: currentInstance,
+      instance: toChartSource(currentInstance, container),
       onClose: () => {
         destroyModal?.()
         destroyModal = null
@@ -116,19 +117,19 @@ export function createChartToolbar(
     {
       label: 'Export to CSV',
       action: () => {
-        if (currentInstance) downloadCSV(currentInstance, title)
+        if (currentInstance) downloadCSV(toChartSource(currentInstance, container), title)
       },
     },
     {
       label: 'Export to PNG',
       action: () => {
-        if (currentInstance) exportImage(currentInstance, title, 'png')
+        if (currentInstance) exportImage(toChartSource(currentInstance, container), title, 'png')
       },
     },
     {
       label: 'Export to JPG',
       action: () => {
-        if (currentInstance) exportImage(currentInstance, title, 'jpg')
+        if (currentInstance) exportImage(toChartSource(currentInstance, container), title, 'jpg')
       },
     },
   ]
@@ -199,7 +200,7 @@ export function createChartToolbar(
       document.body.removeEventListener('click', bodyClickHandler)
       toolbar.remove()
     },
-    update(newInstance: EChartsType | null) {
+    update(newInstance: ChartSourceInput | null) {
       currentInstance = newInstance
       tableBtn.disabled = !newInstance
       overflowBtn.disabled = !newInstance
@@ -253,7 +254,7 @@ export function autoToolbar(
   // ECharts stores the instance on the canvas/SVG child element it creates
   // inside the container. If init() was called before autoToolbar(), it will
   // already be there.
-  function tryResolve(): EChartsType | undefined {
+  function tryResolve(): EChartsLike | undefined {
     // The chart root element ECharts creates is a direct child with a canvas or
     // svg inside; getInstanceByDom accepts that child element.
     const child =

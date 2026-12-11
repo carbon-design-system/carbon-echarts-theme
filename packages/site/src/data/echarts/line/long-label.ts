@@ -1,5 +1,5 @@
 import type { EChartsOption } from 'echarts'
-import { createLineOptions } from '@carbon/echarts-theme/presets'
+import { createLineOptions } from '@carbon/echarts-theme/echarts'
 
 const HEX = '347FEDE2F7403759069E5F84B65B49D2467D8914B5184738699259AA310EB0F9'
 

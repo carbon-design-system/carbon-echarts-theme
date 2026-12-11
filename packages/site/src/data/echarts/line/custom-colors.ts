@@ -1,6 +1,6 @@
 import type { EChartsOption } from 'echarts'
 import { magenta70, cyan70, purple60, gray30 } from '@carbon/colors'
-import { createLineOptions } from '@carbon/echarts-theme/presets'
+import { createLineOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 'Qty', value: 34200 },

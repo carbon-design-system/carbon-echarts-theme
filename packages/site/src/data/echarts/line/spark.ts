@@ -1,5 +1,5 @@
 import type { EChartsOption } from 'echarts'
-import { pickColors } from '@carbon/echarts-theme/presets'
+import { pickColors } from '@carbon/echarts-theme/echarts'
 
 const [C1] = pickColors(1)
 

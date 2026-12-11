@@ -35,7 +35,7 @@ const titles = [
 ]
 
 const codeSamples = [
-  `import { createHistogramOptions } from '@carbon/echarts-theme/presets'
+  `import { createHistogramOptions } from '@carbon/echarts-theme/echarts'
 
 // Age dataset — each entry is a single numeric observation value
 const data = [
@@ -50,7 +50,7 @@ const option = createHistogramOptions(data, {
   yAxisLabel: 'No. of participants',
 })`,
 
-  `import { createHistogramOptions } from '@carbon/echarts-theme/presets'
+  `import { createHistogramOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [{ group: 'Dataset 1', value: 20 }, /* ... */]
 
@@ -61,7 +61,7 @@ const option = createHistogramOptions(data, {
 })
 // Note: Carbon Charts alwaysShowRulerTooltip — ECharts tooltip on hover only`,
 
-  `import { createHistogramOptions } from '@carbon/echarts-theme/presets'
+  `import { createHistogramOptions } from '@carbon/echarts-theme/echarts'
 
 // US$ millions dataset
 const data = [
@@ -75,7 +75,7 @@ const option = createHistogramOptions(data, {
   yAxisLabel: 'No. of transactions',
 })`,
 
-  `import { createHistogramOptions } from '@carbon/echarts-theme/presets'
+  `import { createHistogramOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [{ group: 'Dataset 1', value: 20 }, /* ... */]
 

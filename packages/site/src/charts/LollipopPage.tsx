@@ -21,7 +21,7 @@ const echartsOptions = [
 const titles = ['Lollipop (discrete)', 'Lollipop (horizontal)']
 
 const codeSamples = [
-  `import { createLollipopOptions } from '@carbon/echarts-theme/presets'
+  `import { createLollipopOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', value: 65000 },
@@ -32,7 +32,7 @@ const data = [
 
 const option = createLollipopOptions(data)`,
 
-  `import { createLollipopOptions } from '@carbon/echarts-theme/presets'
+  `import { createLollipopOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', value: 65000 },

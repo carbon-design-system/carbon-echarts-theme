@@ -4,7 +4,7 @@ import { Compare } from '../components/Compare'
 import NetworkMdx from '../content/network.mdx'
 import { networkBasic, networkCircular, nodes, links } from '../data/echarts/network'
 
-const networkForceCode = `import { createNetworkOptions } from '@carbon/echarts-theme/presets'
+const networkForceCode = `import { createNetworkOptions } from '@carbon/echarts-theme/echarts'
 
 const nodes = [
   { id: 'node1', name: 'Node 1', value: 10 },
@@ -17,7 +17,7 @@ const links = [
 
 const option = createNetworkOptions(nodes, links, { layout: 'force' })`
 
-const networkCircularCode = `import { createNetworkOptions } from '@carbon/echarts-theme/presets'
+const networkCircularCode = `import { createNetworkOptions } from '@carbon/echarts-theme/echarts'
 
 const nodes = [/* ... */]
 const links = [/* ... */]

@@ -5,7 +5,7 @@
  */
 import type { EChartsOption } from 'echarts'
 import { gray60, white, black } from '@carbon/colors'
-import { createDonutOptions, createPieOptions, pickColors } from '@carbon/echarts-theme/presets'
+import { createDonutOptions, createPieOptions, pickColors } from '@carbon/echarts-theme/echarts'
 
 // ── Shared data — mirrors carboncharts/pie.ts exactly ────────────────────────
 

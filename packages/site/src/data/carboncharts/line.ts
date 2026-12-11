@@ -285,7 +285,7 @@ const lineTimeSeriesFrenchLocale: LineChartOptions = {
   },
 }
 
-const lineData: ChartTabularData = [
+export const lineData: ChartTabularData = [
   { group: 'Dataset 1', key: 'Qty', value: 34200 },
   { group: 'Dataset 1', key: 'More', value: 23500 },
   { group: 'Dataset 1', key: 'Sold', value: 53100 },
@@ -308,7 +308,7 @@ const lineData: ChartTabularData = [
   { group: 'Dataset 4', key: 'Misc', value: 3000, audienceSize: 10 },
 ]
 
-const lineLongLabelData: ChartTabularData = [
+export const lineLongLabelData: ChartTabularData = [
   { group: 'Dataset 1', key: 'Qty', value: 34200 },
   { group: 'Dataset 1', key: 'More', value: 23500 },
   { group: 'Dataset 1', key: 'Sold', value: 53100 },
@@ -353,7 +353,7 @@ const lineLongLabelData: ChartTabularData = [
   },
 ]
 
-const lineSelectedGroupsData: ChartTabularData = [
+export const lineSelectedGroupsData: ChartTabularData = [
   { group: 'Dataset 1', key: 'Qty', value: 34200 },
   { group: 'Dataset 1', key: 'More', value: 23500 },
   { group: 'Dataset 1', key: 'Sold', value: 53100 },
@@ -399,7 +399,7 @@ export const lineTimeSeriesData: ChartTabularData = [
   { group: 'Dataset 4', date: '2023-01-19', value: null },
 ]
 
-const lineTimeSeriesDenseData: ChartTabularData = [
+export const lineTimeSeriesDenseData: ChartTabularData = [
   { group: 'Dataset 1', date: '2023-01-01T00:00:00.000Z', value: -10000 },
   { group: 'Dataset 1', date: '2023-01-01T05:00:00.000Z', value: -12000 },
   { group: 'Dataset 1', date: '2023-01-01T10:00:00.000Z', value: -14000 },
@@ -442,7 +442,7 @@ const lineTimeSeriesDenseData: ChartTabularData = [
   { group: 'Dataset 2', date: '2023-01-15T18:00:00.000Z', value: 30000 },
 ]
 
-const lineTimeSeriesFrenchLocaleData: ChartTabularData = [
+export const lineTimeSeriesFrenchLocaleData: ChartTabularData = [
   {
     group: 'Dataset 1',
     date: '2023-10-01',
@@ -480,7 +480,7 @@ const lineTimeSeriesFrenchLocaleData: ChartTabularData = [
   },
 ]
 
-const lineTimeSeriesDataRotatedTicks: ChartTabularData = [
+export const lineTimeSeriesDataRotatedTicks: ChartTabularData = [
   { group: 'Dataset 1', date: '2023-12-30', value: 32100 },
   { group: 'Dataset 1', date: '2023-12-31', value: 23500 },
   { group: 'Dataset 1', date: '2024-01-01', value: 53100 },
@@ -488,7 +488,7 @@ const lineTimeSeriesDataRotatedTicks: ChartTabularData = [
   { group: 'Dataset 1', date: '2024-01-03', value: 12300 },
 ]
 
-const lineLogAxisData: ChartTabularData = [
+export const lineLogAxisData: ChartTabularData = [
   { group: 'Dataset 1', date: '2023-12-30', value: 300100 },
   { group: 'Dataset 1', date: '2023-12-31', value: 235000 },
   { group: 'Dataset 1', date: '2024-01-01', value: 153100 },

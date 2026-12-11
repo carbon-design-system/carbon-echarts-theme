@@ -3,7 +3,7 @@
  * Carbon lollipop data: key=category, value=count.
  */
 import type { EChartsOption } from 'echarts'
-import { createLollipopOptions } from '@carbon/echarts-theme/presets'
+import { createLollipopOptions } from '@carbon/echarts-theme/echarts'
 
 export const data = [
   { group: 'Dataset 1', key: 'Qty', value: 34200 },

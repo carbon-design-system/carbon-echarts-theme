@@ -6,8 +6,8 @@
  * to createComboOptions so that groupByGroup() can read all values uniformly.
  */
 import type { EChartsOption } from 'echarts'
-import { createComboOptions } from '@carbon/echarts-theme/presets'
-import type { ChartTabularData } from '@carbon/echarts-theme/presets'
+import { createComboOptions } from '@carbon/echarts-theme/echarts'
+import type { ChartTabularData } from '@carbon/echarts-theme/echarts'
 
 // ── Helper: normalise Carbon combo data ───────────────────────────────────────
 // Carbon stores temperature readings in a `temp` field.  The transform reads

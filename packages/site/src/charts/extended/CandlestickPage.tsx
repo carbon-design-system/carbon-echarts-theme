@@ -2,8 +2,8 @@ import React from 'react'
 import { ChartPage } from '../../components/ChartPage'
 import { Compare } from '../../components/Compare'
 import CandlestickMdx from '../../content/extended/candlestick.mdx'
-import { createCandlestickOptions } from '@carbon/echarts-theme/presets'
-import type { OhlcTuple } from '@carbon/echarts-theme/presets'
+import { createCandlestickOptions } from '@carbon/echarts-theme/echarts'
+import type { OhlcTuple } from '@carbon/echarts-theme/echarts'
 import { useTheme } from '../../components/ThemeContext'
 
 // ── Shared data generation helpers ───────────────────────────────────────────
@@ -154,8 +154,8 @@ export function CandlestickPage() {
             echartsOption={stockOption}
             extended
             height="520px"
-            optionCode={`import { createCandlestickOptions } from '@carbon/echarts-theme/presets'
-import type { OhlcTuple } from '@carbon/echarts-theme/presets'
+            optionCode={`import { createCandlestickOptions } from '@carbon/echarts-theme/echarts'
+import type { OhlcTuple } from '@carbon/echarts-theme/echarts'
 
 // dates: string[]           e.g. ['2023-01-03', '2023-01-04', ...]
 // ohlc:  OhlcTuple[]        e.g. [[148.5, 150.2, 147.1, 151.3], ...]
@@ -178,8 +178,8 @@ const option = createCandlestickOptions(dates, ohlc, {
             echartsOption={largeOption}
             extended
             height="380px"
-            optionCode={`import { createCandlestickOptions } from '@carbon/echarts-theme/presets'
-import type { OhlcTuple } from '@carbon/echarts-theme/presets'
+            optionCode={`import { createCandlestickOptions } from '@carbon/echarts-theme/echarts'
+import type { OhlcTuple } from '@carbon/echarts-theme/echarts'
 
 // 500-bar dataset — dataZoom starts at 80% to show most recent ~100 bars
 const option = createCandlestickOptions(dates, ohlc, {
@@ -197,8 +197,8 @@ const option = createCandlestickOptions(dates, ohlc, {
             echartsOption={shOption}
             extended
             height="520px"
-            optionCode={`import { createCandlestickOptions } from '@carbon/echarts-theme/presets'
-import type { OhlcTuple } from '@carbon/echarts-theme/presets'
+            optionCode={`import { createCandlestickOptions } from '@carbon/echarts-theme/echarts'
+import type { OhlcTuple } from '@carbon/echarts-theme/echarts'
 
 // Four MA periods — colors assigned automatically from Carbon's N-color palette
 const option = createCandlestickOptions(dates, ohlc, {

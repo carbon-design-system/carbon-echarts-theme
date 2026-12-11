@@ -28,6 +28,8 @@ Architectural Decision Records — why key choices were made.
 | [0006](./adr/0006-netlify-deployment.md)                  | Netlify for showcase site deployment                        |
 | [0007](./adr/0007-codemods-co-located.md)                 | Codemods co-located in this repository                      |
 | [0008](./adr/0008-toolbar-separate-package.md)            | Toolbar as a separate published package                     |
+| [0009](./adr/0009-generated-stackblitz-examples.md)       | Generated StackBlitz examples instead of inline code tabs   |
+| [0010](./adr/0010-engine-neutral-architecture.md)         | Engine-neutral charting architecture (ECharts and Semiotic) |
 
 ---
 

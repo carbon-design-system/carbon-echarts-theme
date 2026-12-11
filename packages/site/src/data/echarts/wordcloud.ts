@@ -3,7 +3,7 @@
  * Requires `import 'echarts-wordcloud'` as a side effect before rendering.
  */
 import type { EChartsOption } from 'echarts'
-import { createWordCloudOptions } from '@carbon/echarts-theme/presets'
+import { createWordCloudOptions } from '@carbon/echarts-theme/echarts'
 
 export const wordData = [
   { name: 'JavaScript', value: 1000 },

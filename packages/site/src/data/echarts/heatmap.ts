@@ -12,7 +12,7 @@
  *  [5] axis order option
  */
 import type { EChartsOption } from 'echarts'
-import { createHeatmapOptions } from '@carbon/echarts-theme/presets'
+import { createHeatmapOptions } from '@carbon/echarts-theme/echarts'
 import { sequentialTeal, divergingRedCyan } from '@carbon/echarts-theme'
 
 // Matches carboncharts/heatmap.ts `heatmapData` (letters A-J × months Jan-Dec)

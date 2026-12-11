@@ -17,7 +17,7 @@ const echartsOptions = [
 const titles = ['Tree (dendrogram)', 'Tree (top-bottom)']
 
 const codeSamples = [
-  `import { createTreeOptionsFromTabular } from '@carbon/echarts-theme/presets'
+  `import { createTreeOptionsFromTabular } from '@carbon/echarts-theme/echarts'
 
 // Flare hierarchy — same dataset as Carbon Charts tree examples
 const data = [
@@ -30,7 +30,7 @@ const data = [
 
 const option = createTreeOptionsFromTabular(data, { initialDepth: 2 })`,
 
-  `import { createTreeOptionsFromTabular } from '@carbon/echarts-theme/presets'
+  `import { createTreeOptionsFromTabular } from '@carbon/echarts-theme/echarts'
 
 const data = [/* same flare hierarchy */]
 

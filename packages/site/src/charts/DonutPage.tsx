@@ -14,7 +14,7 @@ const titles = ['Donut', 'Donut (centered)', 'Donut (value maps to count)']
 const echartsOptions = [donut, donutCentered, donutValueMapsTo]
 
 const codeSamples = [
-  `import { createDonutOptions } from '@carbon/echarts-theme/presets'
+  `import { createDonutOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: '2V2N 9KYPM version 1', value: 20000 },
@@ -27,7 +27,7 @@ const data = [
 
 const option = createDonutOptions(data, { centerLabel: 'Browsers' })`,
 
-  `import { createDonutOptions } from '@carbon/echarts-theme/presets'
+  `import { createDonutOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: '2V2N 9KYPM version 1', value: 20000 },
@@ -43,7 +43,7 @@ const option = createDonutOptions(data, {
   alignment: 'center',
 })`,
 
-  `import { createDonutOptions } from '@carbon/echarts-theme/presets'
+  `import { createDonutOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: '2V2N 9KYPM version 1', value: 0, count: 28000 },

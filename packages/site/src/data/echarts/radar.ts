@@ -10,8 +10,8 @@
  *  [4] Radar (custom max)     — radarWithCustomMaxScore: product/feature/score, maxValue:100
  */
 import type { EChartsOption } from 'echarts'
-import { createRadarOptions } from '@carbon/echarts-theme/presets'
-import type { ChartTabularData } from '@carbon/echarts-theme/presets'
+import { createRadarOptions } from '@carbon/echarts-theme/echarts'
+import type { ChartTabularData } from '@carbon/echarts-theme/echarts'
 
 // ── Slot [0] and [1] — standard product × feature data ───────────────────────
 // Matches carboncharts/radar.ts radarData (product/feature/score fields)

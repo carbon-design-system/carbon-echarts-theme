@@ -10,7 +10,7 @@ import {
   wordData,
 } from '../data/echarts/wordcloud'
 
-const circleCode = `import { createWordCloudOptions } from '@carbon/echarts-theme/presets'
+const circleCode = `import { createWordCloudOptions } from '@carbon/echarts-theme/echarts'
 
 const words = [
   { name: 'Carbon', value: 100 },
@@ -20,13 +20,13 @@ const words = [
 
 const option = createWordCloudOptions(words, { shape: 'circle' })`
 
-const diamondCode = `import { createWordCloudOptions } from '@carbon/echarts-theme/presets'
+const diamondCode = `import { createWordCloudOptions } from '@carbon/echarts-theme/echarts'
 
 const words = [{ name: 'Carbon', value: 100 }, /* ... */]
 
 const option = createWordCloudOptions(words, { shape: 'diamond' })`
 
-const basicCode = `import { createWordCloudOptions } from '@carbon/echarts-theme/presets'
+const basicCode = `import { createWordCloudOptions } from '@carbon/echarts-theme/echarts'
 
 const words = [{ name: 'Carbon', value: 100 }, /* ... */]
 

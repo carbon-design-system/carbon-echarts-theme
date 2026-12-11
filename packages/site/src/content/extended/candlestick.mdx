@@ -14,7 +14,7 @@ Candlestick charts display the open, high, low, and close (OHLC) values of a fin
 
 ## Preset: `createCandlestickOptions`
 
-Use `createCandlestickOptions(dates, ohlc, options?)` from `@carbon/echarts-theme/presets` to build a fully themed option object. The preset handles:
+Use `createCandlestickOptions(dates, ohlc, options?)` from `@carbon/echarts-theme/echarts` to build a fully themed option object. The preset handles:
 
 - Carbon alert-palette candle colors (green60 for rising, red60 for falling)
 - Optional MA line overlays — pass any number of periods via `maPeriods`
@@ -24,8 +24,8 @@ Use `createCandlestickOptions(dates, ohlc, options?)` from `@carbon/echarts-them
 All MA line colors are drawn from Carbon's N-color categorical palette via `pickColors` — no hex strings required.
 
 ```ts
-import { createCandlestickOptions } from '@carbon/echarts-theme/presets'
-import type { OhlcTuple } from '@carbon/echarts-theme/presets'
+import { createCandlestickOptions } from '@carbon/echarts-theme/echarts'
+import type { OhlcTuple } from '@carbon/echarts-theme/echarts'
 
 const dates: string[] = ['2024-01-02', '2024-01-03', ...]
 const ohlc: OhlcTuple[] = [

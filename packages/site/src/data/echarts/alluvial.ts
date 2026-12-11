@@ -3,8 +3,8 @@
  * Data mirrors packages/site/src/data/carboncharts/alluvial.ts exactly.
  */
 import type { EChartsOption } from 'echarts'
-import { createAlluvialOptions } from '@carbon/echarts-theme/presets'
-import type { AlluvialDatum } from '@carbon/echarts-theme/presets'
+import { createAlluvialOptions } from '@carbon/echarts-theme/echarts'
+import type { AlluvialDatum } from '@carbon/echarts-theme/echarts'
 import {
   red60,
   yellow50,

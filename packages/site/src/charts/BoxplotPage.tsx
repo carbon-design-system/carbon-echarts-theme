@@ -17,7 +17,7 @@ const echartsOptions = [
 const titles = ['Horizontal box plot', 'Vertical box plot']
 
 const codeSamples = [
-  `import { createBoxplotOptions } from '@carbon/echarts-theme/presets'
+  `import { createBoxplotOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Q1', key: 'Dataset 1', value: 34 },
@@ -27,7 +27,7 @@ const data = [
 
 const option = createBoxplotOptions(data, { horizontal: true })`,
 
-  `import { createBoxplotOptions } from '@carbon/echarts-theme/presets'
+  `import { createBoxplotOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Q1', key: 'Dataset 1', value: 34 },

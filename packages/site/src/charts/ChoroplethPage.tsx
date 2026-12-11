@@ -2,7 +2,7 @@ import React from 'react'
 import * as echarts from 'echarts'
 import { feature } from 'topojson-client'
 import { blue60, red20, gray50 } from '@carbon/colors'
-import { createChoroplethOptions } from '@carbon/echarts-theme/presets'
+import { createChoroplethOptions } from '@carbon/echarts-theme/echarts'
 import { ChartPage } from '../components/ChartPage'
 import { Compare } from '../components/Compare'
 import ChoroplethMdx from '../content/choropleth.mdx'
@@ -46,7 +46,7 @@ const customColorsOption = createChoroplethOptions(echartsGeoData, {
 
 const codeGeoData = `import * as echarts from 'echarts'
 import { feature } from 'topojson-client'
-import { createChoroplethOptions } from '@carbon/echarts-theme/presets'
+import { createChoroplethOptions } from '@carbon/echarts-theme/echarts'
 import worldTopoJson from './world-110m.json'
 
 // Convert TopoJSON → GeoJSON and register the map (do this once at app startup)
@@ -66,7 +66,7 @@ const data = [
 
 const codeMissingData = `import * as echarts from 'echarts'
 import { feature } from 'topojson-client'
-import { createChoroplethOptions } from '@carbon/echarts-theme/presets'
+import { createChoroplethOptions } from '@carbon/echarts-theme/echarts'
 import worldTopoJson from './world-110m.json'
 
 const worldGeoJson = feature(worldTopoJson, worldTopoJson.objects.countries)
@@ -77,7 +77,7 @@ const option = createChoroplethOptions(partialData, { pairing: 1 })`
 
 const codeCustomColors = `import * as echarts from 'echarts'
 import { feature } from 'topojson-client'
-import { createChoroplethOptions } from '@carbon/echarts-theme/presets'
+import { createChoroplethOptions } from '@carbon/echarts-theme/echarts'
 import worldTopoJson from './world-110m.json'
 
 const worldGeoJson = feature(worldTopoJson, worldTopoJson.objects.countries)

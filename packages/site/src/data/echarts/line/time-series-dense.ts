@@ -1,5 +1,5 @@
 import type { EChartsOption } from 'echarts'
-import { createTimeSeriesLineOptions } from '@carbon/echarts-theme/presets'
+import { createTimeSeriesLineOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01T00:00:00.000Z', value: -10000 },

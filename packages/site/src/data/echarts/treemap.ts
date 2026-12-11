@@ -4,7 +4,7 @@
  */
 import type { EChartsOption } from 'echarts'
 import { teal30, teal40, teal50, teal60, teal70, teal80 } from '@carbon/colors'
-import { createTreemapOptions } from '@carbon/echarts-theme/presets'
+import { createTreemapOptions } from '@carbon/echarts-theme/echarts'
 
 // ── Flat format for slot [0] — same hierarchy expressed as group/key rows ────
 export const flatData = [

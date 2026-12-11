@@ -9,7 +9,7 @@
  *  [4] Scatter (always ruler)     — employees/sales again
  */
 import type { EChartsOption } from 'echarts'
-import { createScatterOptions } from '@carbon/echarts-theme/presets'
+import { createScatterOptions } from '@carbon/echarts-theme/echarts'
 
 // [0] & [4] Linear scatter: employees vs sales
 // Carbon's doubleLinearScatterData uses employees→key, sales→value

@@ -40,7 +40,7 @@ const titles = [
 ]
 
 const codeSamples = [
-  `import { createBubbleOptions } from '@carbon/echarts-theme/presets'
+  `import { createBubbleOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 10000, value: 38000, surplus: 1000 },
@@ -49,7 +49,7 @@ const data = [
 
 const option = createBubbleOptions(data)`,
 
-  `import { createBubbleOptions } from '@carbon/echarts-theme/presets'
+  `import { createBubbleOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000, surplus: 200 },
@@ -59,7 +59,7 @@ const data = [
 const option = createBubbleOptions(data, { timeSeries: true })
 // Note: alwaysShowRulerTooltip — ECharts: tooltip on hover only`,
 
-  `import { createBubbleOptions } from '@carbon/echarts-theme/presets'
+  `import { createBubbleOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000, surplus: 200 },
@@ -68,7 +68,7 @@ const data = [
 
 const option = createBubbleOptions(data, { timeSeries: true })`,
 
-  `import { createBubbleOptions } from '@carbon/echarts-theme/presets'
+  `import { createBubbleOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 'Qty', value: 34200, surplus: 1000 },
@@ -77,7 +77,7 @@ const data = [
 
 const option = createBubbleOptions(data)`,
 
-  `import { createBubbleOptions } from '@carbon/echarts-theme/presets'
+  `import { createBubbleOptions } from '@carbon/echarts-theme/echarts'
 
 // dualDiscrete: separate axes for problem (x) and product (y)
 const data = [
