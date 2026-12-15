@@ -28,6 +28,7 @@ Architectural Decision Records — why key choices were made.
 | [0006](./adr/0006-netlify-deployment.md)                  | Netlify for showcase site deployment                        |
 | [0007](./adr/0007-codemods-co-located.md)                 | Codemods co-located in this repository                      |
 | [0008](./adr/0008-toolbar-separate-package.md)            | Toolbar as a separate published package                     |
+| [0009](./adr/0009-engine-neutral-theme-and-toolbar.md)    | Engine-neutral theme and toolbar; ECharts and Semiotic      |
 
 ---
 
@@ -35,13 +36,18 @@ Architectural Decision Records — why key choices were made.
 
 Current status and outstanding work.
 
-| Doc                                                | Contents                                                             |
-| -------------------------------------------------- | -------------------------------------------------------------------- |
-| [`plan/current-state.md`](./plan/current-state.md) | What is complete, what is incomplete — point-in-time snapshot        |
-| [`plan/roadmap.md`](./plan/roadmap.md)             | Prioritised work queue, code quality work streams, known limitations |
+| Doc                                                                                | Contents                                                                                       |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`plan/v12-direction-decision.md`](./plan/v12-direction-decision.md)               | **Start here.** v12 engine strategy: decisions requested, code status, comparison, phased plan |
+| [`plan/engine-neutral-proposal.md`](./plan/engine-neutral-proposal.md)             | Benefits, costs, naming options for the neutral packages                                       |
+| [`plan/engine-neutral-implementation.md`](./plan/engine-neutral-implementation.md) | Target layout, preset learnings, work list                                                     |
+| [`plan/semiotic-single-engine-study.md`](./plan/semiotic-single-engine-study.md)   | Chart coverage, theme comparison, bundle sizes (Semiotic 3.13.3)                               |
+| [`plan/semiotic-upstream-gaps.md`](./plan/semiotic-upstream-gaps.md)               | Upstream asks for the Semiotic team                                                            |
+| [`plan/current-state.md`](./plan/current-state.md)                                 | What is complete, what is incomplete — point-in-time snapshot (June 2025, ECharts only)        |
+| [`plan/roadmap.md`](./plan/roadmap.md)                                             | Prioritised work queue, code quality work streams, known limitations                           |
 
 ---
 
 ## Legacy
 
-`docs/legacy/` contains the original numbered phase documents from initial planning. These are retained for historical reference; the architecture and plan docs above supersede them.
+`docs/legacy/` contains the original numbered phase documents from initial planning. These are retained for historical reference; the architecture and plan docs above supersede them. `docs/legacy/v12-direction/` holds the earlier v12 decision drafts and the Semiotic position brief, superseded by `plan/v12-direction-decision.md`.
