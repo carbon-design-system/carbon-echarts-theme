@@ -25,105 +25,15 @@ import {
   createSparklineOptions,
 } from '@carbon/echarts-theme/presets'
 
-// ── Shared datasets (values match carboncharts/area.ts exactly) ───────────────
+import {
+  areaTimeSeriesData as timeSeriesData,
+  areaDiscreteData as discreteData,
+  areaCurvedData as curvedData,
+  areaBoundedData as boundedData,
+  areaSparkLineData as sparkLineData,
+} from '../datasets/area'
 
-/** `data` — 3 groups, ISO date-keyed time series */
-export const timeSeriesData = [
-  { group: 'Dataset 1', date: '2023-01-01', value: 0 },
-  { group: 'Dataset 1', date: '2023-01-06', value: 57312 },
-  { group: 'Dataset 1', date: '2023-01-08', value: 21432 },
-  { group: 'Dataset 1', date: '2023-01-15', value: 70323 },
-  { group: 'Dataset 1', date: '2023-01-19', value: 21300 },
-  { group: 'Dataset 2', date: '2023-01-01', value: 50000 },
-  { group: 'Dataset 2', date: '2023-01-05', value: 15000 },
-  { group: 'Dataset 2', date: '2023-01-08', value: 20000 },
-  { group: 'Dataset 2', date: '2023-01-13', value: 39213 },
-  { group: 'Dataset 2', date: '2023-01-19', value: 61213 },
-  { group: 'Dataset 3', date: '2023-01-02', value: 10 },
-  { group: 'Dataset 3', date: '2023-01-06', value: 37312 },
-  { group: 'Dataset 3', date: '2023-01-08', value: 51432 },
-  { group: 'Dataset 3', date: '2023-01-13', value: 40323 },
-  { group: 'Dataset 3', date: '2023-01-19', value: 31300 },
-]
-
-/** `dataDiscrete` — 3 groups, label-keyed (a/b/c/d/e) */
-export const discreteData = [
-  { group: 'Dataset 1', value: 10000, key: 'a' },
-  { group: 'Dataset 1', value: 65000, key: 'b' },
-  { group: 'Dataset 1', value: 10000, key: 'c' },
-  { group: 'Dataset 1', value: 49213, key: 'd' },
-  { group: 'Dataset 1', value: 51213, key: 'e' },
-  { group: 'Dataset 2', value: 20000, key: 'a' },
-  { group: 'Dataset 2', value: 25000, key: 'b' },
-  { group: 'Dataset 2', value: 60000, key: 'c' },
-  { group: 'Dataset 2', value: 30213, key: 'd' },
-  { group: 'Dataset 2', value: 55213, key: 'e' },
-  { group: 'Dataset 3', value: 30000, key: 'a' },
-  { group: 'Dataset 3', value: 20000, key: 'b' },
-  { group: 'Dataset 3', value: 40000, key: 'c' },
-  { group: 'Dataset 3', value: 60213, key: 'd' },
-  { group: 'Dataset 3', value: 25213, key: 'e' },
-]
-
-/** `dataCurved` — 2 groups, time-keyed, negative values */
-export const curvedData = [
-  { group: 'Dataset 1', date: '2023-01-01', value: 0 },
-  { group: 'Dataset 1', date: '2023-01-06', value: -37312 },
-  { group: 'Dataset 1', date: '2023-01-08', value: -22392 },
-  { group: 'Dataset 1', date: '2023-01-15', value: -52576 },
-  { group: 'Dataset 1', date: '2023-01-19', value: 20135 },
-  { group: 'Dataset 2', date: '2023-01-01', value: 47263 },
-  { group: 'Dataset 2', date: '2023-01-05', value: 14178 },
-  { group: 'Dataset 2', date: '2023-01-08', value: 23094 },
-  { group: 'Dataset 2', date: '2023-01-13', value: 45281 },
-  { group: 'Dataset 2', date: '2023-01-19', value: -63954 },
-]
-
-/**
- * `dataBounded` — 1 group with value/min/max fields matching Carbon Charts exactly.
- * ECharts has no native bounded-area band; approximated via createBoundedAreaOptions.
- */
-export const boundedData = [
-  { group: 'Dataset 1', date: '2023-01-01', value: 47263, min: 40000, max: 50000 },
-  { group: 'Dataset 1', date: '2023-01-05', value: 14178, min: 10000, max: 20000 },
-  { group: 'Dataset 1', date: '2023-01-08', value: 23094, min: 10000, max: 25000 },
-  { group: 'Dataset 1', date: '2023-01-13', value: 45281, min: 42000, max: 50000 },
-  { group: 'Dataset 1', date: '2023-01-19', value: -63954, min: -70000, max: -10000 },
-]
-
-/** `sparkLineData` — single group, ISO timestamps (minute-resolution), matches Carbon Charts */
-export const sparkLineData = [
-  { group: 'Dataset 1', date: '2019-05-21T19:21:00.000Z', value: 2 },
-  { group: 'Dataset 1', date: '2019-05-21T19:22:00.000Z', value: 3 },
-  { group: 'Dataset 1', date: '2019-05-21T19:23:00.000Z', value: 5 },
-  { group: 'Dataset 1', date: '2019-05-21T19:24:00.000Z', value: 1 },
-  { group: 'Dataset 1', date: '2019-05-21T19:25:00.000Z', value: 4 },
-  { group: 'Dataset 1', date: '2019-05-21T19:26:00.000Z', value: 4 },
-  { group: 'Dataset 1', date: '2019-05-21T19:27:00.000Z', value: 3 },
-  { group: 'Dataset 1', date: '2019-05-21T19:28:00.000Z', value: 4 },
-  { group: 'Dataset 1', date: '2019-05-21T19:29:00.000Z', value: 2 },
-  { group: 'Dataset 1', date: '2019-05-21T19:30:00.000Z', value: 0 },
-  { group: 'Dataset 1', date: '2019-05-21T19:31:00.000Z', value: 5 },
-  { group: 'Dataset 1', date: '2019-05-21T19:32:00.000Z', value: 5 },
-  { group: 'Dataset 1', date: '2019-05-21T19:33:00.000Z', value: 6 },
-  { group: 'Dataset 1', date: '2019-05-21T19:34:00.000Z', value: 2 },
-  { group: 'Dataset 1', date: '2019-05-21T19:35:00.000Z', value: 3 },
-  { group: 'Dataset 1', date: '2019-05-21T19:36:00.000Z', value: 6 },
-  { group: 'Dataset 1', date: '2019-05-21T19:38:00.000Z', value: 2 },
-  { group: 'Dataset 1', date: '2019-05-21T19:39:00.000Z', value: 6 },
-  { group: 'Dataset 1', date: '2019-05-21T19:40:00.000Z', value: 0 },
-  { group: 'Dataset 1', date: '2019-05-21T19:41:00.000Z', value: 3 },
-  { group: 'Dataset 1', date: '2019-05-21T19:42:00.000Z', value: 2 },
-  { group: 'Dataset 1', date: '2019-05-21T19:43:00.000Z', value: 4 },
-  { group: 'Dataset 1', date: '2019-05-21T19:44:00.000Z', value: 3 },
-  { group: 'Dataset 1', date: '2019-05-21T19:45:00.000Z', value: 4 },
-  { group: 'Dataset 1', date: '2019-05-21T19:46:00.000Z', value: 2 },
-  { group: 'Dataset 1', date: '2019-05-21T19:47:00.000Z', value: 4 },
-  { group: 'Dataset 1', date: '2019-05-21T19:48:00.000Z', value: 1 },
-  { group: 'Dataset 1', date: '2019-05-21T19:49:00.000Z', value: 1 },
-  { group: 'Dataset 1', date: '2019-05-21T19:50:00.000Z', value: 3 },
-  { group: 'Dataset 1', date: '2019-05-21T19:51:00.000Z', value: 2 },
-]
+export { timeSeriesData, discreteData, curvedData, boundedData, sparkLineData }
 
 // ── ECharts option exports (one per test slot) ────────────────────────────────
 

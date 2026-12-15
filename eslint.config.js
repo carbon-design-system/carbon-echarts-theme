@@ -76,9 +76,11 @@ export default [
     },
   },
   // Chart variants are copied on their own into generated StackBlitz projects (as
-  // `src/option.ts`), so they must not depend on sibling files.
+  // `src/option.ts`), so they must not depend on sibling files. `index.ts` barrels
+  // only re-export variants and are never shipped, so they are exempt.
   {
     files: ['packages/site/src/data/echarts/*/*.ts'],
+    ignores: ['packages/site/src/data/echarts/*/index.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
