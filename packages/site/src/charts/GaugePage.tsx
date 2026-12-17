@@ -17,21 +17,21 @@ const testExamples = examples.filter((ex) => ex.tags?.includes('test'))
 const titles = ['Gauge (semicircular)', 'Gauge (circular)', 'Gauge (circular, custom color)']
 
 const codeSamples = [
-  `import { createGaugeOptions } from '@carbon/echarts-theme/presets'
+  `import { createGaugeOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createGaugeOptions(
   [{ group: 'value', value: 42 }],
   { unit: '%', type: 'semi', status: 'danger', delta: -13.37 },
 )`,
 
-  `import { createGaugeOptions } from '@carbon/echarts-theme/presets'
+  `import { createGaugeOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createGaugeOptions(
   [{ group: 'value', value: 42 }],
   { unit: '%', type: 'full', status: 'warning', delta: -13.37 },
 )`,
 
-  `import { createGaugeOptions } from '@carbon/echarts-theme/presets'
+  `import { createGaugeOptions } from '@carbon/echarts-theme/echarts'
 import { orange20 } from '@carbon/colors'
 
 const option = createGaugeOptions(

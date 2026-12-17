@@ -3,7 +3,7 @@ import { white, gray30, gray70 } from '@carbon/colors'
 import { ChartPage } from '../../components/ChartPage'
 import { Compare } from '../../components/Compare'
 import FunnelMdx from '../../content/extended/funnel.mdx'
-import { pickColors } from '@carbon/echarts-theme/presets'
+import { pickColors } from '@carbon/echarts-theme/echarts'
 import { useTheme } from '../../components/ThemeContext'
 
 // ── Example 1 — Customized Funnel (Expected vs Actual) ───────────────────────
@@ -284,7 +284,7 @@ export function FunnelPage() {
             echartsOption={funnelOption}
             extended
             height="420px"
-            optionCode={`import { pickColors } from '@carbon/echarts-theme/presets'
+            optionCode={`import { pickColors } from '@carbon/echarts-theme/echarts'
 
 const stages = [
   { name: 'Show',    expectedValue: 100, actualValue: 80 },
@@ -331,7 +331,7 @@ const option = {
             echartsOption={alignedOption}
             extended
             height="460px"
-            optionCode={`import { pickColors } from '@carbon/echarts-theme/presets'
+            optionCode={`import { pickColors } from '@carbon/echarts-theme/echarts'
 
 const channels = ['Organic', 'Paid Search', 'Social', 'Referral']
 const stages   = ['Awareness', 'Interest', 'Consideration', 'Intent', 'Purchase']
@@ -374,7 +374,7 @@ const option = {
             echartsOption={pyramidOption}
             extended
             height="380px"
-            optionCode={`import { pickColors } from '@carbon/echarts-theme/presets'
+            optionCode={`import { pickColors } from '@carbon/echarts-theme/echarts'
 
 const levels = [
   { name: 'Strategy',   value: 100 },

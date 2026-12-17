@@ -34,8 +34,8 @@ import {
   createWordCloudOptions,
   createThemeRiverOptions,
   createCandlestickOptions,
-} from '../presets/index'
-import type { ChartTabularData, ThemeRiverDatum, OhlcTuple } from '../presets/index'
+} from '../echarts'
+import type { ChartTabularData, ThemeRiverDatum, OhlcTuple } from '../echarts'
 
 // ── Shared test fixtures ──────────────────────────────────────────────────────
 

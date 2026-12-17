@@ -65,7 +65,7 @@ const titles = [
 ]
 
 const codeSamples = [
-  `import { createAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createAreaOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000 },
@@ -75,14 +75,14 @@ const data = [
 
 const option = createAreaOptions(data, { timeSeries: true })`,
 
-  `import { createAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createAreaOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [/* time series data */]
 
 const option = createAreaOptions(data, { timeSeries: true })
 // Note: Carbon Charts alwaysShowRulerTooltip — ECharts: tooltip on hover only`,
 
-  `import { createSparklineOptions } from '@carbon/echarts-theme/presets'
+  `import { createSparklineOptions } from '@carbon/echarts-theme/echarts'
 
 // Sparkline — minimal area chart with no axes
 const data = [
@@ -92,7 +92,7 @@ const data = [
 
 const option = createSparklineOptions(data, { area: true, timeSeries: true })`,
 
-  `import { createAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createAreaOptions } from '@carbon/echarts-theme/echarts'
 
 // Discrete category axis
 const data = [
@@ -102,14 +102,14 @@ const data = [
 
 const option = createAreaOptions(data)`,
 
-  `import { createAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createAreaOptions } from '@carbon/echarts-theme/echarts'
 
 // Smooth curve (natural interpolation)
 const data = [{ group: 'Dataset 1', key: 'Qty', value: 10000 }, /* ... */]
 
 const option = createAreaOptions(data, { smooth: true })`,
 
-  `import { createBoundedAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createBoundedAreaOptions } from '@carbon/echarts-theme/echarts'
 
 // Bounded area with highlights — min/max envelope + markArea for x-axis bands
 const data = [
@@ -125,14 +125,14 @@ const option = createBoundedAreaOptions(data, {
   ],
 })`,
 
-  `import { createAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createAreaOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [{ group: 'Dataset 1', date: '2023-01-01', value: 10000 }, /* ... */]
 
 // dataZoom adds a scrollbar — matches Carbon Charts zoomBar
 const option = createAreaOptions(data, { timeSeries: true, dataZoom: true })`,
 
-  `import { showSkeleton } from '@carbon/echarts-theme/skeleton'
+  `import { showSkeleton } from '@carbon/echarts-theme'
 
 // showSkeleton(el, theme?) overlays the shimmer grid and returns a cleanup fn
 const hide = showSkeleton(chartContainerEl, 'white')
@@ -176,7 +176,7 @@ const stackedTitles = [
 ]
 
 const stackedCodeSamples = [
-  `import { createStackedAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedAreaOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000 },
@@ -187,7 +187,7 @@ const data = [
 
 const option = createStackedAreaOptions(data, { timeSeries: true, smooth: true })`,
 
-  `import { createStackedAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedAreaOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [/* time series data */]
 
@@ -199,7 +199,7 @@ const option = createStackedAreaOptions(data, {
   percentage: true,
 })`,
 
-  `import { createStackedAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedAreaOptions } from '@carbon/echarts-theme/echarts'
 
 // ECharts time axis handles sparse / unaligned series natively
 const data = [
@@ -210,7 +210,7 @@ const data = [
 
 const option = createStackedAreaOptions(data, { timeSeries: true, smooth: true })`,
 
-  `import { createStackedAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedAreaOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [/* two-group time series */]
 
@@ -218,7 +218,7 @@ const option = createStackedAreaOptions(data, { timeSeries: true, smooth: true }
 // Note: Carbon Charts delta tooltip (showTotal + customTotalCalculation) has
 // no ECharts equivalent — rendered as a standard stacked area.`,
 
-  `import { createStackedAreaOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedAreaOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [/* four-group time series */]
 

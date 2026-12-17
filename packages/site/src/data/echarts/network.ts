@@ -5,8 +5,8 @@
  * demonstrate the ECharts `graph` series with force and circular layouts.
  */
 import type { EChartsOption } from 'echarts'
-import { createNetworkOptions } from '@carbon/echarts-theme/presets'
-import type { NetworkNode, NetworkLink } from '@carbon/echarts-theme/presets'
+import { createNetworkOptions } from '@carbon/echarts-theme/echarts'
+import type { NetworkNode, NetworkLink } from '@carbon/echarts-theme/echarts'
 
 // ── Shared node/link dataset (~15 nodes, ~20 links) ──────────────────────────
 

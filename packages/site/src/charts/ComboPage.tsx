@@ -39,7 +39,7 @@ const echartsOptions = [
 ]
 
 const codeSamples: string[] = [
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'School A', date: 'Monday', value: 10000 },
@@ -55,7 +55,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'School A', date: 'Monday', value: 10000 },
@@ -70,7 +70,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Florida', key: 'Monday', value: 65000 },
@@ -86,7 +86,7 @@ const option = createComboOptions(data, {
   stacked: true,
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Location 1', key: 'Monday', value: 65000 },
@@ -101,7 +101,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'School A', date: 'Monday', value: 50000 },
@@ -118,7 +118,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Location 1', key: 'Monday', value: 65000 },
@@ -134,7 +134,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'School A', date: 'Monday', value: 10000 },
@@ -150,7 +150,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Health', key: 'January', value: 312 },
@@ -166,7 +166,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1 with a very long name', date: '2023-01-01', value: 10000 },
@@ -188,7 +188,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1 with a very long name', date: '2023-01-01', value: 10000 },
@@ -211,7 +211,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Paris', key: 'Monday', value: 25 },
@@ -227,7 +227,7 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Avg Temperature', 'Paris', 'Marseille'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Health', key: '2022-12-30', value: 312 },
@@ -245,14 +245,14 @@ const option = createComboOptions(data, {
   secondaryGroups: ['Temperature'],
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createComboOptions([], {
   title: 'Combo Chart (empty)',
 })`,
 
-  `import { createComboOptions } from '@carbon/echarts-theme/presets'
-import { showSkeleton } from '@carbon/echarts-theme/skeleton'
+  `import { createComboOptions } from '@carbon/echarts-theme/echarts'
+import { showSkeleton } from '@carbon/echarts-theme'
 
 const option = createComboOptions([], {
   title: 'Combo Chart (loading)',

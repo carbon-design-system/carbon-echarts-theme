@@ -40,7 +40,7 @@ const titles = [
 
 const codeSamples: (string | undefined)[] = [
   // [0] Basic
-  `import { createAlluvialOptions } from '@carbon/echarts-theme/presets'
+  `import { createAlluvialOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 const data = [
@@ -54,7 +54,7 @@ const option = createAlluvialOptions(data)
 export default () => <ReactECharts option={option} theme="carbon-charts-default-light" />`,
 
   // [1] Gradient
-  `import { createAlluvialOptions } from '@carbon/echarts-theme/presets'
+  `import { createAlluvialOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 const data = [
@@ -73,7 +73,7 @@ const option = createAlluvialOptions(data, { gradient: true })
 export default () => <ReactECharts option={option} theme="carbon-charts-default-light" />`,
 
   // [2] Multiple categories
-  `import { createAlluvialOptionsFromTabular } from '@carbon/echarts-theme/presets'
+  `import { createAlluvialOptionsFromTabular } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { source: 'Class 1', target: 'Survived', value: 136, group: 'Class' },
@@ -84,7 +84,7 @@ const data = [
 const option = createAlluvialOptionsFromTabular(data)`,
 
   // [3] Monochrome + custom padding
-  `import { createAlluvialOptions } from '@carbon/echarts-theme/presets'
+  `import { createAlluvialOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { source: 'About Modal', target: 'Data and AI, AI Apps', value: 5 },
@@ -97,7 +97,7 @@ const option = createAlluvialOptions(data, {
 })`,
 
   // [4] Aligned nodes
-  `import { createAlluvialOptions } from '@carbon/echarts-theme/presets'
+  `import { createAlluvialOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { source: 'About Modal', target: 'Data and AI, AI Apps', value: 5 },
@@ -107,7 +107,7 @@ const data = [
 const option = createAlluvialOptions(data, { nodeAlign: 'left' })`,
 
   // [5] Custom colors
-  `import { createAlluvialOptions } from '@carbon/echarts-theme/presets'
+  `import { createAlluvialOptions } from '@carbon/echarts-theme/echarts'
 import { magenta60, teal40, green30 } from '@carbon/colors'
 
 const data = [

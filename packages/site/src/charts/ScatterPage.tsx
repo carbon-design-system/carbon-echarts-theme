@@ -40,7 +40,7 @@ const titles = [
 ]
 
 const codeSamples = [
-  `import { createScatterOptions } from '@carbon/echarts-theme/presets'
+  `import { createScatterOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 10, value: 13000 },
@@ -50,7 +50,7 @@ const data = [
 
 const option = createScatterOptions(data)`,
 
-  `import { createScatterOptions } from '@carbon/echarts-theme/presets'
+  `import { createScatterOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000 },
@@ -59,7 +59,7 @@ const data = [
 
 const option = createScatterOptions(data, { timeSeries: true })`,
 
-  `import { createScatterOptions } from '@carbon/echarts-theme/presets'
+  `import { createScatterOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 'Qty', value: 34200 },
@@ -68,7 +68,7 @@ const data = [
 
 const option = createScatterOptions(data)`,
 
-  `import { createScatterOptions } from '@carbon/echarts-theme/presets'
+  `import { createScatterOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10, orderCount: 5 },
@@ -81,7 +81,7 @@ const option = createScatterOptions(data, {
   secondaryGroups: ['Dataset 2'],
 })`,
 
-  `import { createScatterOptions } from '@carbon/echarts-theme/presets'
+  `import { createScatterOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 10, value: 13000 },

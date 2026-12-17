@@ -9,7 +9,7 @@
  *  [4] Bubble (dual discrete axes)       — product/problem discrete x/y, value = size
  */
 import type { EChartsOption } from 'echarts'
-import { createBubbleOptions } from '@carbon/echarts-theme/presets'
+import { createBubbleOptions } from '@carbon/echarts-theme/echarts'
 
 // [0] Linear bubble: sales vs profit, surplus = bubble size
 // Matches carboncharts/bubble.ts bubbleDoubleLinearData

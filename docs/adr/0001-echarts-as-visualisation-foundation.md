@@ -15,14 +15,14 @@ Adopt Apache ECharts as the charting engine underpinning the Carbon design syste
 
 ## Rationale
 
-| Factor                      | Detail                                                                                                                          |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **Framework agnosticism**   | Works with React, Angular, Vue, Svelte, and vanilla JS via thin adapters — one package serves the entire IBM Software portfolio |
-| **Apache governance**       | Top-level Apache project with a formal release process and long-term support expectations; aligns with IBM open-source posture  |
-| **Performance**             | Canvas renderer handles 100k+ point datasets; SVG fallback available                                                            |
-| **Chart coverage**          | 20+ built-in chart types covering all Carbon Charts parity targets plus extended types                                          |
-| **TypeScript**              | Full type definitions shipped                                                                                                   |
-| **Carbon Charts alignment** | `@carbon/charts` internally migrated to ECharts; this project builds on that foundation rather than diverging from it           |
+| Factor                      | Detail                                                                                                                              |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Framework agnosticism**   | Works with React, Angular, Vue, Svelte, and vanilla JS via thin adapters — one package serves the entire IBM Software portfolio     |
+| **Apache governance**       | Top-level Apache project with a formal release process and long-term support expectations; aligns with IBM open-source posture      |
+| **Performance**             | Canvas renderer handles 100k+ point datasets; SVG fallback available                                                                |
+| **Chart coverage**          | 20+ built-in chart types covering all Carbon Charts parity targets plus extended types                                              |
+| **TypeScript**              | Full type definitions shipped                                                                                                       |
+| **Carbon Charts alignment** | Serves as the replacement foundation for `@carbon/charts` (D3), providing direct Carbon styling without custom D3 charting wrappers |
 
 Framework agnosticism is the decisive factor: a design-system-level standard must serve every IBM product team regardless of their JS framework.
 

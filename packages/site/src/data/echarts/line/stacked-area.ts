@@ -1,5 +1,5 @@
 import type { EChartsOption } from 'echarts'
-import { pickColors } from '@carbon/echarts-theme/presets'
+import { pickColors } from '@carbon/echarts-theme/echarts'
 
 const [C1, C2, C3, C4] = pickColors(4)
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

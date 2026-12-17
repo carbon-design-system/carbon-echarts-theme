@@ -18,26 +18,22 @@
   },
   "license": "Apache-2.0",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./presets": {
-      "types": "./dist/presets/index.d.ts",
-      "import": "./dist/presets/index.js",
-      "require": "./dist/presets/index.cjs"
+    "./echarts": {
+      "types": "./dist/echarts/index.d.ts",
+      "import": "./dist/echarts/index.js",
+      "require": "./dist/echarts/index.cjs"
     },
-    "./skeleton": {
-      "types": "./dist/skeleton.d.ts",
-      "import": "./dist/skeleton.js",
-      "require": "./dist/skeleton.cjs"
-    },
-    "./themes/*": {
-      "types": "./dist/themes/*.d.ts",
-      "import": "./dist/themes/*.js",
-      "require": "./dist/themes/*.cjs"
+    "./semiotic": {
+      "types": "./dist/semiotic/index.d.ts",
+      "import": "./dist/semiotic/index.js",
+      "require": "./dist/semiotic/index.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -60,6 +56,11 @@
   },
   "peerDependencies": {
     "echarts": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "echarts": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@carbon/colors": "^11.30.0",

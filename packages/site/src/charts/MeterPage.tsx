@@ -47,7 +47,7 @@ export function MeterPage() {
   ]
 
   const codeSamples = [
-    `import { createMeterOptions } from '@carbon/echarts-theme/presets'
+    `import { createMeterOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createMeterOptions(
   [{ group: 'Dataset 1', value: 56 }],
@@ -62,7 +62,7 @@ const option = createMeterOptions(
   },
 )`,
 
-    `import { createMeterOptions } from '@carbon/echarts-theme/presets'
+    `import { createMeterOptions } from '@carbon/echarts-theme/echarts'
 import { magenta70 } from '@carbon/colors'
 
 const option = createMeterOptions(
@@ -79,14 +79,14 @@ const option = createMeterOptions(
   },
 )`,
 
-    `import { createMeterOptions } from '@carbon/echarts-theme/presets'
+    `import { createMeterOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createMeterOptions(
   [{ group: 'Dataset 1', value: 56 }],
   { total: 100, peak: 70 },
 )`,
 
-    `import { createMeterOptions } from '@carbon/echarts-theme/presets'
+    `import { createMeterOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createMeterOptions(
   [
@@ -98,7 +98,7 @@ const option = createMeterOptions(
   { proportional: true },
 )`,
 
-    `import { createMeterOptions } from '@carbon/echarts-theme/presets'
+    `import { createMeterOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createMeterOptions(
   [
@@ -118,7 +118,7 @@ const option = createMeterOptions(
   },
 )`,
 
-    `import { createMeterOptions } from '@carbon/echarts-theme/presets'
+    `import { createMeterOptions } from '@carbon/echarts-theme/echarts'
 
 // Same as proportional meter — unit/truncation is a Carbon Charts feature
 const option = createMeterOptions(

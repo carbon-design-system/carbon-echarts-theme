@@ -1,5 +1,5 @@
 import type { EChartsOption } from 'echarts'
-import { createLineOptions } from '@carbon/echarts-theme/presets'
+import { createLineOptions } from '@carbon/echarts-theme/echarts'
 
 // Note: ECharts time axis uses browser locale; no per-chart locale API.
 const data = [

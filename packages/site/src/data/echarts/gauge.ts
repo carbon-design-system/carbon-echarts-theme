@@ -11,7 +11,7 @@
  */
 import type { EChartsOption } from 'echarts'
 import { magenta70, orange20 } from '@carbon/colors'
-import { createGaugeOptions, createMeterOptions } from '@carbon/echarts-theme/presets'
+import { createGaugeOptions, createMeterOptions } from '@carbon/echarts-theme/echarts'
 import { IBM_PLEX_FONT_FAMILY } from '@carbon/echarts-theme'
 
 // ── Gauge exports ──────────────────────────────────────────────────────────────

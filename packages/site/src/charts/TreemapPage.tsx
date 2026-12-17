@@ -17,7 +17,7 @@ const echartsOptions = [
 ]
 
 const codeSamples = [
-  `import { createTreemapOptions } from '@carbon/echarts-theme/presets'
+  `import { createTreemapOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Oceania', key: 'A', value: 800 },
@@ -29,7 +29,7 @@ const data = [
 
 const option = createTreemapOptions(data)`,
 
-  `import { createTreemapOptions } from '@carbon/echarts-theme/presets'
+  `import { createTreemapOptions } from '@carbon/echarts-theme/echarts'
 import { teal30, teal40, teal50, teal60, teal70, teal80 } from '@carbon/colors'
 
 const data = [

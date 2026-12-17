@@ -2,7 +2,7 @@ import React from 'react'
 import { ChartPage } from '../../components/ChartPage'
 import { Compare } from '../../components/Compare'
 import SunburstMdx from '../../content/extended/sunburst.mdx'
-import { createSunburstOptions } from '@carbon/echarts-theme/presets'
+import { createSunburstOptions } from '@carbon/echarts-theme/echarts'
 
 // World Coffee Research Sensory Lexicon
 // Based on: https://echarts.apache.org/examples/en/editor.html?c=sunburst-drink
@@ -241,7 +241,7 @@ export function SunburstPage() {
           echartsOption={sunburstOption}
           extended
           height="700px"
-          optionCode={`import { createSunburstOptions } from '@carbon/echarts-theme/presets'
+          optionCode={`import { createSunburstOptions } from '@carbon/echarts-theme/echarts'
 
 const option = createSunburstOptions(data, { title: 'My Chart' })
 

@@ -3,7 +3,7 @@
  * Carbon histogram uses raw observation data (e.g. age values).
  */
 import type { EChartsOption } from 'echarts'
-import { createHistogramOptions } from '@carbon/echarts-theme/presets'
+import { createHistogramOptions } from '@carbon/echarts-theme/echarts'
 
 // Matches carboncharts/histogram.ts `histogramContinueData` — raw age observations
 // (groups collapsed to a single series since our preset counts all observations)

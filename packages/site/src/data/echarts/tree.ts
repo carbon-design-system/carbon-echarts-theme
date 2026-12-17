@@ -3,8 +3,8 @@
  * Data mirrors carboncharts/tree.ts exactly — the "flare" hierarchy.
  */
 import type { EChartsOption } from 'echarts'
-import { createTreeOptions } from '@carbon/echarts-theme/presets'
-import type { TreeNode } from '@carbon/echarts-theme/presets'
+import { createTreeOptions } from '@carbon/echarts-theme/echarts'
+import type { TreeNode } from '@carbon/echarts-theme/echarts'
 
 // Carbon's tree data is an array of sibling top-level nodes under an implicit
 // root named "flare" (set via treeOptions.tree.rootTitle = 'flare').

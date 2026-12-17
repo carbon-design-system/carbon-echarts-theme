@@ -28,7 +28,7 @@ type ChartTabularData = ChartTabularDatum[]`}</code>
 
         <h2>Simple bar example</h2>
         <pre>
-          <code>{`import { createBarOptions } from '@carbon/echarts-theme/presets'
+          <code>{`import { createBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', value: 65000 },

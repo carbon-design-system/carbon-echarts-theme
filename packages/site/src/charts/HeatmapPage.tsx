@@ -43,7 +43,7 @@ const titles = [
 ]
 
 const codeSamples = [
-  `import { createHeatmapOptions } from '@carbon/echarts-theme/presets'
+  `import { createHeatmapOptions } from '@carbon/echarts-theme/echarts'
 
 // group = y-axis (month), key = x-axis (letter), value = cell value
 const data = [
@@ -57,7 +57,7 @@ const option = createHeatmapOptions(data, {
   yAxisLabel: 'Months',
 })`,
 
-  `import { createHeatmapOptions } from '@carbon/echarts-theme/presets'
+  `import { createHeatmapOptions } from '@carbon/echarts-theme/echarts'
 import { sequentialTeal } from '@carbon/echarts-theme'
 
 const data = [/* same 10×12 grid */]
@@ -68,7 +68,7 @@ const option = createHeatmapOptions(data, {
   colorRange: [sequentialTeal[0], sequentialTeal[sequentialTeal.length - 1]],
 })`,
 
-  `import { createHeatmapOptions } from '@carbon/echarts-theme/presets'
+  `import { createHeatmapOptions } from '@carbon/echarts-theme/echarts'
 import { divergingRedCyan } from '@carbon/echarts-theme'
 
 // Positive and negative values — symmetric around 0
@@ -85,7 +85,7 @@ const option = createHeatmapOptions(data, {
   divergingColors: [divergingRedCyan[2], divergingRedCyan[14]],
 })`,
 
-  `import { createHeatmapOptions } from '@carbon/echarts-theme/presets'
+  `import { createHeatmapOptions } from '@carbon/echarts-theme/echarts'
 
 // Null cells render as empty (no color) — matches Carbon Charts missing data behavior
 const data = [
@@ -96,7 +96,7 @@ const data = [
 
 const option = createHeatmapOptions(data)`,
 
-  `import { createHeatmapOptions } from '@carbon/echarts-theme/presets'
+  `import { createHeatmapOptions } from '@carbon/echarts-theme/echarts'
 import { sequentialTeal } from '@carbon/echarts-theme'
 
 const data = [/* same data */]
@@ -108,7 +108,7 @@ const option = createHeatmapOptions(data, {
   colorDomainMax: 150,
 })`,
 
-  `import { createHeatmapOptions } from '@carbon/echarts-theme/presets'
+  `import { createHeatmapOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [/* same data */]
 

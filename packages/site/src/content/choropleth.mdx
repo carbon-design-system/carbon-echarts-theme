@@ -45,12 +45,12 @@ npm install topojson-client
 
 ## ECharts implementation
 
-Use `createChoroplethOptions` from `@carbon/echarts-theme/presets`. It selects the correct Carbon palette internally — no hex values needed in your code:
+Use `createChoroplethOptions` from `@carbon/echarts-theme/echarts`. It selects the correct Carbon palette internally — no hex values needed in your code:
 
 ```js
 import * as echarts from 'echarts'
 import { feature } from 'topojson-client'
-import { createChoroplethOptions } from '@carbon/echarts-theme/presets'
+import { createChoroplethOptions } from '@carbon/echarts-theme/echarts'
 import worldTopoJson from './world-110m.json'
 
 // Register the map once at app startup

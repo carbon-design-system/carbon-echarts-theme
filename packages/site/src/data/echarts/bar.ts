@@ -27,7 +27,7 @@ import {
   createHorizontalBarOptions,
   createFloatingBarOptions,
   pickColors,
-} from '@carbon/echarts-theme/presets'
+} from '@carbon/echarts-theme/echarts'
 
 // ── Simple discrete bar ───────────────────────────────────────────────────────
 // Matches carboncharts/bar.ts `simpleBarData`

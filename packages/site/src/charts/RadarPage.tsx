@@ -41,7 +41,7 @@ const echartsOptions = [
 ]
 
 const codeSamples = [
-  `import { createRadarOptions } from '@carbon/echarts-theme/presets'
+  `import { createRadarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Product 1', key: 'Price',        value: 60 },
@@ -55,14 +55,14 @@ const data = [
 
 const option = createRadarOptions(data)`,
 
-  `import { createRadarOptions } from '@carbon/echarts-theme/presets'
+  `import { createRadarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [/* same product data */]
 
 const option = createRadarOptions(data)
 // Note: Carbon Charts alignment:CENTER — ECharts renders chart at default position`,
 
-  `import { createRadarOptions } from '@carbon/echarts-theme/presets'
+  `import { createRadarOptions } from '@carbon/echarts-theme/echarts'
 
 // Missing datapoints — Water/Sydney absent (fills as 0)
 const data = [
@@ -74,7 +74,7 @@ const data = [
 
 const option = createRadarOptions(data)`,
 
-  `import { createRadarOptions } from '@carbon/echarts-theme/presets'
+  `import { createRadarOptions } from '@carbon/echarts-theme/echarts'
 
 // Dense dataset with custom field names
 const data = [
@@ -89,7 +89,7 @@ const option = createRadarOptions(data, {
   valueField: 'hoursAvg',
 })`,
 
-  `import { createRadarOptions } from '@carbon/echarts-theme/presets'
+  `import { createRadarOptions } from '@carbon/echarts-theme/echarts'
 
 // Single product, values ≤60, max forced to 100
 const data = [

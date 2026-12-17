@@ -23,7 +23,7 @@ const titles = ['Pie', 'Pie (centered)', 'Pie (value maps to count)']
 const echartsOptions = [pie, pieCentered, pieValueMapsTo]
 
 const codeSamples = [
-  `import { createPieOptions } from '@carbon/echarts-theme/presets'
+  `import { createPieOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: '2V2N 9KYPM version 1', value: 20000 },
@@ -36,7 +36,7 @@ const data = [
 
 const option = createPieOptions(data)`,
 
-  `import { createPieOptions } from '@carbon/echarts-theme/presets'
+  `import { createPieOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: '2V2N 9KYPM version 1', value: 20000 },
@@ -49,7 +49,7 @@ const data = [
 
 const option = createPieOptions(data, { alignment: 'center' })`,
 
-  `import { createPieOptions } from '@carbon/echarts-theme/presets'
+  `import { createPieOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: '2V2N 9KYPM version 1', value: 0, count: 28000 },
@@ -84,7 +84,7 @@ export function PiePage() {
             extended
             height="440px"
             optionCode={`import type { EChartsOption } from 'echarts'
-import { pickColors } from '@carbon/echarts-theme/presets'
+import { pickColors } from '@carbon/echarts-theme/echarts'
 
 const option: EChartsOption = {
   title: { text: 'Department Resource Allocation', left: 'center' },
@@ -115,7 +115,7 @@ const option: EChartsOption = {
             height="440px"
             optionCode={`import type { EChartsOption } from 'echarts'
 import { white, black } from '@carbon/colors'
-import { pickColors } from '@carbon/echarts-theme/presets'
+import { pickColors } from '@carbon/echarts-theme/echarts'
 
 // Carbon palette — sourced from pickColors so slices stay in sync with the theme
 const inner = pickColors(5)

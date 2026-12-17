@@ -29,7 +29,7 @@ There are no inline code tabs for these pages — the StackBlitz project is the 
 It is copied on its own into a generated project, so it must be self-contained:
 
 - Export a single `option`.
-- Import only from `echarts`, `@carbon/echarts-theme`, `@carbon/echarts-theme/presets` and
+- Import only from `echarts`, `@carbon/echarts-theme`, `@carbon/echarts-theme/echarts` and
   `@carbon/colors`.
 - No relative imports (enforced by ESLint — `no-restricted-imports`). Inline the data.
 

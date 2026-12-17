@@ -3,7 +3,7 @@
  * Carbon boxplot uses raw observations per group/key.
  */
 import type { EChartsOption } from 'echarts'
-import { createBoxplotOptions } from '@carbon/echarts-theme/presets'
+import { createBoxplotOptions } from '@carbon/echarts-theme/echarts'
 
 // Matches carboncharts/boxplot.ts data (Q1-Q4 × Mon-Fri)
 export const rawData = [

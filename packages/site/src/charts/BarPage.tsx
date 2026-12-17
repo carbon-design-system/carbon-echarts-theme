@@ -113,7 +113,7 @@ const titles = [
 
 const codeSamples: string[] = [
   // [0] vertical simple discrete
-  `import { createBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createBarOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 const data = [
@@ -129,7 +129,7 @@ const option = createBarOptions(data)
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [1] vertical simple time series
-  `import { createBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createBarOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 const data = [
@@ -145,7 +145,7 @@ const option = createBarOptions(data, { xField: 'date' })
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [2] horizontal simple discrete
-  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 const data = [
@@ -161,7 +161,7 @@ const option = createHorizontalBarOptions(data)
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [3] horizontal simple time series
-  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 const data = [
@@ -177,7 +177,7 @@ const option = createHorizontalBarOptions(data, { xField: 'date' })
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [4] floating horizontal time series
-  `import { createFloatingBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createFloatingBarOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 // value: [base, end] tuple — matches Carbon Charts floating data format
@@ -194,7 +194,7 @@ const option = createFloatingBarOptions(data, { horizontal: true })
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [5] floating vertical discrete
-  `import { createFloatingBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createFloatingBarOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 // value: [base, end] tuple — matches Carbon Charts floating data format
@@ -211,7 +211,7 @@ const option = createFloatingBarOptions(data)
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [6] floating horizontal discrete
-  `import { createFloatingBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createFloatingBarOptions } from '@carbon/echarts-theme/echarts'
 import ReactECharts from 'echarts-for-react'
 
 // value: [base, end] tuple — matches Carbon Charts floating data format
@@ -228,7 +228,7 @@ const option = createFloatingBarOptions(data, { horizontal: true })
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [7] custom domain
-  `import { createBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', value: 65000 },
@@ -243,7 +243,7 @@ const option = createBarOptions(data, { yDomain: [-100000, 100000] })`,
 
   // [8] custom colors
   `import { purple50, teal50 } from '@carbon/colors'
-import { createBarOptions } from '@carbon/echarts-theme/presets'
+import { createBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', value: 65000 },
@@ -259,7 +259,7 @@ const option = createBarOptions(data, {
 })`,
 
   // [9] centered legend — ECharts limitation: legend.align not configurable via preset
-  `import { createBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', value: 65000 },
@@ -273,7 +273,7 @@ const option = createBarOptions(data)
 // Note: Carbon Charts centers the legend via legend.alignment — ECharts renders at bottom-left`,
 
   // [10] custom legend order — ECharts limitation: legend order follows series insertion order
-  `import { createBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', value: 65000 },
@@ -287,7 +287,7 @@ const option = createBarOptions(data)
 // Note: Carbon Charts reorders legend via legend.order — ECharts uses insertion order`,
 
   // [11] additional legend items — ECharts limitation: no additionalItems API
-  `import { createBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', value: 65000 },
@@ -301,7 +301,7 @@ const option = createBarOptions(data)
 // Note: Carbon Charts supports legend.additionalItems — ECharts has no equivalent`,
 
   // [12] Japanese locale — pass locale:'ja-JP' to format date axis labels
-  `import { createBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Qty', date: '2023-01-01', value: 10000 },
@@ -316,7 +316,7 @@ const option = createBarOptions(data, { xField: 'date', locale: 'ja-JP' })
 <ReactECharts option={option} theme="carbon-white" />`,
 
   // [13] truncated labels — long hex-hash group names
-  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: '6591DA8668C339B1B39297C61091E320C35391AB7AFC15B469F96B8A2DD0C231', value: 65000 },
@@ -379,7 +379,7 @@ const groupedTitles = [
 ]
 
 const groupedCodeSamples: string[] = [
-  `import { createGroupedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createGroupedBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 'Qty', value: 65000 },
@@ -390,7 +390,7 @@ const data = [
 
 const option = createGroupedBarOptions(data)`,
 
-  `import { createGroupedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createGroupedBarOptions } from '@carbon/echarts-theme/echarts'
 
 // Sparse data (missing bars for some groups) — ECharts renders null values as gaps
 const data = [
@@ -404,7 +404,7 @@ const data = [
 
 const option = createGroupedBarOptions(data)`,
 
-  `import { createGroupedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createGroupedBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000 },
@@ -414,7 +414,7 @@ const data = [
 
 const option = createGroupedBarOptions(data, { xField: 'date' })`,
 
-  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/echarts'
 
 // Horizontal grouped bar — pass multi-series data with a key field
 const data = [
@@ -425,7 +425,7 @@ const data = [
 
 const option = createHorizontalBarOptions(data)`,
 
-  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createHorizontalBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000 },
@@ -477,7 +477,7 @@ const stackedTitles = [
 ]
 
 const stackedCodeSamples: string[] = [
-  `import { createStackedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 'Qty', value: 65000 },
@@ -487,14 +487,14 @@ const data = [
 
 const option = createStackedBarOptions(data)`,
 
-  `import { createStackedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [/* discrete stacked data */]
 
 const option = createStackedBarOptions(data)
 // Note: Carbon Charts tooltip.alwaysShowRulerTooltip — ECharts: tooltip on hover only`,
 
-  `import { createStackedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedBarOptions } from '@carbon/echarts-theme/echarts'
 
 // Divergent stack — Dataset 4 has negative values
 const data = [
@@ -505,7 +505,7 @@ const data = [
 
 const option = createStackedBarOptions(data)`,
 
-  `import { createStackedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000 },
@@ -515,7 +515,7 @@ const data = [
 
 const option = createStackedBarOptions(data, { xField: 'date' })`,
 
-  `import { createStackedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedBarOptions } from '@carbon/echarts-theme/echarts'
 
 // Short-interval time series — ISO timestamp strings (millisecond precision)
 const data = [
@@ -526,7 +526,7 @@ const data = [
 
 const option = createStackedBarOptions(data, { xField: 'date' })`,
 
-  `import { createStackedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', key: 'Qty', value: 65000 },
@@ -536,7 +536,7 @@ const data = [
 
 const option = createStackedBarOptions(data, { horizontal: true })`,
 
-  `import { createStackedBarOptions } from '@carbon/echarts-theme/presets'
+  `import { createStackedBarOptions } from '@carbon/echarts-theme/echarts'
 
 const data = [
   { group: 'Dataset 1', date: '2023-01-01', value: 10000 },
@@ -581,7 +581,7 @@ export function BarPage() {
                 extended
                 height="380px"
                 optionCode={`import type { EChartsOption } from 'echarts'
-import { pickColors } from '@carbon/echarts-theme/presets'
+import { pickColors } from '@carbon/echarts-theme/echarts'
 
 const regions = ['Northern Africa','Southern Africa','Central America','Eastern Europe','Southeast Asia',
                   'Western Europe','South America','North America','East Asia','South Asia']
