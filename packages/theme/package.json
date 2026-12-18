@@ -55,7 +55,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "echarts": ">=5.0.0"
+    "echarts": ">=6.0.0"
   },
   "peerDependenciesMeta": {
     "echarts": {
