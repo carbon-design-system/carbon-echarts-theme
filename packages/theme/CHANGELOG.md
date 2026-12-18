@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/carbon-design-system/carbon-echarts-theme/compare/theme-v0.7.0...theme-v0.8.0) (2026-12-17)
+
+
+### Features
+
+* **repo:** implement dual-engine charts with Semiotic ([#26](https://github.com/carbon-design-system/carbon-echarts-theme/issues/26)) ([6a47133](https://github.com/carbon-design-system/carbon-echarts-theme/commit/6a471330f8695d405cdda18b38afbf02d07f7e2e))
+
 ## [0.7.0](https://github.com/carbon-design-system/carbon-echarts-theme/compare/theme-v0.6.1...theme-v0.7.0) (2026-09-03)
 
 
