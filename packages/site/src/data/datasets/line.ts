@@ -207,3 +207,127 @@ export const lineTimeSeriesDualAxesData: Record<string, any>[] = [
   { group: 'Rainfall', date: '2023-06-01', rainfall: 19 },
   { group: 'Rainfall', date: '2023-07-01', rainfall: 13 },
 ]
+
+export const lineInterval15SecondData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2020-12-11T04:59:15.000Z', value: 15 },
+  { group: 'Dataset 1', date: '2020-12-11T04:59:30.000Z', value: 15 },
+  { group: 'Dataset 1', date: '2020-12-11T04:59:45.000Z', value: 7 },
+  { group: 'Dataset 1', date: '2020-12-11T05:00:00.000Z', value: 2 },
+  { group: 'Dataset 1', date: '2020-12-11T05:00:15.000Z', value: 9 },
+  { group: 'Dataset 1', date: '2020-12-11T05:00:30.000Z', value: 13 },
+  { group: 'Dataset 1', date: '2020-12-11T05:00:45.000Z', value: 8 },
+]
+
+export const lineIntervalMinuteData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2020-05-22T03:40:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-05-22T03:50:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-05-22T03:55:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-05-22T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-05-22T04:05:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-05-22T04:07:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-05-22T04:10:00.000Z', value: 10 },
+]
+
+export const lineInterval30MinuteData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2020-12-11T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T04:30:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T05:30:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T06:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T06:30:00.000Z', value: 10 },
+]
+
+export const lineIntervalHourlyData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2020-12-11T03:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T06:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T07:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T08:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-12-11T09:00:00.000Z', value: 10 },
+]
+
+export const lineIntervalDailyData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2019-12-30T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-12-31T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-01-02T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-01-03T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-01-04T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-01-05T05:00:00.000Z', value: 10 },
+]
+
+export const lineIntervalMonthlyData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2019-10-01T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-11-01T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-12-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-02-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-03-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-04-01T04:00:00.000Z', value: 10 },
+]
+
+export const lineIntervalQuarterlyData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2018-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2018-04-01T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2018-07-01T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2018-10-01T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-04-01T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2019-07-01T04:00:00.000Z', value: 10 },
+]
+
+export const lineIntervalYearlyData: ChartTabularData = [
+  { group: 'Dataset 1', date: '1977-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '1978-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '1979-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '1980-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '1981-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '1982-01-01T05:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '1983-01-01T05:00:00.000Z', value: 10 },
+]
+
+export const lineIntervalSingleDatumData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2020-01-06T19:43:16.000Z', value: 10 },
+]
+
+export const lineIntervalTwoIdenticalLabelsData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2020-01-24T04:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-02-10T04:00:00.000Z', value: 10 },
+]
+
+export const lineIntervalAllPrimaryData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2020-01-23T06:00:00.000Z', value: 10 },
+  { group: 'Dataset 1', date: '2020-01-29T06:00:00.000Z', value: 10 },
+]
+
+export const lineTimeSeriesZoomBarData: ChartTabularData = [
+  { group: 'Dataset 1', date: '2019-01-01T05:00:00.000Z', value: 50000 },
+  { group: 'Dataset 1', date: '2019-01-05T05:00:00.000Z', value: 65000 },
+  { group: 'Dataset 1', date: '2019-01-08T05:00:00.000Z', value: null },
+  { group: 'Dataset 1', date: '2019-01-13T05:00:00.000Z', value: 49213 },
+  { group: 'Dataset 1', date: '2019-01-17T05:00:00.000Z', value: 51213 },
+  { group: 'Dataset 2', date: '2019-01-02T05:00:00.000Z', value: 0 },
+  { group: 'Dataset 2', date: '2019-01-06T05:00:00.000Z', value: 57312 },
+  { group: 'Dataset 2', date: '2019-01-08T05:00:00.000Z', value: 27432 },
+  { group: 'Dataset 2', date: '2019-01-15T05:00:00.000Z', value: 70323 },
+  { group: 'Dataset 2', date: '2019-01-19T05:00:00.000Z', value: 21300 },
+  { group: 'Dataset 3', date: '2019-01-01T05:00:00.000Z', value: 40000 },
+  { group: 'Dataset 3', date: '2019-01-05T05:00:00.000Z', value: null },
+  { group: 'Dataset 3', date: '2019-01-08T05:00:00.000Z', value: 18000 },
+  { group: 'Dataset 3', date: '2019-01-13T05:00:00.000Z', value: 39213 },
+  { group: 'Dataset 3', date: '2019-01-17T05:00:00.000Z', value: 61213 },
+  { group: 'Dataset 4', date: '2019-01-02T05:00:00.000Z', value: 20000 },
+  { group: 'Dataset 4', date: '2019-01-06T05:00:00.000Z', value: 37312 },
+  { group: 'Dataset 4', date: '2019-01-08T05:00:00.000Z', value: 51432 },
+  { group: 'Dataset 4', date: '2019-01-15T05:00:00.000Z', value: 25332 },
+  { group: 'Dataset 4', date: '2019-01-19T05:00:00.000Z', value: null },
+]
+
+/**
+ * The dual-axes rows with the value under `value` (Carbon keeps it under `temp` / `rainfall`),
+ * which is where the ECharts and Semiotic presets read it.
+ */
+export const lineTimeSeriesDualAxesRowsData: ChartTabularData = lineTimeSeriesDualAxesData.map(
+  ({ group, date, temp, rainfall }) => ({ group, date, value: temp ?? rainfall }),
+)

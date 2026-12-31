@@ -14,13 +14,19 @@ export interface CompareShellProps {
   carbonExample?: CarbonChartExample
   /** Whether this is an extended chart (no Carbon Charts equivalent) */
   extended?: boolean
+  /**
+   * Set when the engine cannot draw this example yet. The text is shown in a banner, the engine
+   * panel is skipped and the Carbon Charts chart is shown in its place.
+   */
+  unsupported?: string
   /** Label above the engine chart; shown only when a Carbon Charts comparison is available. */
   engineLabel: string
   /**
    * The engine chart. Rendered inside the engine panel, below the label —
    * include any wrapper element (toolbar mount point, skeleton) the engine needs.
+   * Omitted when `unsupported` is set.
    */
-  children: React.ReactNode
+  children?: React.ReactNode
   /** Optional launcher bar (e.g. StackBlitz buttons) rendered below the engine panel. */
   launchers?: React.ReactNode
   /** Code shown in the tabs under the chart, keyed by tab. Tabs without content are hidden. */
@@ -36,6 +42,7 @@ export function CompareShell({
   chartClass,
   carbonExample,
   extended = false,
+  unsupported,
   engineLabel,
   children,
   launchers,
@@ -54,6 +61,8 @@ export function CompareShell({
   }
 
   const canCompare = !extended && !!carbonExample && !!chartClass
+  // Unsupported examples always show the Carbon chart, since the engine has nothing to compare.
+  const carbonVisible = canCompare && (showCarbon || !!unsupported)
 
   const visibleTabs = FRAMEWORK_TABS.filter((t) => codeTabs[t] !== undefined)
   const hasCode = visibleTabs.length > 0
@@ -85,16 +94,22 @@ export function CompareShell({
         </div>
       )}
 
-      {/* Engine panel — always shown */}
-      <div className="compare__panel compare__panel--echarts">
-        {canCompare && <div className="compare__panel-label">{engineLabel}</div>}
-        {children}
-      </div>
+      {unsupported && (
+        <div className="compare__extended-banner">Not yet supported: {unsupported}</div>
+      )}
+
+      {/* Engine panel — shown unless the engine cannot draw this example */}
+      {!unsupported && (
+        <div className="compare__panel compare__panel--echarts">
+          {canCompare && <div className="compare__panel-label">{engineLabel}</div>}
+          {children}
+        </div>
+      )}
 
       {launchers}
 
       {/* Compare toggle — only when a Carbon Charts equivalent exists */}
-      {canCompare && (
+      {canCompare && !unsupported && (
         <div className="compare__toggle">
           <Toggle
             id={`compare-toggle-${title.replace(/\s+/g, '-').toLowerCase()}`}
@@ -110,7 +125,7 @@ export function CompareShell({
       )}
 
       {/* Carbon Charts panel — revealed below when toggle is on */}
-      {canCompare && showCarbon && carbonExample && chartClass && (
+      {carbonVisible && carbonExample && chartClass && (
         <div className="compare__panel compare__panel--carbon">
           <div className="compare__panel-label">Carbon Charts</div>
           <div className="carbon-chart-holder">
