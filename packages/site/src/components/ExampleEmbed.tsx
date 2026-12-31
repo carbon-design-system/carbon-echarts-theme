@@ -5,6 +5,7 @@ import { CompareSemiotic } from './CompareSemiotic'
 import { CompareShell } from './CompareShell'
 import type { CarbonChartExample } from './CarbonChart'
 import { CarbonLineChart } from '../semiotic/CarbonLineChart'
+import { CarbonAlluvialChart } from '../semiotic/CarbonAlluvialChart'
 
 export type ExampleEngine = 'echarts' | 'semiotic'
 
@@ -62,6 +63,7 @@ function inlineDatasetImport(source: string): string {
       const body = (declarations.get(name) ?? '')
         .replace(/^export const /, 'const ')
         .replace(': ChartTabularData', '')
+        .replace(': AlluvialLink[]', '')
       return name === exportName ? body.replace(`const ${name}`, 'const data') : body
     })
     .join('\n\n')
@@ -101,7 +103,7 @@ function getVariantModule(
 }
 
 // Semiotic chart wrapper per example folder under data/semiotic.
-const semioticCharts = { line: CarbonLineChart } as const
+const semioticCharts = { line: CarbonLineChart, alluvial: CarbonAlluvialChart } as const
 
 export interface ExampleEmbedProps {
   title: string

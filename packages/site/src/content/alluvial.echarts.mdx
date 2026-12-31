@@ -1,0 +1,24 @@
+---
+title: Alluvial & Sankey — ECharts
+---
+
+## ECharts implementation notes
+
+ECharts `sankey` series accepts `nodes` (name array) and `links` (`{source, target, value}` array). `createAlluvialOptions` infers nodes from the link list automatically. A tabular adapter (`createAlluvialOptionsFromTabular`) converts `{source, target, value}` rows from a flat data array.
+
+### Opacity
+
+Link opacity matches Carbon Charts `Ke.opacity` constants:
+
+| State                  | Opacity | Description                             |
+| ---------------------- | ------- | --------------------------------------- |
+| Default (resting)      | `0.8`   | All links at rest                       |
+| Hovered adjacent       | `1.0`   | Links connected to the hovered node     |
+| Blurred (non-adjacent) | `0.3`   | Links not connected to the hovered node |
+
+Node labels remain fully opaque (`opacity: 1`) in the blur state so they stay readable during hover.
+
+### Known differences from Carbon Charts
+
+- **Intermediate node colors.** Only source-only (left-side) nodes get a palette color. Intermediate nodes in the Multiple Categories and Aligned Nodes examples use the theme's default node color.
+- **Custom colors.** A `colors` map only colors the nodes it names. Names that match no node leave all nodes uncolored.

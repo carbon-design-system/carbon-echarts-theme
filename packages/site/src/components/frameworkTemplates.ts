@@ -169,12 +169,60 @@ const cleanup = autoToolbar(wrap, echarts.getInstanceByDom, { title: 'My Chart' 
 // On cleanup: cleanup()`
 }
 
+/** React tab for an Alluvial variant file (`createAlluvialProps` + Semiotic `SankeyDiagram`). */
+function makeSemioticAlluvialReact(optionCode: string): string {
+  const code = optionCode.replace(
+    /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
+    '// The rows are listed in the "Chart data" tab.\nexport const data: AlluvialRow[] = []\n',
+  )
+  return `import { useEffect, useMemo, useRef } from 'react'
+import { SankeyDiagram } from 'semiotic/network'
+import { ThemeProvider } from 'semiotic/themes/react'
+import { tokens } from '@carbon/echarts-theme'
+import {
+  createAlluvialProps,
+  createSemioticTheme,
+  type AlluvialRow,
+} from '@carbon/echarts-theme/semiotic'
+import { createChartToolbar } from '@carbon/echarts-toolbar/vanilla'
+// Import once at your app entry point:
+// import '@carbon/echarts-toolbar/styles'
+
+${code}
+export function MyChart() {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const props = useMemo(() => createAlluvialProps(data, { ...options, themeKey: 'white' }), [])
+
+  // ── Toolbar instantiation ────────────────────────────────────────────────
+  useEffect(() => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    const toolbar = createChartToolbar(
+      wrap,
+      { type: 'sankey', data, backgroundColor: tokens.white.background },
+      { title: 'My Chart' },
+    )
+    return () => toolbar.destroy()
+  }, [])
+
+  return (
+    <div ref={wrapRef} style={{ position: 'relative' }}>
+      <ThemeProvider theme={createSemioticTheme('white')}>
+        <SankeyDiagram {...props} />
+      </ThemeProvider>
+    </div>
+  )
+}`
+}
+
 /**
  * Semiotic is React-only, so there is a single template. `optionCode` is a variant file from
  * `data/semiotic/<chart>/` that exports `data` and `options`. The options pick the chart:
- * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush.
+ * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush. Alluvial variants
+ * are recognised by their `AlluvialPresetOptions` type.
  */
 export function makeSemioticReact(optionCode: string): string {
+  if (/AlluvialPresetOptions/.test(optionCode)) return makeSemioticAlluvialReact(optionCode)
   // Variant files re-export their data from the site's shared dataset module. That path does not
   // exist outside this site, so swap in a placeholder; the rows are in the "Chart data" tab.
   const code = optionCode.replace(
