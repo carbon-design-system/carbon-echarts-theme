@@ -636,6 +636,16 @@ describe('createScatterOptions', () => {
     const opt = createScatterOptions(groupedBarData)
     expect(Array.isArray(opt.yAxis)).toBe(false)
   })
+
+  it('dual-axis — names both y axes', () => {
+    const opt = createScatterOptions(groupedBarData, {
+      secondaryGroups: ['Beta'],
+      yAxisName: 'left',
+      secondaryYAxisName: 'right',
+    })
+    const axes = opt.yAxis as Array<{ name?: string }>
+    expect(axes.map((a) => a.name)).toEqual(['left', 'right'])
+  })
 })
 
 describe('createBubbleOptions', () => {

@@ -22,6 +22,8 @@ export interface ScatterPresetOptions {
   xAxisName?: string
   /** Label for the y axis (shown in tabular view as column header) */
   yAxisName?: string
+  /** Label for the secondary (right) y axis in dual-axis mode */
+  secondaryYAxisName?: string
 }
 
 export interface BubblePresetOptions extends ScatterPresetOptions {
@@ -63,6 +65,7 @@ export function createScatterOptions(
     colorScheme = 'light',
     xAxisName,
     yAxisName,
+    secondaryYAxisName,
   } = opts
   const hasDualAxis = secondaryGroups.length > 0
 
@@ -123,9 +126,10 @@ export function createScatterOptions(
 
   type YAxisEntry = { type: 'value'; splitLine?: { show: boolean } }
   const yAxisWithName = hasDualAxis
-    ? (yAxis as YAxisEntry[]).map((a: YAxisEntry, i: number) =>
-        i === 0 && yAxisName ? { ...a, name: yAxisName } : a,
-      )
+    ? (yAxis as YAxisEntry[]).map((a: YAxisEntry, i: number) => {
+        const name = i === 0 ? yAxisName : secondaryYAxisName
+        return name ? { ...a, name } : a
+      })
     : yAxisName
       ? { ...(yAxis as object), name: yAxisName }
       : yAxis
