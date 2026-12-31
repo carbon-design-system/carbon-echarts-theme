@@ -304,8 +304,10 @@ export function createLineProps(
 /**
  * Structural subset of Semiotic's `MinimapChartProps`: the line props, without the legend
  * interaction mode (not supported by the minimap chart), plus the overview configuration.
+ * `fillArea` is a plain boolean here (the minimap chart cannot fill selected groups only).
  */
-export type SemioticMinimapLineProps = Omit<SemioticLineProps, 'legendInteraction'> & {
+export type SemioticMinimapLineProps = Omit<SemioticLineProps, 'legendInteraction' | 'fillArea'> & {
+  fillArea?: boolean
   minimap: { height: number }
 }
 
@@ -319,7 +321,14 @@ export function createMinimapLineProps(
 ): SemioticMinimapLineProps {
   const props: Partial<SemioticLineProps> = createLineProps(data, opts)
   delete props.legendInteraction
-  return { ...(props as Omit<SemioticLineProps, 'legendInteraction'>), minimap: { height: 60 } }
+  const { fillArea, ...rest } = props as Omit<SemioticLineProps, 'legendInteraction'>
+  return {
+    ...rest,
+    ...(fillArea !== undefined
+      ? { fillArea: Array.isArray(fillArea) ? fillArea.length > 0 : fillArea }
+      : {}),
+    minimap: { height: 60 },
+  }
 }
 
 /** One Y axis of a dual-axis line chart. */
