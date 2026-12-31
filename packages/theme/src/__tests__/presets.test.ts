@@ -984,13 +984,13 @@ describe('createAlluvialOptions', () => {
     expect(s[0]?.blur.label.opacity).toBe(1)
   })
 
-  it('label formatter appends total value in parentheses', () => {
-    // A total: 10+5=15, B total: 10+8=18, C total: 5, D total: 8
+  it('label formatter appends the flow through the node in parentheses', () => {
+    // A: out 15, B: in 10 / out 8 → 10 (not 18), C: in 5, D: in 8
     const opt = createAlluvialOptions(alluvialData)
     const s = opt.series as Array<{ label: { formatter: (p: { name: string }) => string } }>
     const fmt = s[0]?.label.formatter
     expect(fmt?.({ name: 'A' })).toBe('A (15)')
-    expect(fmt?.({ name: 'B' })).toBe('B (18)')
+    expect(fmt?.({ name: 'B' })).toBe('B (10)')
     expect(fmt?.({ name: 'C' })).toBe('C (5)')
     expect(fmt?.({ name: 'D' })).toBe('D (8)')
   })
