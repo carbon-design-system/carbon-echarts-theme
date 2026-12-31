@@ -2,6 +2,8 @@
 title: Line chart
 ---
 
+Line charts are graphical representations of data points connected by straight lines. They are commonly used to display trends or patterns over time or across different categories. In a line chart, the horizontal axis typically represents the independent variable, such as time or categories, while the vertical axis represents the dependent variable, such as numerical values or frequencies. Each data point is plotted as a marker, and the lines connecting them provide a visual representation of the progression or relationship between the data points. Line charts are particularly effective for illustrating trends, fluctuations, or correlations in data, making them valuable tools for data analysis, forecasting, and communication. They are widely used in fields such as finance, economics, science, and engineering to visualize time-series data, track performance metrics, and communicate insights to stakeholders. Line charts offer a clear and concise way to convey complex information, enabling users to make informed decisions and derive actionable insights from their data.
+
 ## Usage
 
 Use a line chart to display trends or changes over time. Line charts are best for continuous data with many data points where the shape of the trend matters.
@@ -34,7 +36,3 @@ Use the categorical palette; each series gets a distinct color. Avoid more than 
 - Use both line style (solid, dashed, dotted) and color to differentiate series.
 - Provide a descriptive title and axis labels.
 - Ensure the tooltip contains all series values at the hovered point.
-
-## ECharts implementation notes
-
-For time-series data, set `xAxis.type: 'time'` and provide ISO date strings or timestamp values. Step lines use `series[].step: 'start' | 'middle' | 'end'`.

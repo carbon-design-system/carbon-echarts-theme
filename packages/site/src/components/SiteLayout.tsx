@@ -103,7 +103,6 @@ const NAV: NavGroup[] = [
     label: 'Semiotic (exploration)',
     items: [
       { label: 'Bar (simple)', path: '/semiotic/bar' },
-      { label: 'Line', path: '/semiotic/line' },
       { label: 'Heatmap', path: '/semiotic/heatmap' },
     ],
   },

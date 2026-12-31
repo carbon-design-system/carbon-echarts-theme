@@ -57,7 +57,6 @@ import { GanttPage } from './charts/extended/GanttPage'
 
 // Exploration
 import { SemioticBarPage } from './charts/SemioticBarPage'
-import { SemioticLinePage } from './charts/SemioticLinePage'
 import { SemioticHeatmapPage } from './charts/SemioticHeatmapPage'
 
 export function App() {
@@ -119,7 +118,6 @@ export function App() {
 
           {/* Exploration */}
           <Route path="/semiotic/bar" element={<SemioticBarPage />} />
-          <Route path="/semiotic/line" element={<SemioticLinePage />} />
           <Route path="/semiotic/heatmap" element={<SemioticHeatmapPage />} />
 
           {/* 404 fallback */}

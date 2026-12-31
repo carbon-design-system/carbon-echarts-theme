@@ -37,10 +37,11 @@ interface SemioticCompareItem {
 }
 
 /**
- * Exploration: the same Carbon line datasets rendered side-by-side with Semiotic and
- * with ECharts, both themed from @carbon/echarts-theme and using the shared Carbon toolbar.
+ * Semiotic tab of the Line page: the same Carbon line datasets rendered side-by-side with
+ * Semiotic and with ECharts, both themed from @carbon/echarts-theme and using the shared
+ * Carbon toolbar.
  */
-export function SemioticLinePage() {
+export function LineSemioticTab() {
   const { theme } = useTheme()
 
   const examples: SemioticCompareItem[] = [
@@ -236,35 +237,21 @@ export function SemioticLinePage() {
   ]
 
   return (
-    <div className="chart-page">
-      <div className="chart-page__hero">
-        <h1 className="chart-page__title">Semiotic: line chart (exploration)</h1>
-        <p className="chart-page__description">
-          The same Carbon multi-series line datasets rendered side-by-side with Semiotic (SVG/D3)
-          and ECharts (Canvas/SVG), using shared @carbon/echarts-theme tokens, palettes, and the
-          Carbon toolbar.
-        </p>
-      </div>
-      <div className="chart-page__body">
-        {examples.map((ex, idx) => (
-          <div
-            key={idx}
-            className="chart-page__examples"
-            style={{ marginTop: idx === 0 ? 0 : '2.5rem' }}
-          >
-            <div className="compare">
-              <div className="compare__header">
-                <h3 className="compare__title">{ex.title} (Semiotic)</h3>
-                {ex.subtitle && <p className="compare__subtitle">{ex.subtitle}</p>}
-              </div>
-              <div className="compare__panel compare__panel--echarts">
-                <CarbonLineChart {...ex.semioticProps} />
-              </div>
+    <div>
+      {examples.map((ex, idx) => (
+        <div key={idx} style={{ marginTop: idx === 0 ? 0 : '2.5rem' }}>
+          <div className="compare">
+            <div className="compare__header">
+              <h3 className="compare__title">{ex.title} (Semiotic)</h3>
+              {ex.subtitle && <p className="compare__subtitle">{ex.subtitle}</p>}
             </div>
-            <Compare title={`${ex.title} (ECharts)`} echartsOption={ex.echartsOption} />
+            <div className="compare__panel compare__panel--echarts">
+              <CarbonLineChart {...ex.semioticProps} />
+            </div>
           </div>
-        ))}
-      </div>
+          <Compare title={`${ex.title} (ECharts)`} echartsOption={ex.echartsOption} />
+        </div>
+      ))}
     </div>
   )
 }
