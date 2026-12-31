@@ -1,4 +1,6 @@
 export { createSemioticTheme, colorSchemeFor } from './theme'
+export { createBoxplotProps } from './boxplot'
+export type { BoxplotPresetOptions, BoxplotRow, SemioticBoxplotProps } from './boxplot'
 export type { CarbonSemioticTheme } from './theme'
 export { createBarProps } from './bar'
 export type { BarPresetOptions, BarRow, SemioticBarProps, SemioticThresholdDef } from './bar'

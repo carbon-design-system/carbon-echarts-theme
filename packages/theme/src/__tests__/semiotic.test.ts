@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   createBarProps,
+  createBoxplotProps,
   createLineProps,
   createMinimapLineProps,
   createMultiAxisLineProps,
@@ -344,5 +345,54 @@ describe('createHeatmapProps', () => {
   it('lets an explicit cellBorderColor win over themeKey', () => {
     const props = createHeatmapProps(heatmapData, { themeKey: 'g100', cellBorderColor: '#ff0000' })
     expect(props.cellBorderColor).toBe('#ff0000')
+  })
+})
+
+describe('createBoxplotProps', () => {
+  const boxplotData = [
+    { group: 'Q1', key: 'Monday', value: 65000 },
+    { group: 'Q1', key: 'Tuesday', value: 29123 },
+    { group: 'Q2', key: 'Monday', value: 32432 },
+    { group: 'Q2', key: 'Tuesday', value: null },
+  ]
+
+  it('keeps one `{ group, value }` row per numeric observation', () => {
+    const props = createBoxplotProps(boxplotData)
+    expect(props.data).toEqual([
+      { group: 'Q1', value: 65000 },
+      { group: 'Q1', value: 29123 },
+      { group: 'Q2', value: 32432 },
+    ])
+    expect(props).toMatchObject({ categoryAccessor: 'group', valueAccessor: 'value' })
+  })
+
+  it('maps `horizontal` to the orientation', () => {
+    expect(createBoxplotProps(boxplotData).orientation).toBe('vertical')
+    expect(createBoxplotProps(boxplotData, { horizontal: true }).orientation).toBe('horizontal')
+  })
+
+  it('draws every box in the first Carbon palette colour, unless overridden', () => {
+    expect(createBoxplotProps(boxplotData).color).toBe(pickColors(1, 'light')[0])
+    expect(createBoxplotProps(boxplotData, { themeKey: 'g100' }).color).toBe(
+      pickColors(1, 'dark')[0],
+    )
+    expect(createBoxplotProps(boxplotData, { color: '#123456' }).color).toBe('#123456')
+  })
+
+  it('follows the container width unless a width is given', () => {
+    const responsive = createBoxplotProps(boxplotData)
+    expect(responsive.responsiveWidth).toBe(true)
+    expect('width' in responsive).toBe(false)
+
+    const fixed = createBoxplotProps(boxplotData, { width: 400, height: 300 })
+    expect(fixed).toMatchObject({ width: 400, height: 300 })
+    expect('responsiveWidth' in fixed).toBe(false)
+  })
+
+  it('formats values with locale separators unless a formatter is given', () => {
+    expect(createBoxplotProps(boxplotData).valueFormat(65000)).toBe((65000).toLocaleString())
+    expect(createBoxplotProps(boxplotData, { valueFormatter: (v) => `${v}!` }).valueFormat(1)).toBe(
+      '1!',
+    )
   })
 })
