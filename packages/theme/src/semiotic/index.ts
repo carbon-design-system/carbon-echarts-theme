@@ -21,3 +21,5 @@ export type {
 } from './line'
 export { createHeatmapProps } from './heatmap'
 export type { HeatmapPresetOptions, HeatmapRow, SemioticHeatmapProps } from './heatmap'
+export { createScatterProps } from './scatter'
+export type { ScatterPresetOptions, ScatterRow, SemioticScatterProps } from './scatter'

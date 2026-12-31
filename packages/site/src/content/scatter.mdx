@@ -1,16 +1,17 @@
 ---
-title: Scatter & Bubble chart
+title: Scatter chart
 ---
+
+Scatter Charts are graphical representations of data points plotted on a two-dimensional coordinate system. Each data point is represented by a marker, such as a dot or a symbol, with its position determined by the values of two variables. One variable is plotted along the horizontal axis (x-axis), while the other variable is plotted along the vertical axis (y-axis). Scatter charts are particularly useful for visualizing the relationship or correlation between two variables. They allow analysts to identify patterns, trends, or clusters within the data and assess the strength and direction of the relationship between the variables. Scatter charts are commonly used in fields such as statistics, engineering, and social sciences for exploratory data analysis, hypothesis testing, and predictive modeling. They provide a powerful tool for gaining insights into the nature of relationships between variables and making data-driven decisions based on observed patterns.
 
 ## Usage
 
-Scatter charts show the relationship (correlation) between two continuous variables. Each point represents one observation. Bubble charts add a third dimension by encoding a numeric value in the circle's size.
+Scatter charts show the relationship (correlation) between two continuous variables. Each point represents one observation.
 
 **When to use:**
 
 - Exploring correlation or distribution between two variables
 - Identifying clusters, outliers, or trends in a dataset
-- Bubble: when a third continuous variable adds meaningful context
 
 **When not to use:**
 
@@ -25,8 +26,3 @@ Scatter charts show the relationship (correlation) between two continuous variab
 ## Accessibility
 
 - Always provide tooltips with exact values.
-- Avoid relying on point size alone to convey meaning — include the value in the tooltip.
-
-## ECharts implementation notes
-
-Bubble charts use the `scatter` series type. Encode the third dimension as `symbolSize` via a callback: `symbolSize: (data) => Math.sqrt(data[2]) * 5`. The `createBubbleOptions` preset handles this automatically.

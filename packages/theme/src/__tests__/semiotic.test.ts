@@ -7,6 +7,7 @@ import {
   createStepLineProps,
   createTimeSeriesLineProps,
   createHeatmapProps,
+  createScatterProps,
   createSemioticTheme,
   colorSchemeFor,
 } from '../semiotic'
@@ -344,5 +345,96 @@ describe('createHeatmapProps', () => {
   it('lets an explicit cellBorderColor win over themeKey', () => {
     const props = createHeatmapProps(heatmapData, { themeKey: 'g100', cellBorderColor: '#ff0000' })
     expect(props.cellBorderColor).toBe('#ff0000')
+  })
+})
+
+describe('createScatterProps', () => {
+  const linearData = [
+    { group: 'Dataset 1', key: 5000, value: 32100 },
+    { group: 'Dataset 1', key: 3000, value: 25100 },
+    { group: 'Dataset 2', key: 5000, value: 32100 },
+  ]
+  const discreteData = [
+    { group: 'Dataset 1', key: 'Qty', value: 34200 },
+    { group: 'Dataset 1', key: 'More', value: 23500 },
+    { group: 'Dataset 2', key: 'Qty', value: 12000 },
+    { group: 'Dataset 2', key: 'More', value: null },
+  ]
+  const dateData = [
+    { group: 'Dataset 1', date: '2023-01-01', value: 50000 },
+    { group: 'Dataset 1', date: '2023-01-08', value: null },
+    { group: 'Dataset 2', date: '2023-01-02', value: 0 },
+  ]
+
+  it('maps linear rows to numeric x and one colour per group', () => {
+    const props = createScatterProps(linearData)
+    expect(props.data).toEqual([
+      { group: 'Dataset 1', x: 5000, value: 32100 },
+      { group: 'Dataset 1', x: 3000, value: 25100 },
+      { group: 'Dataset 2', x: 5000, value: 32100 },
+    ])
+    expect(props).toMatchObject({ xAccessor: 'x', yAccessor: 'value', colorBy: 'group' })
+    expect(props.xScaleType).toBeUndefined()
+    expect(Object.keys(props.colorScheme)).toEqual(['Dataset 1', 'Dataset 2'])
+  })
+
+  it('maps discrete categories to indices and formats them back to their labels', () => {
+    const props = createScatterProps(discreteData)
+    expect(props.data.map((r) => [r.x, r.category])).toEqual([
+      [0, 'Qty'],
+      [1, 'More'],
+      [0, 'Qty'],
+    ])
+    expect(props.xExtent).toEqual([-0.5, 1.5])
+    expect(props.xFormat?.(1)).toBe('More')
+    expect(props.frameProps?.axes?.[0]).toMatchObject({ orient: 'bottom', tickValues: [0, 1] })
+  })
+
+  it('detects dates and uses a time scale', () => {
+    const props = createScatterProps(dateData)
+    expect(props.xScaleType).toBe('time')
+    expect(props.data).toEqual([
+      { group: 'Dataset 1', x: '2023-01-01', value: 50000 },
+      { group: 'Dataset 2', x: '2023-01-02', value: 0 },
+    ])
+  })
+
+  it('drops rows without a numeric value', () => {
+    expect(createScatterProps(dateData).data).toHaveLength(2)
+    expect(createScatterProps([{ group: 'A', key: 1, value: null }]).data).toEqual([])
+  })
+
+  it('shows the legend for more than one group, unless overridden', () => {
+    expect(createScatterProps(linearData).showLegend).toBe(true)
+    expect(createScatterProps(linearData.slice(0, 2)).showLegend).toBe(false)
+    expect(createScatterProps(linearData, { showLegend: false }).showLegend).toBe(false)
+  })
+
+  it('uses the dark palette for dark themes and honours colour overrides', () => {
+    expect(Object.values(createScatterProps(linearData).colorScheme)).toEqual(
+      pickColors(2, 'light'),
+    )
+    expect(Object.values(createScatterProps(linearData, { themeKey: 'g100' }).colorScheme)).toEqual(
+      pickColors(2, 'dark'),
+    )
+    expect(
+      createScatterProps(linearData, { colors: { 'Dataset 1': '#123456' } }).colorScheme[
+        'Dataset 1'
+      ],
+    ).toBe('#123456')
+  })
+
+  it('follows the container width unless a width is given', () => {
+    const responsive = createScatterProps(linearData)
+    expect(responsive.responsiveWidth).toBe(true)
+    expect('width' in responsive).toBe(false)
+    const fixed = createScatterProps(linearData, { width: 400, height: 300 })
+    expect(fixed).toMatchObject({ width: 400, height: 300 })
+    expect('responsiveWidth' in fixed).toBe(false)
+  })
+
+  it('passes loading through', () => {
+    expect(createScatterProps([], { loading: true }).loading).toBe(true)
+    expect('loading' in createScatterProps([])).toBe(false)
   })
 })
