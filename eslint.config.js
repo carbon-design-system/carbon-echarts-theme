@@ -78,6 +78,8 @@ export default [
   // Chart variants are copied on their own into generated StackBlitz projects (as
   // `src/option.ts`), so they must not depend on sibling files. `index.ts` barrels
   // only re-export variants and are never shipped, so they are exempt.
+  // The one exception is `import { x as data } from '../../datasets/<name>'`: ExampleEmbed
+  // inlines that dataset into the shipped source (see `inlineDatasetImport`).
   {
     files: ['packages/site/src/data/echarts/*/*.ts'],
     ignores: ['packages/site/src/data/echarts/*/index.ts'],
@@ -87,9 +89,9 @@ export default [
         {
           patterns: [
             {
-              regex: '^\\.{1,2}(/|$)',
+              regex: '^(?!\\.\\./\\.\\./datasets/)\\.{1,2}(/|$)',
               message:
-                'Variant files must be self-contained: StackBlitz projects ship only this file. Inline the data instead of importing a sibling.',
+                'Variant files must be self-contained: StackBlitz projects ship only this file. Inline the data instead of importing a sibling (only `../../datasets/<name>` imports are inlined).',
             },
           ],
         },

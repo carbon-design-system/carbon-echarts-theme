@@ -15,6 +15,59 @@ const exampleSources = import.meta.glob(['../data/echarts/*/*.ts', '../data/semi
   eager: true,
 }) as Record<string, string>
 
+// Source of the shared datasets that ECharts variants import (`import { x as data } from '../../datasets/<name>'`).
+const datasetSources = import.meta.glob('../data/datasets/*.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>
+
+const DATASET_IMPORT = /^import \{ (\w+) as data \} from '\.\.\/\.\.\/datasets\/(\w+)'\n/m
+
+/**
+ * StackBlitz and the code tabs get a variant file as a standalone `src/option.ts`, where the
+ * relative dataset import would not resolve. Replace it with the dataset's declaration(s).
+ */
+function inlineDatasetImport(source: string): string {
+  const match = DATASET_IMPORT.exec(source)
+  if (!match) return source
+  const [importLine, exportName, datasetName] = match
+  const datasetSource = datasetSources[`../data/datasets/${datasetName}.ts`]
+  if (!datasetSource) return source
+
+  // Declarations are separated by blank lines; a doc comment above one is dropped.
+  const declarations = new Map<string, string>()
+  for (const block of datasetSource.split('\n\n')) {
+    const found = /^export const (\w+)/m.exec(block)
+    if (found) {
+      declarations.set(found[1], block.slice(block.indexOf('export const ')).trimEnd())
+    }
+  }
+
+  // Dependencies first (e.g. the dual-axis rows are derived from the Carbon-shaped rows).
+  const ordered: string[] = []
+  const visit = (name: string) => {
+    if (ordered.includes(name)) return
+    const body = declarations.get(name)
+    if (!body) return
+    for (const other of declarations.keys()) {
+      if (other !== name && new RegExp(`\\b${other}\\b`).test(body)) visit(other)
+    }
+    ordered.push(name)
+  }
+  visit(exportName)
+
+  const inlined = ordered
+    .map((name) => {
+      const body = (declarations.get(name) ?? '')
+        .replace(/^export const /, 'const ')
+        .replace(': ChartTabularData', '')
+      return name === exportName ? body.replace(`const ${name}`, 'const data') : body
+    })
+    .join('\n\n')
+  return source.replace(importLine, `\n${inlined}\n`)
+}
+
 // Eager JS-value imports of all variant modules (no ?raw — real exports).
 const variantModules = import.meta.glob(['../data/echarts/*/*.ts', '../data/semiotic/*/*.ts'], {
   eager: true,
@@ -34,7 +87,8 @@ function findVariantPath(
 
 function resolveOptionCode(engine: ExampleEngine, example: string, variant?: string): string {
   const key = findVariantPath(Object.keys(exampleSources), engine, example, variant)
-  return key ? (exampleSources[key] ?? '') : ''
+  const source = key ? (exampleSources[key] ?? '') : ''
+  return engine === 'echarts' ? inlineDatasetImport(source) : source
 }
 
 function getVariantModule(
