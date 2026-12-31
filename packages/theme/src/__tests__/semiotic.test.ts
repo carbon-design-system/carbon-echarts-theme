@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import {
   createBarProps,
   createLineProps,
+  createMinimapLineProps,
+  createMultiAxisLineProps,
   createStepLineProps,
   createTimeSeriesLineProps,
   createHeatmapProps,
@@ -189,6 +191,49 @@ describe('createLineProps', () => {
       orient: 'bottom',
       autoRotate: true,
     })
+  })
+
+  it('passes loading through only when set', () => {
+    expect(createLineProps(lineData, { loading: true }).loading).toBe(true)
+    expect(createLineProps(lineData).loading).toBeUndefined()
+  })
+})
+
+describe('createMinimapLineProps', () => {
+  it('drops legendInteraction and adds a minimap overview', () => {
+    const props = createMinimapLineProps(timeSeriesData, { timeSeries: true })
+    expect(props.minimap).toEqual({ height: 60 })
+    expect('legendInteraction' in props).toBe(false)
+    expect(props.data).toHaveLength(2)
+  })
+})
+
+describe('createMultiAxisLineProps', () => {
+  const dual = [
+    { group: 'Temperature', date: '2019-01-01', value: 10 },
+    { group: 'Temperature', date: '2019-01-02', value: 12 },
+    { group: 'Rainfall', date: '2019-01-01', value: 80 },
+    { group: 'Rainfall', date: '2019-01-02', value: 60 },
+  ]
+
+  it('pivots rows to one field per group and one series per axis', () => {
+    const props = createMultiAxisLineProps(dual, {
+      secondaryGroups: ['Rainfall'],
+      yLabel: 'Temp (°C)',
+      secondaryLabel: 'Rainfall (mm)',
+    })
+    expect(props.data).toHaveLength(2)
+    expect(props.data[0]).toMatchObject({ Temperature: 10, Rainfall: 80 })
+    expect(props.data[0].x).toBeInstanceOf(Date)
+    expect(props.series.map((s) => s.yAccessor)).toEqual(['Temperature', 'Rainfall'])
+    expect(props.series.map((s) => s.label)).toEqual(['Temp (°C)', 'Rainfall (mm)'])
+  })
+
+  it('puts the secondary group on the second axis regardless of row order', () => {
+    const props = createMultiAxisLineProps([...dual].reverse(), {
+      secondaryGroups: ['Temperature'],
+    })
+    expect(props.series.map((s) => s.yAccessor)).toEqual(['Rainfall', 'Temperature'])
   })
 })
 
