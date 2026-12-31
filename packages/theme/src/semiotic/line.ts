@@ -73,6 +73,20 @@ export interface LinePresetOptions {
   legendPosition?: 'bottom' | 'top' | 'left' | 'right'
   /** Legend interaction mode ('isolate', 'highlight', 'none'). Default `'isolate'`. */
   legendInteraction?: SemioticLegendInteraction
+  /** Show Semiotic's loading skeleton in place of the chart (Carbon `data: { loading: true }`). */
+  loading?: boolean
+  /**
+   * Dual axes: groups drawn against a secondary (right) Y axis. Read by
+   * `createMultiAxisLineProps`, which expects exactly one primary and one secondary group.
+   */
+  secondaryGroups?: string[]
+  /** Right Y-axis label for dual axes. */
+  secondaryLabel?: string
+  /**
+   * Add a brushable overview under the chart (Carbon's zoom bar). Read by
+   * `createMinimapLineProps`.
+   */
+  zoomBar?: boolean
 }
 
 export interface LineRow {
@@ -118,6 +132,7 @@ export interface SemioticLineProps {
   legendPosition: 'bottom' | 'top' | 'left' | 'right'
   legendInteraction: SemioticLegendInteraction
   enableHover: boolean
+  loading?: boolean
   /** Follow the parent container's width. Set unless an explicit `width` was given. */
   responsiveWidth?: boolean
   width?: number
@@ -279,9 +294,110 @@ export function createLineProps(
     legendPosition: opts.legendPosition ?? 'bottom',
     legendInteraction: opts.legendInteraction ?? 'isolate',
     enableHover: true,
+    ...(opts.loading ? { loading: true } : {}),
     ...(opts.width !== undefined ? { width: opts.width } : { responsiveWidth: true }),
     ...(opts.height !== undefined && { height: opts.height }),
     ...(frameProps ? { frameProps } : {}),
+  }
+}
+
+/**
+ * Structural subset of Semiotic's `MinimapChartProps`: the line props, without the legend
+ * interaction mode (not supported by the minimap chart), plus the overview configuration.
+ */
+export type SemioticMinimapLineProps = Omit<SemioticLineProps, 'legendInteraction'> & {
+  minimap: { height: number }
+}
+
+/**
+ * Line chart with a brushable overview below it — the Semiotic counterpart of Carbon's zoom bar.
+ * Spread the result into Semiotic's `MinimapChart`.
+ */
+export function createMinimapLineProps(
+  data: ChartTabularData,
+  opts: LinePresetOptions = {},
+): SemioticMinimapLineProps {
+  const props: Partial<SemioticLineProps> = createLineProps(data, opts)
+  delete props.legendInteraction
+  return { ...(props as Omit<SemioticLineProps, 'legendInteraction'>), minimap: { height: 60 } }
+}
+
+/** One Y axis of a dual-axis line chart. */
+export interface SemioticMultiAxisSeries {
+  /** Field of the data row that holds this series' values. */
+  yAccessor: string
+  label?: string
+  color?: string
+}
+
+/**
+ * Structural subset of Semiotic's `MultiAxisLineChartProps`. Each row is
+ * `{ x, [group]: value }`: one field per group, one row per x value.
+ */
+export interface SemioticMultiAxisLineProps {
+  data: Array<Record<string, number | Date | string>>
+  xAccessor: 'x'
+  series: SemioticMultiAxisSeries[]
+  title?: string
+  xLabel?: string
+  description?: string
+  summary?: string
+  curve?: SemioticCurve
+  showGrid: boolean
+  showLegend: boolean
+  legendPosition: 'bottom' | 'top' | 'left' | 'right'
+  legendInteraction: SemioticLegendInteraction
+  enableHover: boolean
+  responsiveWidth?: boolean
+  width?: number
+  height?: number
+}
+
+/**
+ * Dual-axis line chart for Semiotic's `MultiAxisLineChart`: the first group is drawn against the
+ * left Y axis, the group named in `opts.secondaryGroups` against the right one.
+ * `yLabel` and `secondaryLabel` name the two axes.
+ */
+export function createMultiAxisLineProps(
+  data: ChartTabularData,
+  opts: LinePresetOptions = {},
+): SemioticMultiAxisLineProps {
+  const rows = toRawLineRows(data)
+  const groups = [...new Set(rows.map((r) => r.group))]
+  const secondary = opts.secondaryGroups?.[0]
+  const ordered = secondary ? [...groups.filter((g) => g !== secondary), secondary] : groups
+  const palette = pickColors(ordered.length, colorSchemeFor(opts.themeKey ?? 'white'))
+  const labels = [opts.yLabel, opts.secondaryLabel]
+
+  const byX = new Map<string, Record<string, number | Date | string>>()
+  for (const r of rows) {
+    const x = r.rawX instanceof Date ? r.rawX : new Date(r.rawX)
+    const key = String(x.getTime())
+    const row = byX.get(key) ?? { x }
+    row[r.group] = r.value
+    byX.set(key, row)
+  }
+
+  return {
+    data: [...byX.values()].sort((a, b) => Number(a.x) - Number(b.x)),
+    xAccessor: 'x',
+    series: ordered.map((g, i) => ({
+      yAccessor: g,
+      label: labels[i] ?? g,
+      color: opts.colors?.[g] ?? palette[i],
+    })),
+    title: opts.title,
+    xLabel: opts.xLabel,
+    ...(opts.description ? { description: opts.description } : {}),
+    ...(opts.summary ? { summary: opts.summary } : {}),
+    curve: opts.step ? 'stepAfter' : (opts.curve ?? 'linear'),
+    showGrid: true,
+    showLegend: opts.showLegend ?? true,
+    legendPosition: opts.legendPosition ?? 'bottom',
+    legendInteraction: opts.legendInteraction ?? 'isolate',
+    enableHover: true,
+    ...(opts.width !== undefined ? { width: opts.width } : { responsiveWidth: true }),
+    ...(opts.height !== undefined && { height: opts.height }),
   }
 }
 
