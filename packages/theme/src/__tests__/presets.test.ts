@@ -659,6 +659,15 @@ describe('createBubbleOptions', () => {
     expect(s[0]?.type).toBe('scatter')
     expect(typeof s[0]?.symbolSize).toBe('function')
   })
+
+  it('centres axis titles so long titles are not clipped', () => {
+    const opt = createBubbleOptions([{ group: 'A', key: 1, value: 10, size: 100 }], {
+      xAxisName: 'Problems',
+      yAxisName: 'Products',
+    })
+    expect(opt.xAxis).toMatchObject({ name: 'Problems', nameLocation: 'middle' })
+    expect(opt.yAxis).toMatchObject({ name: 'Products', nameLocation: 'middle', nameRotate: 90 })
+  })
 })
 
 // ── Heatmap ───────────────────────────────────────────────────────────────────
