@@ -40,15 +40,14 @@ const optionsVertical: BoxplotChartOptions = {
   height: '400px',
 }
 
-export const examples: Example[] = [
-  {
-    options: optionsHorizontal,
-    data,
-    tags: ['test'],
-  },
-  {
-    options: optionsVertical,
-    data,
-    tags: ['test'],
-  },
-]
+export const boxplotHorizontalExample: Example = {
+  options: optionsHorizontal,
+  data,
+  tags: ['test'],
+}
+
+export const boxplotVerticalExample: Example = {
+  options: optionsVertical,
+  data,
+  tags: ['test'],
+}

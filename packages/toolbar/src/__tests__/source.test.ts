@@ -129,6 +129,38 @@ describe('buildTableFromData', () => {
     expect(result?.headers.map((h) => h.header)).toEqual(['Group', 'Key', 'Value'])
     expect(result?.rows[0]).toEqual({ id: '0', group: 'Dataset 1', x: 'Qty', value: 34200 })
   })
+
+  it('summarises boxplot observations like the Carbon Charts table', () => {
+    const observations = [65000, 29123, 35213, 51213, 16932]
+    const boxplotData = [
+      ...observations.map((value) => ({ group: 'Q1', key: 'Day', value })),
+      ...[1, 2, 3, 4, 100].map((value) => ({ group: 'Q2', key: 'Day', value })),
+    ]
+    const result = buildTableFromData(boxplotData, 'boxplot')
+    expect(result?.headers.map((h) => h.header)).toEqual([
+      'Group',
+      'Minimum',
+      'Q1',
+      'Median',
+      'Q3',
+      'Maximum',
+      'IQR',
+      'Outlier(s)',
+    ])
+    expect(result?.rows[0]).toEqual({
+      id: '0',
+      group: 'Q1',
+      minimum: 16932,
+      q1: 29123,
+      median: 35213,
+      q3: 51213,
+      maximum: 65000,
+      iqr: 22090,
+      outliers: '\u2013',
+    })
+    // 100 is beyond Q3 + 1.5 × IQR, so it is an outlier and the whisker stops at 4.
+    expect(result?.rows[1]).toMatchObject({ maximum: 4, outliers: '100' })
+  })
 })
 
 describe('mergeSvgLayers', () => {

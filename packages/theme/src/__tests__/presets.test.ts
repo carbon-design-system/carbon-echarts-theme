@@ -848,6 +848,26 @@ describe('createBoxplotOptions', () => {
     expect(s[0]?.data[0]?.length).toBe(5)
   })
 
+  it('draws values beyond 1.5 × IQR as outliers and stops the whisker before them', () => {
+    const opt = createBoxplotOptions([
+      ...[1, 2, 3, 4, 100].map((value) => ({ group: 'Set A', value })),
+    ])
+    const s = opt.series as Array<{ type: string; data: number[][] }>
+    expect(s[0]?.data[0]).toEqual([1, 2, 3, 4, 4])
+    expect(s[1]).toMatchObject({ type: 'scatter', data: [[0, 100]] })
+  })
+
+  it('adds no outlier series when nothing is an outlier', () => {
+    const opt = createBoxplotOptions(bpData)
+    expect((opt.series as unknown[]).length).toBe(1)
+  })
+
+  it('computes quartiles by linear interpolation', () => {
+    const opt = createBoxplotOptions([1, 2, 3, 4].map((value) => ({ group: 'Set A', value })))
+    const s = opt.series as Array<{ data: number[][] }>
+    expect(s[0]?.data[0]).toEqual([1, 1.75, 2.5, 3.25, 4])
+  })
+
   it('horizontal — yAxis type is category', () => {
     const opt = createBoxplotOptions(bpData, { horizontal: true })
     expect((opt.yAxis as { type: string }).type).toBe('category')

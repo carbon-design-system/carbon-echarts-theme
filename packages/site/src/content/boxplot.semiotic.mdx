@@ -1,0 +1,7 @@
+---
+title: Boxplot — Semiotic
+---
+
+## Semiotic implementation notes
+
+Semiotic's `BoxPlot` takes the raw observations and computes the five-number summary itself: the box spans Q1 to Q3, the whiskers reach the furthest values within 1.5×IQR, and values beyond that are drawn as outliers. `createBoxplotProps` maps the Carbon `{ group, value }` rows to `BoxPlot` props, and `horizontal` switches the `orientation`.
