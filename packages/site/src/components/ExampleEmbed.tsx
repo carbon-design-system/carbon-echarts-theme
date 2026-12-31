@@ -5,6 +5,7 @@ import { CompareSemiotic } from './CompareSemiotic'
 import { CompareShell } from './CompareShell'
 import type { CarbonChartExample } from './CarbonChart'
 import { CarbonLineChart } from '../semiotic/CarbonLineChart'
+import { CarbonBoxplotChart } from '../semiotic/CarbonBoxplotChart'
 
 export type ExampleEngine = 'echarts' | 'semiotic'
 
@@ -101,7 +102,7 @@ function getVariantModule(
 }
 
 // Semiotic chart wrapper per example folder under data/semiotic.
-const semioticCharts = { line: CarbonLineChart } as const
+const semioticCharts = { line: CarbonLineChart, boxplot: CarbonBoxplotChart } as const
 
 export interface ExampleEmbedProps {
   title: string

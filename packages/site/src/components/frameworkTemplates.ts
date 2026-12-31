@@ -169,12 +169,56 @@ const cleanup = autoToolbar(wrap, echarts.getInstanceByDom, { title: 'My Chart' 
 // On cleanup: cleanup()`
 }
 
+/** React tab for a Boxplot variant file (`createBoxplotProps` + Semiotic `BoxPlot`). */
+function makeSemioticBoxplotReact(optionCode: string): string {
+  const code = optionCode.replace(
+    /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
+    '// The rows are listed in the "Chart data" tab.\nexport const data: ChartTabularData = []\n',
+  )
+  return `import { useEffect, useMemo, useRef } from 'react'
+import { BoxPlot } from 'semiotic/ordinal'
+import { ThemeProvider } from 'semiotic/themes/react'
+import { tokens, type ChartTabularData } from '@carbon/echarts-theme'
+import { createBoxplotProps, createSemioticTheme } from '@carbon/echarts-theme/semiotic'
+import { createChartToolbar } from '@carbon/echarts-toolbar/vanilla'
+// Import once at your app entry point:
+// import '@carbon/echarts-toolbar/styles'
+
+${code}
+export function MyChart() {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const props = useMemo(() => createBoxplotProps(data, { ...options, themeKey: 'white' }), [])
+
+  // ── Toolbar instantiation ────────────────────────────────────────────────
+  useEffect(() => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    const toolbar = createChartToolbar(
+      wrap,
+      { type: 'boxplot', data: props.data, backgroundColor: tokens.white.background },
+      { title: 'My Chart' },
+    )
+    return () => toolbar.destroy()
+  }, [props.data])
+
+  return (
+    <div ref={wrapRef} style={{ position: 'relative' }}>
+      <ThemeProvider theme={createSemioticTheme('white')}>
+        <BoxPlot {...props} />
+      </ThemeProvider>
+    </div>
+  )
+}`
+}
+
 /**
  * Semiotic is React-only, so there is a single template. `optionCode` is a variant file from
  * `data/semiotic/<chart>/` that exports `data` and `options`. The options pick the chart:
- * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush.
+ * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush. Boxplot variants
+ * are recognised by their `BoxplotPresetOptions` type.
  */
 export function makeSemioticReact(optionCode: string): string {
+  if (/BoxplotPresetOptions/.test(optionCode)) return makeSemioticBoxplotReact(optionCode)
   // Variant files re-export their data from the site's shared dataset module. That path does not
   // exist outside this site, so swap in a placeholder; the rows are in the "Chart data" tab.
   const code = optionCode.replace(
