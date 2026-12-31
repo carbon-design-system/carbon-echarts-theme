@@ -1,6 +1,7 @@
+import type { ChartTabularData } from '@carbon/echarts-theme'
 import { lineTimeSeriesData } from './line'
 
-export const doubleLinearScatterData = [
+export const doubleLinearScatterData: Record<string, any>[] = [
   { group: 'Dataset 1', employees: 5000, sales: 32100 },
   { group: 'Dataset 1', employees: 3000, sales: 25100 },
   { group: 'Dataset 1', employees: 8000, sales: 12100 },
@@ -35,7 +36,7 @@ export const scatterDiscreteData = [
   { group: 'Dataset 4', key: 'Misc', value: 3000 },
 ]
 
-export const scatterDualAxesData = [
+export const scatterDualAxesData: Record<string, any>[] = [
   { group: 'Orders', date: 'January', orderCount: 121 },
   { group: 'Orders', date: 'February', orderCount: 321 },
   { group: 'Orders', date: 'March', orderCount: 370 },
@@ -44,8 +45,28 @@ export const scatterDualAxesData = [
   { group: 'Products', date: 'January', productCount: 26100 },
   { group: 'Products', date: 'February', productCount: 25100 },
   { group: 'Products', date: 'March', productCount: 28100 },
-  { group: 'Products', date: 'April', productCount: 29100 },
-  { group: 'Products', date: 'May', productCount: 27100 },
+  { group: 'Products', date: 'April', productCount: 15900 },
+  { group: 'Products', date: 'May', productCount: 34100 },
 ]
 
 export const scatterTimeSeriesData = lineTimeSeriesData
+
+/**
+ * The linear rows with the x value under `key` and the y value under `value` (Carbon keeps them
+ * under `employees` / `sales`), which is where the ECharts and Semiotic presets read them.
+ */
+export const scatterLinearRowsData: ChartTabularData = doubleLinearScatterData.map(
+  ({ group, employees, sales }) => ({ group, key: employees, value: sales }),
+)
+
+/**
+ * The dual-axes rows with the month under `key` and the count under `value` (Carbon keeps them
+ * under `orderCount` / `productCount`).
+ */
+export const scatterDualAxesRowsData: ChartTabularData = scatterDualAxesData.map(
+  ({ group, date, orderCount, productCount }) => ({
+    group,
+    key: date,
+    value: orderCount ?? productCount,
+  }),
+)

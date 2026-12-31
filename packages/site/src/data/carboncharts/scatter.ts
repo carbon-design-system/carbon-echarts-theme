@@ -184,38 +184,37 @@ const scatterDualAxesData: ChartTabularData = [
 
 const noData: ChartTabularData = []
 
-export const examples: Example[] = [
-  {
-    options: doubleLinearScatterOptions,
-    data: doubleLinearScatterData,
-    tags: ['test'],
-  },
-  {
-    options: scatterTimeSeriesOptions,
-    data: lineTimeSeriesData,
-    tags: ['test'],
-  },
-  {
-    options: scatterDiscreteOptions,
-    data: scatterDiscreteData,
-    tags: ['test'],
-  },
-  {
-    options: scatterDualAxesOptions,
-    data: scatterDualAxesData,
-    tags: ['test'],
-  },
-  {
-    options: scatterAlwaysRulerTooltipOptions,
-    data: doubleLinearScatterData,
-    tags: ['test'],
-  },
-  {
-    options: scatterEmptyStateOptions,
-    data: noData,
-  },
-  {
-    options: scatterSkeletonOptions,
-    data: noData,
-  },
-]
+export const scatterLinearExample: Example = {
+  options: doubleLinearScatterOptions,
+  data: doubleLinearScatterData,
+}
+
+export const scatterTimeSeriesExample: Example = {
+  options: scatterTimeSeriesOptions,
+  data: lineTimeSeriesData,
+}
+
+export const scatterDiscreteExample: Example = {
+  options: scatterDiscreteOptions,
+  data: scatterDiscreteData,
+}
+
+export const scatterDualAxesExample: Example = {
+  options: scatterDualAxesOptions,
+  data: scatterDualAxesData,
+}
+
+export const scatterAlwaysRulerTooltipExample: Example = {
+  options: scatterAlwaysRulerTooltipOptions,
+  data: doubleLinearScatterData,
+}
+
+export const scatterEmptyStateExample: Example = {
+  options: scatterEmptyStateOptions,
+  data: noData,
+}
+
+export const scatterSkeletonExample: Example = {
+  options: scatterSkeletonOptions,
+  data: noData,
+}

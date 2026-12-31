@@ -1,0 +1,7 @@
+---
+title: Scatter chart — Semiotic
+---
+
+## Semiotic implementation notes
+
+`createScatterProps` maps the Carbon `{ group, key/date, value }` rows to props for Semiotic's `Scatterplot`: one colour per group, a time scale for dates, and, for discrete categories, indices on a numeric axis that are formatted back to their labels. Rows without a numeric `value` are dropped. Carbon Charts' `tooltip.alwaysShowRulerTooltip` has no Semiotic equivalent; the tooltip appears on hover. Semiotic's `Scatterplot` has a single Y axis, so the dual-axes example is not drawn.

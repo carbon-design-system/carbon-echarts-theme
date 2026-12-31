@@ -1,0 +1,7 @@
+---
+title: Scatter chart — ECharts
+---
+
+## ECharts implementation notes
+
+Scatter charts use the `scatter` series type. For time-series data, `createScatterOptions` sets `xAxis.type: 'time'`; for discrete data it sets a `category` axis. Dual-axis charts move the named `secondaryGroups` to a second `yAxis`, and `secondaryYAxisName` titles it. Carbon Charts' `tooltip.alwaysShowRulerTooltip` has no ECharts equivalent; the tooltip appears on hover.
