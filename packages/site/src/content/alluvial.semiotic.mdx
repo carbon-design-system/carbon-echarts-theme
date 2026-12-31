@@ -1,0 +1,20 @@
+---
+title: Alluvial & Sankey — Semiotic
+---
+
+## Semiotic implementation notes
+
+The Semiotic tab draws every example with Semiotic's `SankeyDiagram` (from `semiotic/network`). `createAlluvialProps` takes the same `{ source, target, value }` link rows as the ECharts preset and returns the props for it.
+
+Colors follow Carbon Charts: every node that is the source of a link takes one color from the N-color palette (N = number of such nodes, in order of first appearance), links take the color of their source node, and the node bars use the theme text color. Node labels read `NodeName (total)`, where the total is the flow through the node.
+
+### Known differences from Carbon Charts
+
+Semiotic's `SankeyDiagram` has no equivalent for some Carbon Charts details, so these examples differ slightly:
+
+- **No source-to-target link gradient.** Semiotic's `edgeColorBy: 'gradient'` fills every link with flat grey, so the Gradient example draws links in their source color instead.
+- **Plain node labels.** Labels are plain text in the theme text color next to the node, not white text on a black pill. Over a light link they can have low contrast, most visibly in the dark themes.
+- **No title or category column headers.** Carbon Charts draws a chart title and a header over each column. The Semiotic diagram has neither.
+- **Node order.** Semiotic orders the nodes within a column by its own layout, so the vertical order can differ from Carbon Charts.
+- **Approximate node padding.** Semiotic sizes the gap between nodes as a fraction of the chart height, so `nodePadding` (px) is converted using the chart height and only approximates Carbon Charts.
+- **Table headers.** The toolbar table view uses its generic link fallback, so the headers are capitalized (`Source`, `Target`, `Value`).

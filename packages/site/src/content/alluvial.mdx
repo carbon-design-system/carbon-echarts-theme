@@ -2,6 +2,12 @@
 title: Alluvial & Sankey
 ---
 
+Alluvial Charts, also known as Sankey diagrams, are specialized flow diagrams that illustrate how data records distribute across two indicators, effectively highlighting the relationships and correlations between these variables. These charts are particularly useful for visualizing the flow of quantities between different states or conditions, providing clear insights into the structure and dynamics of datasets.
+
+To create a comprehensive alluvial diagram, you can align multiple blocks, each representing a pair of indicators, side by side. This arrangement allows for the visualization of complex networks and relationships within larger datasets. However, it is important to note that Alluvial Charts are designed to show correlations only between directly connected indicators. Relationships between non-adjacent indicators are not typically depicted, which can limit their use in displaying broader interdependencies within the data.
+
+To enhance readability and differentiation, distinct color schemes are often used for each block. This color coding helps in distinguishing between different sections of the diagram, making it easier for viewers to follow the flow and distribution of data across various categories and indicators. Overall, Alluvial Charts are a powerful tool for representing interconnected data in a clear and visually engaging manner.
+
 ## Usage
 
 Alluvial (Sankey) diagrams show flows between nodes. The width of each flow band is proportional to the quantity it represents. Use them to visualize data movement, redistribution, or transformation through a system.
@@ -23,22 +29,6 @@ Colors are assigned to source-only (left-side) nodes using the categorical N-col
 
 In **monochrome** mode, all nodes and links share the first color of the N-color palette (where N = number of source nodes). This matches Carbon Charts' monochrome rendering.
 
-## Opacity
-
-Link opacity matches Carbon Charts `Ke.opacity` constants:
-
-| State                  | Opacity | Description                             |
-| ---------------------- | ------- | --------------------------------------- |
-| Default (resting)      | `0.8`   | All links at rest                       |
-| Hovered adjacent       | `1.0`   | Links connected to the hovered node     |
-| Blurred (non-adjacent) | `0.3`   | Links not connected to the hovered node |
-
-Node labels remain fully opaque (`opacity: 1`) in the blur state so they stay readable during hover.
-
 ## Node labels
 
-Labels render as **`NodeName (total)`** inside each node bar, matching Carbon Charts' `${E.name} (${E.value})` format. The total is the sum of all link values passing through that node (inbound + outbound). Labels use white text on a black background.
-
-## ECharts implementation notes
-
-ECharts `sankey` series accepts `nodes` (name array) and `links` (`{source, target, value}` array). `createAlluvialOptions` infers nodes from the link list automatically. A tabular adapter (`createAlluvialOptionsFromTabular`) converts `{source, target, value}` rows from a flat data array.
+Labels render as **`NodeName (total)`**, matching Carbon Charts' `${name} (${value})` format. The total is the flow through that node: the larger of its inbound and outbound link values. Labels use white text on a black background.

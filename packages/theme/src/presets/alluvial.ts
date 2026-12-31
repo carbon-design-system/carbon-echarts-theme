@@ -122,11 +122,17 @@ export function createAlluvialOptions(
     nodeColorMap = Object.fromEntries(sourceOnlyNodes.map((n, i) => [n, paletteColors[i]!]))
   }
 
-  // Compute per-node total value for label "(n)" suffix, matching Carbon Charts
-  const nodeTotals: Record<string, number> = {}
+  // Per-node total for the label "(n)" suffix, matching Carbon Charts: the flow
+  // through the node, i.e. the larger of its inflow and outflow.
+  const inflow: Record<string, number> = {}
+  const outflow: Record<string, number> = {}
   for (const d of data) {
-    nodeTotals[d.source] = (nodeTotals[d.source] ?? 0) + d.value
-    nodeTotals[d.target] = (nodeTotals[d.target] ?? 0) + d.value
+    outflow[d.source] = (outflow[d.source] ?? 0) + d.value
+    inflow[d.target] = (inflow[d.target] ?? 0) + d.value
+  }
+  const nodeTotals: Record<string, number> = {}
+  for (const name of nodeNames) {
+    nodeTotals[name] = Math.max(inflow[name] ?? 0, outflow[name] ?? 0)
   }
 
   const nodes = nodeNames.map((name) => {
