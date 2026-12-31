@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  createAlluvialProps,
   createBarProps,
   createLineProps,
   createMinimapLineProps,
@@ -344,5 +345,74 @@ describe('createHeatmapProps', () => {
   it('lets an explicit cellBorderColor win over themeKey', () => {
     const props = createHeatmapProps(heatmapData, { themeKey: 'g100', cellBorderColor: '#ff0000' })
     expect(props.cellBorderColor).toBe('#ff0000')
+  })
+})
+
+describe('createAlluvialProps', () => {
+  const links = [
+    { source: 'A', target: 'B', value: 10 },
+    { source: 'A', target: 'C', value: 5 },
+    { source: 'B', target: 'D', value: 8 },
+  ]
+
+  it('passes the links through and derives one node per unique name', () => {
+    const props = createAlluvialProps(links)
+    expect(props.edges).toEqual(links)
+    expect(props.nodes.map((n) => n.id)).toEqual(['A', 'B', 'C', 'D'])
+  })
+
+  it('labels nodes with the flow through them (max of inflow and outflow)', () => {
+    const labels = Object.fromEntries(createAlluvialProps(links).nodes.map((n) => [n.id, n.label]))
+    expect(labels).toEqual({ A: 'A (15)', B: 'B (10)', C: 'C (5)', D: 'D (8)' })
+  })
+
+  it('colours every source node from the N-colour palette, in order of appearance', () => {
+    const { colorScheme } = createAlluvialProps(links)
+    // Sources are A and B (N = 2); targets C and D get no entry.
+    expect(Object.keys(colorScheme)).toEqual(['A', 'B'])
+    expect(Object.values(colorScheme)).toEqual(pickColors(2, colorSchemeFor('white')))
+  })
+
+  it('monochrome: all sources share the first palette colour', () => {
+    const { colorScheme } = createAlluvialProps(links, { monochrome: true })
+    const first = pickColors(2, colorSchemeFor('white'))[0]
+    expect(colorScheme).toEqual({ A: first, B: first })
+  })
+
+  it('colors overrides matching sources and ignores unknown names', () => {
+    const { colorScheme } = createAlluvialProps(links, { colors: { A: '#ff0000', Z: '#00ff00' } })
+    expect(colorScheme.A).toBe('#ff0000')
+    expect(colorScheme.B).toBe(pickColors(2, colorSchemeFor('white'))[1])
+    expect(colorScheme).not.toHaveProperty('Z')
+  })
+
+  it('draws node bars in the theme text colour and links in the source colour', () => {
+    const props = createAlluvialProps(links, { themeKey: 'g100' })
+    expect(props.edgeColorBy).toBe('source')
+    expect(props.edgeOpacity).toBe(0.8)
+    expect(props.frameProps.nodeStyle({}).fill).toBe(tokens.g100.textPrimary)
+  })
+
+  it('uses the dark palette for dark themes', () => {
+    const { colorScheme } = createAlluvialProps(links, { themeKey: 'g90' })
+    expect(Object.values(colorScheme)).toEqual(pickColors(2, colorSchemeFor('g90')))
+  })
+
+  it('converts nodePadding (px) to a fraction of the height', () => {
+    expect(createAlluvialProps(links, { nodePadding: 40 }).nodePaddingRatio).toBe(0.1)
+    expect(createAlluvialProps(links, { nodePadding: 40, height: 200 }).nodePaddingRatio).toBe(0.2)
+    expect(createAlluvialProps(links)).not.toHaveProperty('nodePaddingRatio')
+  })
+
+  it('applies alignment, orientation and width defaults', () => {
+    const props = createAlluvialProps(links)
+    expect(props.nodeAlign).toBe('justify')
+    expect(props.orientation).toBe('horizontal')
+    expect(props.nodeWidth).toBe(6)
+    expect(props.responsiveWidth).toBe(true)
+    expect(createAlluvialProps(links, { nodeAlign: 'left', width: 500 })).toMatchObject({
+      nodeAlign: 'left',
+      width: 500,
+    })
   })
 })

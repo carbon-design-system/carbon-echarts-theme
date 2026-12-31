@@ -1,5 +1,12 @@
 export { createSemioticTheme, colorSchemeFor } from './theme'
 export type { CarbonSemioticTheme } from './theme'
+export { createAlluvialProps } from './alluvial'
+export type {
+  AlluvialNodeDatum,
+  AlluvialPresetOptions,
+  AlluvialRow,
+  SemioticAlluvialProps,
+} from './alluvial'
 export { createBarProps } from './bar'
 export type { BarPresetOptions, BarRow, SemioticBarProps, SemioticThresholdDef } from './bar'
 export {
