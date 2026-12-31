@@ -172,8 +172,8 @@ const cleanup = autoToolbar(wrap, echarts.getInstanceByDom, { title: 'My Chart' 
 /**
  * Semiotic is React-only, so there is a single template. `optionCode` is a variant file from
  * `data/semiotic/<chart>/` that exports `data` and `options`. The options pick the chart:
- * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush. Scatter variants are
- * recognised by their `ScatterPresetOptions` type.
+ * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush. Scatter and Bubble variants are
+ * recognised by their `ScatterPresetOptions` / `BubblePresetOptions` type.
  */
 export function makeSemioticReact(optionCode: string): string {
   // Variant files re-export their data from the site's shared dataset module. That path does not
@@ -182,18 +182,20 @@ export function makeSemioticReact(optionCode: string): string {
     /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
     '// The rows are listed in the "Chart data" tab.\nexport const data: ChartTabularData = []\n',
   )
-  const kind = /ScatterPresetOptions/.test(optionCode)
-    ? { chart: 'Scatterplot', create: 'createScatterProps', rows: 'props.data', type: 'scatter' }
-    : /secondaryGroups/.test(optionCode)
-      ? {
-          chart: 'MultiAxisLineChart',
-          create: 'createMultiAxisLineProps',
-          rows: 'data',
-          type: 'line',
-        }
-      : /zoomBar/.test(optionCode)
-        ? { chart: 'MinimapChart', create: 'createMinimapLineProps', rows: 'data', type: 'line' }
-        : { chart: 'LineChart', create: 'createLineProps', rows: 'props.data', type: 'line' }
+  const kind = /BubblePresetOptions/.test(optionCode)
+    ? { chart: 'BubbleChart', create: 'createBubbleProps', rows: 'props.data', type: 'bubble' }
+    : /ScatterPresetOptions/.test(optionCode)
+      ? { chart: 'Scatterplot', create: 'createScatterProps', rows: 'props.data', type: 'scatter' }
+      : /secondaryGroups/.test(optionCode)
+        ? {
+            chart: 'MultiAxisLineChart',
+            create: 'createMultiAxisLineProps',
+            rows: 'data',
+            type: 'line',
+          }
+        : /zoomBar/.test(optionCode)
+          ? { chart: 'MinimapChart', create: 'createMinimapLineProps', rows: 'data', type: 'line' }
+          : { chart: 'LineChart', create: 'createLineProps', rows: 'props.data', type: 'line' }
   return `import { useEffect, useMemo, useRef } from 'react'
 import { ${kind.chart} } from 'semiotic/${kind.chart === 'LineChart' ? 'line' : 'xy'}'
 import { ThemeProvider } from 'semiotic/themes/react'

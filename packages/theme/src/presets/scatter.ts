@@ -145,6 +145,12 @@ export function createScatterOptions(
   }
 }
 
+// Centred axis titles, as in the line and area presets (ECharts' default end-of-axis placement clips long titles).
+const xName = (name?: string) =>
+  name ? { name, nameLocation: 'middle' as const, nameGap: 32 } : {}
+const yName = (name?: string) =>
+  name ? { name, nameLocation: 'middle' as const, nameGap: 56, nameRotate: 90 } : {}
+
 // ── Bubble preset ─────────────────────────────────────────────────────────────
 
 /**
@@ -217,12 +223,12 @@ export function createBubbleOptions(
       xAxis: {
         type: 'category',
         data: [...xCategories],
-        ...(xAxisName ? { name: xAxisName } : {}),
+        ...xName(xAxisName),
       },
       yAxis: {
         type: 'category',
         data: [...yCategories],
-        ...(yAxisName ? { name: yAxisName } : {}),
+        ...yName(yAxisName),
       },
       series,
     }
@@ -282,17 +288,17 @@ export function createBubbleOptions(
     legend: { type: 'scroll', bottom: 0 },
     grid: GRID,
     xAxis: timeSeries
-      ? { type: 'time', ...(xAxisName ? { name: xAxisName } : {}) }
+      ? { type: 'time', ...xName(xAxisName) }
       : isDiscrete
         ? {
             type: 'category',
             data: categoryLabels,
             boundaryGap: true,
             splitLine: { show: true },
-            ...(xAxisName ? { name: xAxisName } : {}),
+            ...xName(xAxisName),
           }
-        : { type: 'value', ...(xAxisName ? { name: xAxisName } : {}) },
-    yAxis: { type: 'value', ...(yAxisName ? { name: yAxisName } : {}) },
+        : { type: 'value', ...xName(xAxisName) },
+    yAxis: { type: 'value', ...yName(yAxisName) },
     series,
   }
 }

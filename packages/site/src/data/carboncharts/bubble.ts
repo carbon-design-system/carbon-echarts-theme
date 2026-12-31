@@ -168,38 +168,37 @@ const bubbleDualDiscreteOptions: BubbleChartOptions = {
 
 const noData: ChartTabularData = []
 
-export const examples: Example[] = [
-  {
-    options: bubbleDoubleLinearOptions,
-    data: bubbleDoubleLinearData,
-    tags: ['test'],
-  },
-  {
-    options: bubbleAlwaysRulerTooltipOptions,
-    data: bubbleTimeSeriesData,
-    tags: ['test'],
-  },
-  {
-    options: bubbleTimeSeriesOptions,
-    data: bubbleTimeSeriesData,
-    tags: ['test'],
-  },
-  {
-    options: bubbleDiscreteOptions,
-    data: bubbleDiscreteData,
-    tags: ['test'],
-  },
-  {
-    options: bubbleDualDiscreteOptions,
-    data: bubbleDualDiscreteData,
-    tags: ['test'],
-  },
-  {
-    options: bubbleEmptyStateOptions,
-    data: noData,
-  },
-  {
-    options: bubbleSkeletonOptions,
-    data: noData,
-  },
-]
+export const bubbleLinearExample: Example = {
+  options: bubbleDoubleLinearOptions,
+  data: bubbleDoubleLinearData,
+}
+
+export const bubbleAlwaysRulerTooltipExample: Example = {
+  options: bubbleAlwaysRulerTooltipOptions,
+  data: bubbleTimeSeriesData,
+}
+
+export const bubbleTimeSeriesExample: Example = {
+  options: bubbleTimeSeriesOptions,
+  data: bubbleTimeSeriesData,
+}
+
+export const bubbleDiscreteExample: Example = {
+  options: bubbleDiscreteOptions,
+  data: bubbleDiscreteData,
+}
+
+export const bubbleDualDiscreteExample: Example = {
+  options: bubbleDualDiscreteOptions,
+  data: bubbleDualDiscreteData,
+}
+
+export const bubbleEmptyStateExample: Example = {
+  options: bubbleEmptyStateOptions,
+  data: noData,
+}
+
+export const bubbleSkeletonExample: Example = {
+  options: bubbleSkeletonOptions,
+  data: noData,
+}

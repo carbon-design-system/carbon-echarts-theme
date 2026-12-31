@@ -1,16 +1,17 @@
-export const bubbleDoubleLinearData = [
-  { group: 'Dataset 1', sales: 10000, profit: 32100, surplus: 50000, key: 10000, value: 32100 },
-  { group: 'Dataset 1', sales: 12000, profit: 23500, surplus: 34000, key: 12000, value: 23500 },
-  { group: 'Dataset 1', sales: 14000, profit: 53100, surplus: 63000, key: 14000, value: 53100 },
-  { group: 'Dataset 1', sales: 15000, profit: 42300, surplus: 43000, key: 15000, value: 42300 },
-  { group: 'Dataset 1', sales: 16000, profit: 12300, surplus: 55000, key: 16000, value: 12300 },
-  { group: 'Dataset 2', sales: 11000, profit: 12400, surplus: 25000, key: 11000, value: 12400 },
-  { group: 'Dataset 2', sales: 13000, profit: 34500, surplus: 35000, key: 13000, value: 34500 },
-  { group: 'Dataset 2', sales: 13500, profit: 23100, surplus: 55000, key: 13500, value: 23100 },
-  { group: 'Dataset 2', sales: 15500, profit: 63200, surplus: 35000, key: 15500, value: 63200 },
-  { group: 'Dataset 2', sales: 15750, profit: 24300, surplus: 64000, key: 15750, value: 24300 },
+import type { ChartTabularData } from '@carbon/echarts-theme'
+
+export const bubbleDoubleLinearData: Record<string, any>[] = [
+  { group: 'Dataset 1', sales: 10000, profit: 32100, surplus: 50000 },
+  { group: 'Dataset 1', sales: 12000, profit: 23500, surplus: 34000 },
+  { group: 'Dataset 1', sales: 14000, profit: 53100, surplus: 63000 },
+  { group: 'Dataset 1', sales: 15000, profit: 42300, surplus: 43000 },
+  { group: 'Dataset 1', sales: 16000, profit: 12300, surplus: 55000 },
+  { group: 'Dataset 2', sales: 11000, profit: 12400, surplus: 25000 },
+  { group: 'Dataset 2', sales: 13000, profit: 34500, surplus: 35000 },
+  { group: 'Dataset 2', sales: 13500, profit: 23100, surplus: 55000 },
+  { group: 'Dataset 2', sales: 15500, profit: 63200, surplus: 35000 },
+  { group: 'Dataset 2', sales: 15750, profit: 24300, surplus: 64000 },
 ]
-export const linearData = bubbleDoubleLinearData
 
 export const bubbleDiscreteData = [
   { group: 'Dataset 1', key: 'Qty', value: 8000, surplus: 50000 },
@@ -34,8 +35,6 @@ export const bubbleDiscreteData = [
   { group: 'Dataset 4', key: 'Restocking', value: 24000, surplus: 43000 },
   { group: 'Dataset 4', key: 'Misc', value: 7000, surplus: 21000 },
 ]
-
-export const discreteData = bubbleDiscreteData
 
 export const bubbleTimeSeriesData = [
   { group: 'Dataset 1', date: '2023-01-01', value: 50000, surplus: 1108792759.4591982 },
@@ -81,4 +80,10 @@ export const bubbleDualDiscreteData = [
   { group: '2018', product: 'Mainframe', value: 274, problem: 'Staffing' },
 ]
 
-export const dualDiscreteData = bubbleDualDiscreteData
+/**
+ * The linear rows with the x value under `key` and the y value under `value` (Carbon keeps them
+ * under `sales` / `profit`), which is where the ECharts and Semiotic presets read them.
+ */
+export const bubbleLinearRowsData: ChartTabularData = bubbleDoubleLinearData.map(
+  ({ group, sales, profit, surplus }) => ({ group, key: sales, value: profit, surplus }),
+)
