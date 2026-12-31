@@ -176,6 +176,17 @@ body {
   margin: 0;
 }
 
+.chart-page__libraries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+  margin-block-start: $spacing-05;
+
+  .cds--tag {
+    margin: 0;
+  }
+}
+
 .chart-page__body {
   background-color: $background;
   padding: $spacing-07;
