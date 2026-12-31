@@ -1,0 +1,7 @@
+---
+title: Bubble chart — ECharts
+---
+
+## ECharts implementation notes
+
+Bubble charts use the `scatter` series type, with the third dimension encoded as `symbolSize` through a callback: `symbolSize: (data) => Math.sqrt(data[2]) * 5`. `createBubbleOptions` does this for you, reading the size from `sizeField`. For time-series data it sets `xAxis.type: 'time'`; for discrete data it sets a `category` axis. With `dualDiscrete` both axes are `category` axes. Carbon Charts' `tooltip.alwaysShowRulerTooltip` has no ECharts equivalent; the tooltip appears on hover.

@@ -1,7 +1,30 @@
-# Bubble Charts
+---
+title: Bubble chart
+---
 
-Bubble charts extend scatter plots with a third dimension: circle size. Each data point is plotted at an (x, y) position with a radius proportional to a third variable, making it possible to visualize three quantitative dimensions simultaneously.
+Bubble Charts are a dynamic way to display three dimensions of data on a plot, where each point has values for the x-axis, y-axis, and a third dimension represented by the bubble's size. This type of chart is effective for comparing and visualizing the relationships between numerical variables, where the bubble sizes can highlight the magnitude of a third variable in addition to the standard x and y axes positioning. Bubble Charts are particularly useful for displaying a large volume of data points simultaneously in a way that is both visually engaging and easy to interpret. They are ideal for sectors such as economics, finance, and social sciences, where understanding complex interdependencies in data is crucial. Their intuitive layout helps in spotting correlations and trends effectively, making Bubble Charts a valuable tool in the arsenal of data visualization techniques. Details on Bubble chart options can be found here.
 
-ECharts renders bubble charts using the `scatter` series type with a `symbolSize` function that scales the radius from the data.
+## Usage
 
-See the [Carbon Charts Bubble documentation](https://charts.carbondesignsystem.com/bubble) for full API options and framework examples.
+Bubble charts add a third dimension to a scatter plot by encoding a numeric value in the circle's size. Each point represents one observation.
+
+**When to use:**
+
+- Exploring correlation or distribution between two variables
+- Identifying clusters, outliers, or trends in a dataset
+- When a third continuous variable adds meaningful context
+
+**When not to use:**
+
+- Categorical comparisons (use a bar chart)
+- Fewer than ~10 data points (individual bars or a table is clearer)
+
+## Color
+
+- Use a **single categorical color** for a single series.
+- Use the **categorical palette** when plotting multiple groups.
+
+## Accessibility
+
+- Always provide tooltips with exact values.
+- Avoid relying on bubble size alone to convey meaning — include the value in the tooltip.

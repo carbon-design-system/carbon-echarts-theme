@@ -1,0 +1,7 @@
+---
+title: Bubble chart — Semiotic
+---
+
+## Semiotic implementation notes
+
+`createBubbleProps` maps the Carbon rows to props for Semiotic's `BubbleChart`: one colour per group, bubbles sized by `sizeField` (`sizeBy`), a time scale for dates, and, for discrete categories, indices on a numeric axis that are formatted back to their labels. With `dualDiscrete` both axes use indices. Rows without a numeric `value` are dropped. Carbon Charts' `tooltip.alwaysShowRulerTooltip` has no Semiotic equivalent; the tooltip appears on hover.
