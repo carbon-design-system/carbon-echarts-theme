@@ -1,0 +1,9 @@
+---
+title: Bar chart — ECharts
+---
+
+## ECharts implementation notes
+
+Bar charts use `series[].type: 'bar'`. Grouped bars are plain multi-series bars, and stacked bars share a `stack` key. Floating bars are drawn as a stacked pair where the first segment is transparent. Horizontal bars swap the category and value axes. For time-series data, the category axis labels are formatted from the date values.
+
+Not supported by the ECharts preset: `alwaysShowRulerTooltip`, `preserveSpaceForMissingBars` and `legend.additionalItems`. Those examples render with the closest native behavior.

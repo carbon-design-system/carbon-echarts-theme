@@ -2,7 +2,37 @@
 title: Bar chart
 ---
 
-Bar charts are a staple in data visualization, useful for comparing quantities across different categories.
-This package allows for the creation of simple, grouped, stacked, and floating bar charts to suit various data presentation needs.
+Bar Charts are a staple in data visualization, useful for comparing quantities across different categories. This component library allows for the creation of simple, grouped, and stacked bar charts to suit various data presentation needs.
 
-Details on bar chart options can be found in the [ECharts bar series docs](https://echarts.apache.org/en/option.html#series-bar).
+## Usage
+
+Use a bar chart to compare quantities across discrete categories, or to show how a total is split across groups.
+
+**When to use:**
+
+- Comparing values across categories (simple)
+- Comparing several groups side by side within each category (grouped)
+- Showing how parts contribute to a total within each category (stacked)
+- Showing a range between a start and an end value (floating)
+
+**When not to use:**
+
+- Showing a continuous trend over time with many points (use a line chart)
+- Showing parts of a single whole (use a pie or donut chart)
+
+## Variants
+
+- **Simple** — one bar per category, vertical or horizontal.
+- **Grouped** — one bar per group within each category.
+- **Stacked** — groups stacked into a single bar per category, including divergent (negative) values.
+- **Floating** — bars span a start and an end value.
+
+## Color
+
+Use the categorical palette; each group gets a distinct color. Avoid more than 8 groups in a single grouped or stacked chart to maintain legibility.
+
+## Accessibility
+
+- Start the value axis at zero so that bar length stays proportional to the value.
+- Provide a descriptive title and axis labels.
+- Ensure the tooltip contains all group values for the hovered category.

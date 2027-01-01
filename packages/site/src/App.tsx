@@ -56,7 +56,6 @@ import { CandlestickPage } from './charts/extended/CandlestickPage'
 import { GanttPage } from './charts/extended/GanttPage'
 
 // Exploration
-import { SemioticBarPage } from './charts/SemioticBarPage'
 import { SemioticHeatmapPage } from './charts/SemioticHeatmapPage'
 
 export function App() {
@@ -117,7 +116,6 @@ export function App() {
           <Route path="/extended/wordcloud" element={<WordcloudPage />} />
 
           {/* Exploration */}
-          <Route path="/semiotic/bar" element={<SemioticBarPage />} />
           <Route path="/semiotic/heatmap" element={<SemioticHeatmapPage />} />
 
           {/* 404 fallback */}

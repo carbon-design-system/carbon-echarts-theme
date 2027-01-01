@@ -101,10 +101,7 @@ const NAV: NavGroup[] = [
   },
   {
     label: 'Semiotic (exploration)',
-    items: [
-      { label: 'Bar (simple)', path: '/semiotic/bar' },
-      { label: 'Heatmap', path: '/semiotic/heatmap' },
-    ],
+    items: [{ label: 'Heatmap', path: '/semiotic/heatmap' }],
   },
   {
     label: 'Carbon Charts only',
