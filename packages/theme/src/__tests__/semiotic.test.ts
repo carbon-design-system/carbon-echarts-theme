@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import {
+  createAreaProps,
   createBarProps,
+  createMinimapAreaProps,
+  createStackedAreaProps,
   createLineProps,
   createMinimapLineProps,
   createMultiAxisLineProps,
@@ -344,5 +347,101 @@ describe('createHeatmapProps', () => {
   it('lets an explicit cellBorderColor win over themeKey', () => {
     const props = createHeatmapProps(heatmapData, { themeKey: 'g100', cellBorderColor: '#ff0000' })
     expect(props.cellBorderColor).toBe('#ff0000')
+  })
+})
+
+const areaTimeData = [
+  { group: 'Dataset 1', date: '2023-01-01', value: 10, min: 5, max: 15 },
+  { group: 'Dataset 1', date: '2023-01-03', value: 20, min: 15, max: 25 },
+  { group: 'Dataset 2', date: '2023-01-03', value: 30, min: 25, max: 35 },
+]
+
+describe('createAreaProps', () => {
+  it('maps Carbon rows to an area-by-group chart with a time axis', () => {
+    const props = createAreaProps(areaTimeData)
+    expect(props.areaBy).toBe('group')
+    expect(props.xScaleType).toBe('time')
+    expect(props.data).toHaveLength(3)
+    expect(props.data[0].x).toBeInstanceOf(Date)
+    expect(props.showLegend).toBe(true)
+    expect(props.band).toBeUndefined()
+  })
+
+  it('maps categorical keys to indices with a category formatter', () => {
+    const props = createAreaProps(lineData)
+    expect(props.xExtent).toEqual([0, 1])
+    expect(props.xFormat?.(1)).toBe('More')
+    expect(props.xScaleType).toBeUndefined()
+  })
+
+  it('draws bounds as a band and hides the area fill', () => {
+    const props = createAreaProps(areaTimeData, { bounds: true })
+    expect(props.band).toEqual({ y0Accessor: 'lower', y1Accessor: 'upper' })
+    expect(props.areaOpacity).toBe(0)
+    expect(props.data[0]).toMatchObject({ lower: 5, upper: 15 })
+  })
+
+  it('turns highlights into under-layer x-band annotations', () => {
+    const props = createAreaProps(areaTimeData, {
+      highlights: [{ start: '2023-01-01', end: '2023-01-02', label: 'Range' }],
+    })
+    expect(props.annotations).toMatchObject([{ type: 'x-band', label: 'Range', layer: 'under' }])
+  })
+
+  it('sparkline hides axes, grid, legend and points and uses a gradient', () => {
+    const props = createAreaProps(areaTimeData, { sparkline: true })
+    expect(props).toMatchObject({
+      showAxes: false,
+      showGrid: false,
+      showLegend: false,
+      showPoints: false,
+      gradientFill: true,
+    })
+  })
+
+  it('passes loading through and follows the container width by default', () => {
+    expect(createAreaProps(areaTimeData, { loading: true }).loading).toBe(true)
+    expect(createAreaProps(areaTimeData).responsiveWidth).toBe(true)
+    expect(createAreaProps(areaTimeData, { width: 300 }).width).toBe(300)
+  })
+})
+
+describe('createStackedAreaProps', () => {
+  it('pads groups missing at an x with 0', () => {
+    const props = createStackedAreaProps(areaTimeData)
+    // 2 groups x 2 distinct dates
+    expect(props.data).toHaveLength(4)
+    const missing = props.data.find(
+      (r) => r.group === 'Dataset 2' && Number(r.x) === Date.parse('2023-01-01'),
+    )
+    expect(missing?.value).toBe(0)
+  })
+
+  it('normalises and formats the y axis as a percentage', () => {
+    const props = createStackedAreaProps(areaTimeData, { percentage: true })
+    expect(props.normalize).toBe(true)
+    expect(props.yFormat?.(0.5)).toBe('50%')
+    expect(createStackedAreaProps(areaTimeData).normalize).toBeUndefined()
+  })
+})
+
+describe('createMinimapAreaProps', () => {
+  it('adds the overview and fills the area', () => {
+    const props = createMinimapAreaProps(areaTimeData)
+    expect(props.minimap).toEqual({ height: 60 })
+    expect(props.lineBy).toBe('group')
+    expect(props.fillArea).toBe(true)
+    expect('legendInteraction' in props).toBe(false)
+  })
+
+  it('moves bounds and highlights into the frame and drops the fill', () => {
+    const props = createMinimapAreaProps(areaTimeData, {
+      bounds: true,
+      highlights: [{ start: '2023-01-01', end: '2023-01-02' }],
+    })
+    expect(props.fillArea).toBe(false)
+    expect(props.frameProps?.band).toEqual({ y0Accessor: 'lower', y1Accessor: 'upper' })
+    expect(props.frameProps?.annotations).toHaveLength(1)
+    expect(props.annotations).toBeUndefined()
   })
 })

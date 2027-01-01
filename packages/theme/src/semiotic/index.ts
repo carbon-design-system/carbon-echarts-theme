@@ -21,3 +21,12 @@ export type {
 } from './line'
 export { createHeatmapProps } from './heatmap'
 export type { HeatmapPresetOptions, HeatmapRow, SemioticHeatmapProps } from './heatmap'
+export { createAreaProps, createStackedAreaProps, createMinimapAreaProps } from './area'
+export type {
+  AreaPresetOptions,
+  AreaRow,
+  SemioticAreaHighlight,
+  SemioticAreaProps,
+  SemioticMinimapAreaProps,
+  SemioticStackedAreaProps,
+} from './area'
