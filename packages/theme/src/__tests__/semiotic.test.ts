@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import {
   createBarProps,
+  createFloatingBarProps,
+  createGroupedBarProps,
+  createStackedBarProps,
   createLineProps,
   createMinimapLineProps,
   createMultiAxisLineProps,
@@ -260,6 +263,79 @@ describe('createBarProps — extended options', () => {
     expect(props.data).toHaveLength(2)
     expect(props.legendInteraction).toBe('highlight')
     expect(Object.keys(props.colorScheme)).toEqual(['Qty', 'More'])
+  })
+})
+
+describe('grouped, stacked and floating bar props', () => {
+  const keyed = [
+    { group: 'Qty', key: 'Q1', value: 10 },
+    { group: 'Qty', key: 'Q2', value: -4 },
+    { group: 'More', key: 'Q1', value: 7 },
+    { group: 'More', key: 'Q2', value: null },
+  ]
+
+  it('createBarProps uses the key as category when present', () => {
+    const props = createBarProps(keyed)
+    expect(props.categoryAccessor).toBe('category')
+    expect(props.data).toEqual([
+      { group: 'Qty', value: 10, category: 'Q1' },
+      { group: 'Qty', value: -4, category: 'Q2' },
+      { group: 'More', value: 7, category: 'Q1' },
+    ])
+  })
+
+  it('createGroupedBarProps groups by group over the category, isolating on the legend', () => {
+    const props = createGroupedBarProps(keyed)
+    expect(props.groupBy).toBe('group')
+    expect(props.categoryAccessor).toBe('category')
+    expect(props.legendInteraction).toBe('isolate')
+    expect(props.data).toHaveLength(3)
+    expect(Object.keys(props.colorScheme)).toEqual(['Qty', 'More'])
+  })
+
+  it('createStackedBarProps stacks by group and keeps negative values', () => {
+    const props = createStackedBarProps(keyed)
+    expect(props.stackBy).toBe('group')
+    expect(props.data.some((d) => d.value < 0)).toBe(true)
+  })
+
+  it('date rows become "Jan 1", "2" labels, or a locale label when locale is set', () => {
+    const rows = [
+      { group: 'A', date: '2019-01-01', value: 1 },
+      { group: 'A', date: '2019-01-02', value: 2 },
+    ]
+    const props = createGroupedBarProps(rows)
+    expect(props.data.map((d) => d.category)).toEqual(['2019-01-01', '2019-01-02'])
+    expect(props.categoryFormat?.('2019-01-01')).toBe('Jan 1')
+    expect(props.categoryFormat?.('2019-01-02')).toBe('2')
+    const tr = createGroupedBarProps(rows, { locale: 'tr' })
+    expect(tr.categoryFormat?.('2019-01-02')).toBe('2 Ocak')
+  })
+
+  it('truncateLabels shortens long category labels', () => {
+    const long = [{ group: 'A', key: 'A very long category label indeed', value: 1 }]
+    const props = createGroupedBarProps(long, { truncateLabels: 60 })
+    const label = props.categoryFormat?.('A very long category label indeed') ?? ''
+    expect(label.length).toBeLessThan('A very long category label indeed'.length)
+  })
+
+  it('loading sets the loading flag', () => {
+    expect(createBarProps([], { loading: true }).loading).toBe(true)
+    expect(createBarProps([]).loading).toBeUndefined()
+  })
+
+  it('createFloatingBarProps splits [base, end] into a transparent base and a visible bar', () => {
+    const props = createFloatingBarProps([
+      { group: 'A', key: 'Jan', value: [5, 20] },
+      { group: 'A', key: 'Feb', value: 7 },
+    ])
+    expect(props.stackBy).toBe('segment')
+    expect(props.data).toEqual([
+      { group: 'A', category: 'Jan', segment: 'base', value: 5 },
+      { group: 'A', category: 'Jan', segment: 'bar', value: 15 },
+    ])
+    expect(props.styleRules[0].when).toEqual({ field: 'segment', eq: 'base' })
+    expect(props.styleRules[0].style.fill).toBe('transparent')
   })
 })
 

@@ -1,0 +1,7 @@
+---
+title: Bar chart — Semiotic
+---
+
+## Semiotic implementation notes
+
+Simple bars use `BarChart`, grouped bars use `GroupedBarChart` (`groupBy`) and stacked bars use `StackedBarChart` (`stackBy`), all from `semiotic/ordinal`. Semiotic has no native floating bar, so floating bars are drawn as a stacked bar with a transparent base segment. Selected groups are applied through the legend. Locale and truncated labels are formatted by the theme's `createBarProps` helpers.

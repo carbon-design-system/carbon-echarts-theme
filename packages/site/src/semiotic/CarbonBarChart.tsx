@@ -1,23 +1,49 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { BarChart, type BarChartProps } from 'semiotic/ordinal'
+import {
+  BarChart,
+  GroupedBarChart,
+  StackedBarChart,
+  type BarChartProps,
+  type GroupedBarChartProps,
+  type StackedBarChartProps,
+} from 'semiotic/ordinal'
 import type { SemioticTheme } from 'semiotic'
 import { ThemeProvider } from 'semiotic/themes/react'
 import { tokens, type ThemeKey, type ChartTabularData } from '@carbon/echarts-theme'
 import {
   createBarProps,
+  createFloatingBarProps,
+  createGroupedBarProps,
   createSemioticTheme,
+  createStackedBarProps,
   type BarPresetOptions,
   type BarRow,
   type CarbonSemioticTheme,
+  type FloatingBarRow,
   type SemioticBarProps,
+  type SemioticFloatingBarProps,
+  type SemioticGroupedBarProps,
+  type SemioticStackedBarProps,
 } from '@carbon/echarts-theme/semiotic'
 import { createChartToolbar } from '@carbon/echarts-toolbar/vanilla'
 
 // Type-drift guards: the theme package declares structural types so it needs no
 // `semiotic` dependency. These fail to compile if Semiotic's types diverge.
 type _ThemeMatchesSemiotic = CarbonSemioticTheme extends SemioticTheme ? true : never
-type _PropsMatchSemiotic = SemioticBarProps extends BarChartProps<BarRow> ? true : never
-const _typeChecks: [_ThemeMatchesSemiotic, _PropsMatchSemiotic] = [true, true]
+type _BarMatchesSemiotic = SemioticBarProps extends BarChartProps<BarRow> ? true : never
+type _GroupedMatchesSemiotic =
+  SemioticGroupedBarProps extends GroupedBarChartProps<BarRow> ? true : never
+type _StackedMatchesSemiotic =
+  SemioticStackedBarProps extends StackedBarChartProps<BarRow> ? true : never
+type _FloatingMatchesSemiotic =
+  SemioticFloatingBarProps extends StackedBarChartProps<FloatingBarRow> ? true : never
+const _typeChecks: [
+  _ThemeMatchesSemiotic,
+  _BarMatchesSemiotic,
+  _GroupedMatchesSemiotic,
+  _StackedMatchesSemiotic,
+  _FloatingMatchesSemiotic,
+] = [true, true, true, true, true]
 void _typeChecks
 
 export interface CarbonBarChartProps extends Omit<BarPresetOptions, 'themeKey'> {
@@ -29,52 +55,29 @@ export interface CarbonBarChartProps extends Omit<BarPresetOptions, 'themeKey'> 
 }
 
 /**
- * Convenience wrapper: Carbon-themed Semiotic `BarChart` + Carbon toolbar.
- * Adopters who want full control can instead compose `ThemeProvider`,
- * `createSemioticTheme`, `createBarProps` and `createChartToolbar` themselves.
+ * Convenience wrapper: Carbon-themed Semiotic bar chart + Carbon toolbar. `kind` picks
+ * `BarChart` (default), `GroupedBarChart` or `StackedBarChart`; `floating` draws `[base, end]`
+ * rows as a stacked bar with a transparent base. Adopters who want full control can instead
+ * compose `ThemeProvider`, `createSemioticTheme`, a `create*BarProps` preset and
+ * `createChartToolbar` themselves.
  */
 export function CarbonBarChart({
   data,
   theme = 'white',
   toolbar = true,
+  kind = 'simple',
+  floating,
   title,
-  xLabel,
-  yLabel,
-  horizontal,
-  yDomain,
-  thresholds,
-  valueFormatter,
-  description,
-  summary,
-  colors,
-  width,
-  height,
-  legendPosition,
-  legendInteraction,
+  ...presetOptions
 }: CarbonBarChartProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const semioticTheme = useMemo(() => createSemioticTheme(theme), [theme])
-  const props = useMemo(
-    () =>
-      createBarProps(data, {
-        title,
-        xLabel,
-        yLabel,
-        horizontal,
-        yDomain,
-        thresholds,
-        valueFormatter,
-        description,
-        summary,
-        colors,
-        width,
-        height,
-        legendPosition,
-        legendInteraction,
-        themeKey: theme,
-      }),
-    [
-      data,
+  const { xLabel, yLabel, horizontal, yDomain, thresholds, valueFormatter } = presetOptions
+  const { description, summary, colors, width, height, legendPosition } = presetOptions
+  const { legendInteraction, locale, truncateLabels, loading } = presetOptions
+
+  const chart = useMemo(() => {
+    const opts: BarPresetOptions = {
       title,
       xLabel,
       yLabel,
@@ -89,10 +92,40 @@ export function CarbonBarChart({
       height,
       legendPosition,
       legendInteraction,
-      theme,
-    ],
-  )
+      locale,
+      truncateLabels,
+      loading,
+      themeKey: theme,
+    }
+    if (floating) return { kind: 'floating' as const, props: createFloatingBarProps(data, opts) }
+    if (kind === 'grouped') return { kind, props: createGroupedBarProps(data, opts) }
+    if (kind === 'stacked') return { kind, props: createStackedBarProps(data, opts) }
+    return { kind: 'simple' as const, props: createBarProps(data, opts) }
+  }, [
+    data,
+    kind,
+    floating,
+    title,
+    xLabel,
+    yLabel,
+    horizontal,
+    yDomain,
+    thresholds,
+    valueFormatter,
+    description,
+    summary,
+    colors,
+    width,
+    height,
+    legendPosition,
+    legendInteraction,
+    locale,
+    truncateLabels,
+    loading,
+    theme,
+  ])
 
+  // The toolbar's table and exports use the flat Carbon rows, not the reshaped chart rows.
   useEffect(() => {
     const wrap = wrapRef.current
     if (!wrap || !toolbar) return
@@ -100,18 +133,21 @@ export function CarbonBarChart({
       wrap,
       {
         type: 'bar',
-        data: props.data,
+        data,
         backgroundColor: tokens[theme].background,
       },
       { title: title ?? 'Bar chart' },
     )
     return () => handle.destroy()
-  }, [props.data, title, toolbar, theme])
+  }, [data, title, toolbar, theme])
 
   return (
     <div ref={wrapRef} style={{ position: 'relative' }}>
       <ThemeProvider theme={semioticTheme}>
-        <BarChart {...props} />
+        {chart.kind === 'simple' && <BarChart {...chart.props} />}
+        {chart.kind === 'grouped' && <GroupedBarChart {...chart.props} />}
+        {chart.kind === 'stacked' && <StackedBarChart {...chart.props} />}
+        {chart.kind === 'floating' && <StackedBarChart {...chart.props} />}
       </ThemeProvider>
     </div>
   )

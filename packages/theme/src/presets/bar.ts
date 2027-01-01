@@ -21,7 +21,7 @@ const GRID = { top: 48, bottom: 56, left: 48, right: 24, containLabel: true } as
  * (12 px IBM Plex Sans), so the pixel value passed in `truncateLabels` is
  * converted to a character budget by dividing by 7.
  */
-function makeTruncateFormatter(maxPx: number): (value: string) => string {
+export function makeTruncateFormatter(maxPx: number): (value: string) => string {
   const maxChars = Math.max(8, Math.round(maxPx / 7))
   return (value: string) => {
     if (value.length <= maxChars) return value
@@ -91,6 +91,11 @@ export interface BarPresetOptions {
    * formatted using `Intl.DateTimeFormat` with the given locale.
    */
   locale?: string
+  /**
+   * Groups visible on load, like Carbon Charts `data.selectedGroups`. The other series start
+   * hidden and can be toggled from the legend. Applies to grouped and stacked bars.
+   */
+  selectedGroups?: string[]
 }
 
 /**
@@ -202,12 +207,15 @@ export function createBarOptions(
     series = groupNames.flatMap((name, gi) => {
       const rows = rowsByGroup.get(name)!
       const rowMap = new Map(rows.map((r) => [r.cat, r]))
+      // Simple floating bars (the category is the group) share one stack so each bar is centred
+      // on its label; with a separate key per group every bar would take its own sub-slot.
+      const stack = floatXField === 'group' ? 'float' : `float_${name}`
       return [
         // Invisible base — must not appear in legend
         {
           type: 'bar' as const,
           name: `__base_${name}`,
-          stack: `float_${name}`,
+          stack,
           data: cats.map((c) => ({ value: rowMap.get(c)?.base ?? 0, name: c })),
           itemStyle: { color: 'transparent' },
           legendHoverLink: false,
@@ -218,7 +226,7 @@ export function createBarOptions(
         {
           type: 'bar' as const,
           name,
-          stack: `float_${name}`,
+          stack,
           colorBy: 'series' as const,
           data: cats.map((c) => ({ value: rowMap.get(c)?.top ?? 0, name: c })),
           itemStyle: { color: colors[gi] },
@@ -384,7 +392,17 @@ export function createBarOptions(
         },
   )
 
-  const legend = { type: 'scroll' as const, bottom: 0 }
+  const legend = {
+    type: 'scroll' as const,
+    bottom: 0,
+    ...(opts.selectedGroups
+      ? {
+          selected: Object.fromEntries(
+            groups.map((g) => [g.name, opts.selectedGroups!.includes(g.name)]),
+          ),
+        }
+      : {}),
+  }
 
   // Value axis with optional domain clamp
   const valueAxis = {
