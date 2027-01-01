@@ -172,7 +172,8 @@ const cleanup = autoToolbar(wrap, echarts.getInstanceByDom, { title: 'My Chart' 
 /**
  * Semiotic is React-only, so there is a single template. `optionCode` is a variant file from
  * `data/semiotic/<chart>/` that exports `data` and `options`. The options pick the chart:
- * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush.
+ * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush. Area variants (typed
+ * `AreaPresetOptions`) use the area chart, or the stacked one when `stacked: true`.
  */
 export function makeSemioticReact(optionCode: string): string {
   // Variant files re-export their data from the site's shared dataset module. That path does not
@@ -181,11 +182,49 @@ export function makeSemioticReact(optionCode: string): string {
     /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
     '// The rows are listed in the "Chart data" tab.\nexport const data: ChartTabularData = []\n',
   )
-  const kind = /secondaryGroups/.test(optionCode)
-    ? { chart: 'MultiAxisLineChart', create: 'createMultiAxisLineProps', rows: 'data' }
-    : /zoomBar/.test(optionCode)
-      ? { chart: 'MinimapChart', create: 'createMinimapLineProps', rows: 'data' }
-      : { chart: 'LineChart', create: 'createLineProps', rows: 'props.data' }
+  const isArea = /AreaPresetOptions/.test(optionCode)
+  const isStacked = isArea && /stacked: true/.test(optionCode)
+  const hasDelta = isStacked && /deltaTooltip/.test(optionCode)
+  const kind = isArea
+    ? isStacked
+      ? {
+          chart: 'StackedAreaChart',
+          create: 'createStackedAreaProps',
+          rows: 'data',
+          type: 'stacked-area',
+        }
+      : /zoomBar/.test(optionCode)
+        ? { chart: 'MinimapChart', create: 'createMinimapAreaProps', rows: 'data', type: 'area' }
+        : { chart: 'AreaChart', create: 'createAreaProps', rows: 'data', type: 'area' }
+    : /secondaryGroups/.test(optionCode)
+      ? {
+          chart: 'MultiAxisLineChart',
+          create: 'createMultiAxisLineProps',
+          rows: 'data',
+          type: 'line',
+        }
+      : /zoomBar/.test(optionCode)
+        ? { chart: 'MinimapChart', create: 'createMinimapLineProps', rows: 'data', type: 'line' }
+        : { chart: 'LineChart', create: 'createLineProps', rows: 'props.data', type: 'line' }
+  // Stacked charts with `deltaTooltip`: a multi tooltip with the difference between the largest
+  // and smallest value at the hovered x.
+  const deltaTooltip = hasDelta
+    ? `
+  const tooltip = {
+    mode: 'multi' as const,
+    content: (d: Record<string, unknown>) => {
+      const series = (d.allSeries ?? []) as { group: string; value: number }[]
+      const values = series.map((s) => s.value)
+      return (
+        <div>
+          {series.map((s) => <div key={s.group}>{s.group}: {Math.round(s.value)}</div>)}
+          <div>{options.deltaTooltip}: {Math.round(Math.max(...values) - Math.min(...values))}</div>
+        </div>
+      )
+    },
+  }
+`
+    : ''
   return `import { useEffect, useMemo, useRef } from 'react'
 import { ${kind.chart} } from 'semiotic/${kind.chart === 'LineChart' ? 'line' : 'xy'}'
 import { ThemeProvider } from 'semiotic/themes/react'
@@ -198,7 +237,7 @@ import { createChartToolbar } from '@carbon/echarts-toolbar/vanilla'
 ${code}
 export function MyChart() {
   const wrapRef = useRef<HTMLDivElement>(null)
-  const props = useMemo(() => ${kind.create}(data, { ...options, themeKey: 'white' }), [])
+  const props = useMemo(() => ${kind.create}(data, { ...options, themeKey: 'white' }), [])${deltaTooltip}
 
   // ── Toolbar instantiation ────────────────────────────────────────────────
   useEffect(() => {
@@ -206,7 +245,7 @@ export function MyChart() {
     if (!wrap) return
     const toolbar = createChartToolbar(
       wrap,
-      { type: 'line', data: ${kind.rows}, backgroundColor: tokens.white.background },
+      { type: '${kind.type}', data: ${kind.rows}, backgroundColor: tokens.white.background },
       { title: 'My Chart' },
     )
     return () => toolbar.destroy()
@@ -215,7 +254,7 @@ export function MyChart() {
   return (
     <div ref={wrapRef} style={{ position: 'relative' }}>
       <ThemeProvider theme={createSemioticTheme('white')}>
-        <${kind.chart} {...props} />
+        <${kind.chart} {...props}${hasDelta ? ' tooltip={tooltip}' : ''} />
       </ThemeProvider>
     </div>
   )

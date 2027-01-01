@@ -1,0 +1,13 @@
+---
+title: Area chart — Semiotic
+---
+
+## Semiotic implementation notes
+
+Standard areas use `AreaChart`, stacked areas use `StackedAreaChart` and the zoom bar uses `MinimapChart`, all from `semiotic/xy`. Bounds map to the `band` prop, highlights to `x-band` annotations, the skeleton to `loading` and percentage areas to `normalize`.
+
+Differences from Carbon Charts:
+
+- Semiotic has no natural cubic spline, so the natural curve examples use `catmullRom`.
+- The always-on ruler tooltip has no equivalent; that example shows the standard tooltip on hover.
+- The zoom bar overview draws the value line only, and the stacked zoom bar cannot be drawn because `MinimapChart` does not stack areas.
