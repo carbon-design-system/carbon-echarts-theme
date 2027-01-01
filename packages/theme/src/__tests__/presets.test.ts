@@ -187,6 +187,23 @@ describe('createBarOptions', () => {
     expect((opt.title as { text: string }).text).toBe('My Chart')
   })
 
+  it('selectedGroups — only the listed groups start selected in the legend', () => {
+    const opt = createGroupedBarOptions(groupedBarData, { selectedGroups: ['Alpha'] })
+    const selected = (opt.legend as { selected?: Record<string, boolean> }).selected
+    const names = (opt.series as Array<{ name: string }>).map((s) => s.name)
+    expect(selected?.[names[0]]).toBe(true)
+    expect(names.filter((n) => selected?.[n] === false)).toHaveLength(names.length - 1)
+  })
+
+  it('floating — simple bars (no key) share one stack so they are centred', () => {
+    const opt = createFloatingBarOptions([
+      { group: 'A', value: [5, 20] },
+      { group: 'B', value: [10, 30] },
+    ])
+    const stacks = new Set((opt.series as Array<{ stack?: string }>).map((s) => s.stack))
+    expect(stacks.size).toBe(1)
+  })
+
   it('floating — emits 2x series per group (base + offset)', () => {
     const floatData: ChartTabularData = [
       { group: 'A', key: 'Jan', value: 20, base: 5 },

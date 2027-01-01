@@ -1,7 +1,22 @@
 export { createSemioticTheme, colorSchemeFor } from './theme'
 export type { CarbonSemioticTheme } from './theme'
-export { createBarProps } from './bar'
-export type { BarPresetOptions, BarRow, SemioticBarProps, SemioticThresholdDef } from './bar'
+export {
+  createBarProps,
+  createFloatingBarProps,
+  createGroupedBarProps,
+  createStackedBarProps,
+} from './bar'
+export type {
+  BarPresetOptions,
+  BarRow,
+  FloatingBarRow,
+  SemioticBarKind,
+  SemioticBarProps,
+  SemioticFloatingBarProps,
+  SemioticGroupedBarProps,
+  SemioticStackedBarProps,
+  SemioticThresholdDef,
+} from './bar'
 export {
   createLineProps,
   createMinimapLineProps,
