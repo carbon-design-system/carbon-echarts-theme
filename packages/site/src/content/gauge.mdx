@@ -1,6 +1,8 @@
 ---
-title: Gauge & Meter chart
+title: Gauge chart
 ---
+
+Gauge charts, also known as dial or speedometer charts, are visualizations used to represent a single value within a specific range, typically depicting it against a scale marked with different levels or categories. Resembling the dashboard of a vehicle, these charts feature a circular or semicircular layout, with an indicator pointing to the value being measured. The position of the indicator relative to the scale provides an immediate visual indication of whether the value falls within certain predefined ranges, such as low, medium, or high. Gauge charts are often employed in performance monitoring, goal tracking, and Key Performance Indicator (KPI) reporting, offering a quick and intuitive way to assess progress or status at a glance. However, they should be used judiciously, as they can sometimes oversimplify data and may not be suitable for displaying complex datasets.
 
 ## Usage
 
@@ -25,7 +27,3 @@ Use the **alert palette** to indicate status ranges: green (good), yellow (warni
 
 - Always include the numeric value as text, not just the arc position.
 - Color-code ranges must also have text labels.
-
-## ECharts implementation notes
-
-ECharts `gauge` series is highly configurable. The `createGaugeOptions` preset sets the arc track, pointer, and axis tick styling to match Carbon Charts. Meters are emulated using a narrow `gauge` with `startAngle: 180` and `endAngle: 0`.

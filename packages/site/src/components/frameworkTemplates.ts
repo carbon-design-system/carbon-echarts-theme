@@ -181,13 +181,39 @@ export function makeSemioticReact(optionCode: string): string {
     /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
     '// The rows are listed in the "Chart data" tab.\nexport const data: ChartTabularData = []\n',
   )
-  const kind = /secondaryGroups/.test(optionCode)
-    ? { chart: 'MultiAxisLineChart', create: 'createMultiAxisLineProps', rows: 'data' }
-    : /zoomBar/.test(optionCode)
-      ? { chart: 'MinimapChart', create: 'createMinimapLineProps', rows: 'data' }
-      : { chart: 'LineChart', create: 'createLineProps', rows: 'props.data' }
+  const kind = /SemioticGaugePresetOptions/.test(optionCode)
+    ? {
+        chart: 'GaugeChart',
+        subpath: 'ordinal',
+        create: 'createGaugeProps',
+        rows: 'data',
+        type: 'gauge',
+      }
+    : /secondaryGroups/.test(optionCode)
+      ? {
+          chart: 'MultiAxisLineChart',
+          subpath: 'xy',
+          create: 'createMultiAxisLineProps',
+          rows: 'data',
+          type: 'line',
+        }
+      : /zoomBar/.test(optionCode)
+        ? {
+            chart: 'MinimapChart',
+            subpath: 'xy',
+            create: 'createMinimapLineProps',
+            rows: 'data',
+            type: 'line',
+          }
+        : {
+            chart: 'LineChart',
+            subpath: 'line',
+            create: 'createLineProps',
+            rows: 'props.data',
+            type: 'line',
+          }
   return `import { useEffect, useMemo, useRef } from 'react'
-import { ${kind.chart} } from 'semiotic/${kind.chart === 'LineChart' ? 'line' : 'xy'}'
+import { ${kind.chart} } from 'semiotic/${kind.subpath}'
 import { ThemeProvider } from 'semiotic/themes/react'
 import { tokens, type ChartTabularData } from '@carbon/echarts-theme'
 import { ${kind.create}, createSemioticTheme } from '@carbon/echarts-theme/semiotic'
@@ -206,7 +232,7 @@ export function MyChart() {
     if (!wrap) return
     const toolbar = createChartToolbar(
       wrap,
-      { type: 'line', data: ${kind.rows}, backgroundColor: tokens.white.background },
+      { type: '${kind.type}', data: ${kind.rows}, backgroundColor: tokens.white.background },
       { title: 'My Chart' },
     )
     return () => toolbar.destroy()

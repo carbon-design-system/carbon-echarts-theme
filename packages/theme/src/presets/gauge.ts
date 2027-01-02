@@ -1,7 +1,6 @@
 import type { EChartsOption } from 'echarts'
 import { gray70 } from '@carbon/colors'
 import type { ChartTabularData } from './_transform'
-import { pickColors } from './_transform'
 import { alertColors } from '../palettes'
 
 // ── Gauge preset ──────────────────────────────────────────────────────────────
@@ -54,10 +53,11 @@ export function createGaugeOptions(
   const value = (data[0]?.value as number) ?? 0
   const label = data[0]?.group ?? ''
 
-  // Arc color: customColor > first categorical color.
+  // Arc color: customColor when provided; otherwise omit itemStyle so ECharts
+  // uses the active theme's first categorical color (light/dark aware).
   // Carbon Charts always uses the first categorical color for the arc; `status`
   // only affects the delta indicator (color + triangle icon), NOT the arc fill.
-  const arcColor = opts.customColor ?? pickColors(1)[0]
+  const progressItemStyle = opts.customColor ? { itemStyle: { color: opts.customColor } } : {}
 
   // Delta indicator color: maps status → alert color
   // (danger=red60, warning=orange40, success=green60)
@@ -106,7 +106,7 @@ export function createGaugeOptions(
         name: label,
         // Progress arc fills to the current value.
         // Width is in px — kept at 12 to match Carbon Charts' thin arc stroke.
-        progress: { show: true, width: 12, roundCap: false, itemStyle: { color: arcColor } },
+        progress: { show: true, width: 12, roundCap: false, ...progressItemStyle },
         // Track (background arc) must match progress width.
         axisLine: { roundCap: false, lineStyle: { width: 12 } },
         // Hide all speedometer decorations.

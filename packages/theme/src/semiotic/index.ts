@@ -21,3 +21,11 @@ export type {
 } from './line'
 export { createHeatmapProps } from './heatmap'
 export type { HeatmapPresetOptions, HeatmapRow, SemioticHeatmapProps } from './heatmap'
+export { createGaugeProps, extractGaugeValue, resolveGaugeDelta } from './gauge'
+export type {
+  GaugeDeltaReadout,
+  SemioticGaugePresetOptions,
+  SemioticGaugeProps,
+  SemioticGaugeStatus,
+  SemioticGaugeType,
+} from './gauge'

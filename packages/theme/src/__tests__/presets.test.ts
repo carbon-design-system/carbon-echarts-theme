@@ -713,6 +713,18 @@ describe('createGaugeOptions', () => {
     const s = opt.series as Array<{ data: Array<{ value: number }> }>
     expect(s[0]?.data[0]?.value).toBe(72)
   })
+
+  it('omits progress itemStyle color by default so the active theme palette applies', () => {
+    const opt = createGaugeOptions(gaugeData)
+    const s = opt.series as Array<{ progress?: { itemStyle?: { color?: string } } }>
+    expect(s[0]?.progress?.itemStyle).toBeUndefined()
+  })
+
+  it('sets progress itemStyle color when customColor is provided', () => {
+    const opt = createGaugeOptions(gaugeData, { customColor: '#ffd9be' })
+    const s = opt.series as Array<{ progress?: { itemStyle?: { color?: string } } }>
+    expect(s[0]?.progress?.itemStyle?.color).toBe('#ffd9be')
+  })
 })
 
 describe('createMeterOptions', () => {
