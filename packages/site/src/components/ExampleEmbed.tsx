@@ -4,6 +4,7 @@ import { CompareECharts } from './CompareECharts'
 import { CompareSemiotic } from './CompareSemiotic'
 import { CompareShell } from './CompareShell'
 import type { CarbonChartExample } from './CarbonChart'
+import { CarbonChoroplethMap } from '../semiotic/CarbonChoroplethMap'
 import { CarbonLineChart } from '../semiotic/CarbonLineChart'
 
 export type ExampleEngine = 'echarts' | 'semiotic'
@@ -101,7 +102,7 @@ function getVariantModule(
 }
 
 // Semiotic chart wrapper per example folder under data/semiotic.
-const semioticCharts = { line: CarbonLineChart } as const
+const semioticCharts = { choropleth: CarbonChoroplethMap, line: CarbonLineChart } as const
 
 export interface ExampleEmbedProps {
   title: string
@@ -130,6 +131,12 @@ export interface ExampleEmbedProps {
   unsupported?: string
   /** ECharts only: overlay the Carbon skeleton shimmer (Carbon Charts `data: { loading: true }`). */
   showLoading?: boolean
+  /**
+   * ECharts only: show the StackBlitz launchers. Default `true`. Turn off when the variant file
+   * cannot run on its own (for example the choropleth needs a registered map); the variant source
+   * is then shown in the code tabs instead.
+   */
+  stackblitz?: boolean
 }
 
 /**
@@ -148,14 +155,15 @@ export function ExampleEmbed({
   height,
   unsupported,
   showLoading,
+  stackblitz: showStackblitz = true,
 }: ExampleEmbedProps) {
   const optionCode = React.useMemo(
     () => resolveOptionCode(engine, example, variant),
     [engine, example, variant],
   )
   const stackblitz = React.useMemo(
-    () => (optionCode ? { title, optionSource: optionCode, height } : undefined),
-    [title, optionCode, height],
+    () => (optionCode && showStackblitz ? { title, optionSource: optionCode, height } : undefined),
+    [title, optionCode, height, showStackblitz],
   )
 
   if (unsupported) {
@@ -197,6 +205,7 @@ export function ExampleEmbed({
       title={title}
       echartsOption={echartsOption}
       stackblitz={stackblitz}
+      optionCode={showStackblitz ? undefined : optionCode}
       carbonExample={carbonExample}
       chartClass={chartClass}
       extended={extended}

@@ -175,6 +175,7 @@ const cleanup = autoToolbar(wrap, echarts.getInstanceByDom, { title: 'My Chart' 
  * `secondaryGroups` is a dual-axis chart, `zoomBar` adds the overview brush.
  */
 export function makeSemioticReact(optionCode: string): string {
+  if (/ChoroplethPresetOptions/.test(optionCode)) return makeSemioticChoroplethReact(optionCode)
   // Variant files re-export their data from the site's shared dataset module. That path does not
   // exist outside this site, so swap in a placeholder; the rows are in the "Chart data" tab.
   const code = optionCode.replace(
@@ -216,6 +217,60 @@ export function MyChart() {
     <div ref={wrapRef} style={{ position: 'relative' }}>
       <ThemeProvider theme={createSemioticTheme('white')}>
         <${kind.chart} {...props} />
+      </ThemeProvider>
+    </div>
+  )
+}`
+}
+
+/** Choropleth variant files (`data/semiotic/choropleth/`) export `data` and `options`, no `areas`. */
+function makeSemioticChoroplethReact(optionCode: string): string {
+  const code = optionCode.replace(
+    /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
+    '// The rows are listed in the "Chart data" tab.\nexport const data: ChoroplethRow[] = []\n',
+  )
+  return `import { useEffect, useMemo, useRef } from 'react'
+import { feature } from 'topojson-client'
+import { ChoroplethMap } from 'semiotic/geo'
+import { ThemeProvider } from 'semiotic/themes/react'
+import { tokens } from '@carbon/echarts-theme'
+import {
+  createChoroplethProps,
+  createSemioticTheme,
+  type ChoroplethRow,
+} from '@carbon/echarts-theme/semiotic'
+import { createChartToolbar } from '@carbon/echarts-toolbar/vanilla'
+import worldTopoJson from './world-110m.json'
+// Import once at your app entry point:
+// import '@carbon/echarts-toolbar/styles'
+
+// Map regions as GeoJSON features. \`name\` in the data is matched to their \`NAME\` property.
+const areas = feature(worldTopoJson, worldTopoJson.objects.countries).features
+
+${code}
+export function MyChart() {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const props = useMemo(
+    () => createChoroplethProps(data, { ...options, areas, themeKey: 'white' }),
+    [],
+  )
+
+  // ── Toolbar instantiation ────────────────────────────────────────────────
+  useEffect(() => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    const toolbar = createChartToolbar(
+      wrap,
+      { type: 'choropleth', data, backgroundColor: tokens.white.background },
+      { title: 'My Chart' },
+    )
+    return () => toolbar.destroy()
+  }, [])
+
+  return (
+    <div ref={wrapRef} style={{ position: 'relative' }}>
+      <ThemeProvider theme={createSemioticTheme('white')}>
+        <ChoroplethMap {...props} />
       </ThemeProvider>
     </div>
   )
