@@ -116,5 +116,16 @@ describe('themes', () => {
       expect(carbonWhite.sankey.label.color).toBe(carbonWhite.textStyle.color)
       expect(carbonG100.sankey.label.color).toBe(carbonG100.textStyle.color)
     })
+
+    it('all themes have gauge key with theme-aware detail and track colors', () => {
+      for (const t of themes) {
+        expect(t.gauge).toBeDefined()
+        expect(t.gauge.detail.color).toBe(t.textStyle.color)
+        expect(t.gauge.axisLine.lineStyle.color).toHaveLength(1)
+      }
+      expect(carbonWhite.gauge.axisLine.lineStyle.color[0][1]).not.toBe(
+        carbonG100.gauge.axisLine.lineStyle.color[0][1],
+      )
+    })
   })
 })

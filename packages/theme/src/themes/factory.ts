@@ -268,6 +268,15 @@ export function buildTheme(t: CarbonChartTokens, palettes: CarbonPalettes) {
       },
     },
 
+    gauge: {
+      axisLine: {
+        lineStyle: { color: [[1, t.borderSubtle01]] },
+      },
+      detail: {
+        color: t.textPrimary,
+      },
+    },
+
     // pictorialBar inherits 'bar' keys automatically — no override needed.
   } as const
 }

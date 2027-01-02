@@ -9,8 +9,12 @@ import {
   createHeatmapProps,
   createSemioticTheme,
   colorSchemeFor,
+  createGaugeProps,
+  extractGaugeValue,
+  resolveGaugeDelta,
 } from '../semiotic'
 import { pickColors } from '../index'
+import { alertColors } from '../palettes'
 import { tokens } from '../tokens'
 
 const data = [
@@ -344,5 +348,63 @@ describe('createHeatmapProps', () => {
   it('lets an explicit cellBorderColor win over themeKey', () => {
     const props = createHeatmapProps(heatmapData, { themeKey: 'g100', cellBorderColor: '#ff0000' })
     expect(props.cellBorderColor).toBe('#ff0000')
+  })
+})
+
+const gaugeData = [
+  { group: 'value', value: 42 },
+  { group: 'delta', value: -13.37 },
+]
+
+describe('createGaugeProps', () => {
+  it('extracts value and maps semi/full sweep angles in degrees', () => {
+    expect(extractGaugeValue(gaugeData)).toBe(42)
+    expect(createGaugeProps(gaugeData, { type: 'semi' }).sweep).toBe(180)
+    expect(createGaugeProps(gaugeData, { type: 'full' }).sweep).toBe(360)
+  })
+
+  it('uses first categorical colour by default and lets customColor override', () => {
+    expect(createGaugeProps(gaugeData).color).toBe(pickColors(1, 'light')[0])
+    expect(createGaugeProps(gaugeData, { themeKey: 'g90' }).color).toBe(pickColors(1, 'dark')[0])
+    expect(createGaugeProps(gaugeData, { customColor: '#ffd9be' }).color).toBe('#ffd9be')
+  })
+
+  it('sets clean progress-arc defaults and theme-aware track colour', () => {
+    const props = createGaugeProps(gaugeData, { unit: '%', themeKey: 'g100', height: 250 })
+    expect(props).toMatchObject({
+      value: 42,
+      min: 0,
+      max: 100,
+      showNeedle: false,
+      showScaleLabels: false,
+      fillZones: true,
+      backgroundColor: tokens.g100.borderSubtle01,
+      responsiveWidth: true,
+      height: 250,
+    })
+    expect(props.valueFormat(42)).toBe('42%')
+  })
+
+  it('omits responsiveWidth when an explicit width is provided', () => {
+    const props = createGaugeProps(gaugeData, { width: 320 })
+    expect(props.width).toBe(320)
+    expect(props.responsiveWidth).toBeUndefined()
+  })
+
+  it('resolves delta indicator from row or option with Carbon alert colours', () => {
+    expect(resolveGaugeDelta([{ group: 'value', value: 67 }])).toBeUndefined()
+    expect(resolveGaugeDelta(gaugeData, { status: 'danger', unit: '%' })).toEqual({
+      text: '13.37%',
+      triangle: '▼',
+      color: alertColors[0],
+    })
+    expect(resolveGaugeDelta(gaugeData, { status: 'warning', unit: '%' })?.color).toBe(
+      alertColors[1],
+    )
+    expect(resolveGaugeDelta(gaugeData, { delta: 4.5, status: 'success', unit: '%' })).toEqual({
+      text: '4.50%',
+      triangle: '▲',
+      color: alertColors[3],
+    })
   })
 })
