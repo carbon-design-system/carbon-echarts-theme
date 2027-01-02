@@ -181,37 +181,45 @@ export function makeSemioticReact(optionCode: string): string {
     /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
     '// The rows are listed in the "Chart data" tab.\nexport const data: ChartTabularData = []\n',
   )
-  const kind = /SemioticGaugePresetOptions/.test(optionCode)
+  const kind = /SemioticMeterPresetOptions/.test(optionCode)
     ? {
-        chart: 'GaugeChart',
+        chart: 'StackedBarChart',
         subpath: 'ordinal',
-        create: 'createGaugeProps',
+        create: 'createMeterProps',
         rows: 'data',
-        type: 'gauge',
+        type: 'meter',
       }
-    : /secondaryGroups/.test(optionCode)
+    : /SemioticGaugePresetOptions/.test(optionCode)
       ? {
-          chart: 'MultiAxisLineChart',
-          subpath: 'xy',
-          create: 'createMultiAxisLineProps',
+          chart: 'GaugeChart',
+          subpath: 'ordinal',
+          create: 'createGaugeProps',
           rows: 'data',
-          type: 'line',
+          type: 'gauge',
         }
-      : /zoomBar/.test(optionCode)
+      : /secondaryGroups/.test(optionCode)
         ? {
-            chart: 'MinimapChart',
+            chart: 'MultiAxisLineChart',
             subpath: 'xy',
-            create: 'createMinimapLineProps',
+            create: 'createMultiAxisLineProps',
             rows: 'data',
             type: 'line',
           }
-        : {
-            chart: 'LineChart',
-            subpath: 'line',
-            create: 'createLineProps',
-            rows: 'props.data',
-            type: 'line',
-          }
+        : /zoomBar/.test(optionCode)
+          ? {
+              chart: 'MinimapChart',
+              subpath: 'xy',
+              create: 'createMinimapLineProps',
+              rows: 'data',
+              type: 'line',
+            }
+          : {
+              chart: 'LineChart',
+              subpath: 'line',
+              create: 'createLineProps',
+              rows: 'props.data',
+              type: 'line',
+            }
   return `import { useEffect, useMemo, useRef } from 'react'
 import { ${kind.chart} } from 'semiotic/${kind.subpath}'
 import { ThemeProvider } from 'semiotic/themes/react'
