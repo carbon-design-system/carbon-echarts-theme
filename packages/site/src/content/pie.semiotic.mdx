@@ -1,0 +1,9 @@
+---
+title: Pie chart — Semiotic
+---
+
+## Semiotic implementation notes
+
+`createPieProps` sums the rows of each `group`, sorts the slices by value (largest first) and returns props for Semiotic's `PieChart`. Carbon's `pie.valueMapsTo` maps to the `valueMapsTo` option, and `data: { loading: true }` to `loading`. With no rows Semiotic shows its built-in empty state.
+
+Differences from Carbon Charts: a Semiotic pie is always centred in its container, so the "Pie (centered)" example looks the same as "Pie" and Carbon's left alignment has no equivalent. Slices have no outer percentage labels; the tooltip shows the group and its value. The loading state is Semiotic's shimmer bars, not Carbon's pie-shaped skeleton.
