@@ -1,6 +1,8 @@
 ---
-title: Donut & Pie chart
+title: Donut chart
 ---
+
+Donut charts are a type of circular statistical graphic, similar to pie charts, but with a central hole. They display data in a ring shape, where the arc length of each slice corresponds to the proportion of the whole it represents. The central area of the chart remains empty, allowing for additional information or annotations. Donut charts are often used to illustrate the breakdown of a whole into its constituent parts, making it easy to compare the relative sizes of different categories at a glance. They are popular for displaying data sets with a small number of categories and are commonly employed in business presentations, financial reports, and dashboards for their simplicity and visual appeal.
 
 ## Usage
 
@@ -31,7 +33,3 @@ Use the categorical palette. The first slice starts at the 12 o'clock position a
 - Always include a legend identifying each slice.
 - Provide exact values in tooltips.
 - Do not use pie charts where precise values matter.
-
-## ECharts implementation notes
-
-Donut charts use `radius: ['40%', '70%']`. The center displays the formatted total; passing `centerLabel` (e.g. `'Browsers'`) adds a sub-label below it. Both are rendered via a ghost series using ECharts rich text (`position: 'center'`). `createDonutOptions` handles all of this automatically.

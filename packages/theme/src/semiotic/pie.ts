@@ -69,7 +69,7 @@ export interface SemioticPieProps {
  * Sums the value of each group and sorts the slices largest first, as `createPieOptions` does.
  * Rows without a numeric value are dropped.
  */
-function toPieRows(data: ChartTabularData, valueMapsTo?: string): PieRow[] {
+export function toPieRows(data: ChartTabularData, valueMapsTo?: string): PieRow[] {
   const totals = new Map<string, number>()
   for (const d of data) {
     const raw = valueMapsTo ? d[valueMapsTo] : Array.isArray(d.value) ? d.value[1] : d.value

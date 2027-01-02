@@ -83,28 +83,24 @@ const donutSkeletonOptions: DonutChartOptions = {
 
 const noData: ChartTabularData = []
 
+export const donutExample: Example = { options: donutOptions, data: pieData, tags: ['test'] }
+export const donutCenteredExample: Example = {
+  options: donutCenteredOptions,
+  data: pieData,
+  tags: ['test'],
+}
+export const donutValueMapsToExample: Example = {
+  options: donutMapsToOptions,
+  data: pieDataMapsTo,
+  tags: ['test'],
+}
+export const donutEmptyStateExample: Example = { options: donutEmptyStateOptions, data: noData }
+export const donutSkeletonExample: Example = { options: donutSkeletonOptions, data: noData }
+
 export const examples: Example[] = [
-  {
-    options: donutOptions,
-    data: pieData,
-    tags: ['test'],
-  },
-  {
-    options: donutCenteredOptions,
-    data: pieData,
-    tags: ['test'],
-  },
-  {
-    options: donutMapsToOptions,
-    data: pieDataMapsTo,
-    tags: ['test'],
-  },
-  {
-    options: donutEmptyStateOptions,
-    data: noData,
-  },
-  {
-    options: donutSkeletonOptions,
-    data: noData,
-  },
+  donutExample,
+  donutCenteredExample,
+  donutValueMapsToExample,
+  donutEmptyStateExample,
+  donutSkeletonExample,
 ]

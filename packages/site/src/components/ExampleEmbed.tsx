@@ -4,6 +4,7 @@ import { CompareECharts } from './CompareECharts'
 import { CompareSemiotic } from './CompareSemiotic'
 import { CompareShell } from './CompareShell'
 import type { CarbonChartExample } from './CarbonChart'
+import { CarbonDonutChart } from '../semiotic/CarbonDonutChart'
 import { CarbonLineChart } from '../semiotic/CarbonLineChart'
 import { CarbonPieChart } from '../semiotic/CarbonPieChart'
 
@@ -102,7 +103,11 @@ function getVariantModule(
 }
 
 // Semiotic chart wrapper per example folder under data/semiotic.
-const semioticCharts = { line: CarbonLineChart, pie: CarbonPieChart } as const
+const semioticCharts = {
+  donut: CarbonDonutChart,
+  line: CarbonLineChart,
+  pie: CarbonPieChart,
+} as const
 
 export interface ExampleEmbedProps {
   title: string

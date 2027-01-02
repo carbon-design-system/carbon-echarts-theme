@@ -1,0 +1,7 @@
+---
+title: Donut chart — ECharts
+---
+
+## ECharts implementation notes
+
+Donut charts use `radius: ['40%', '70%']`. The center displays the formatted total; passing `centerLabel` (e.g. `'Browsers'`) adds a sub-label below it. Both are rendered via a ghost series using ECharts rich text (`position: 'center'`). `createDonutOptions` handles all of this automatically. Carbon's `donut.alignment` maps to the `alignment` option and `pie.valueMapsTo` to `valueMapsTo`. ECharts has no built-in empty state or skeleton, so those two examples show a centred message and the Carbon shimmer overlay.
