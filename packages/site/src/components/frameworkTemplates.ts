@@ -172,7 +172,7 @@ const cleanup = autoToolbar(wrap, echarts.getInstanceByDom, { title: 'My Chart' 
 /**
  * Semiotic is React-only, so there is a single template. `optionCode` is a variant file from
  * `data/semiotic/<chart>/` that exports `data` and `options`. The options pick the chart:
- * `PiePresetOptions` is a pie chart, `secondaryGroups` is a dual-axis line chart, `zoomBar`
+ * `DonutPresetOptions` is a donut chart, `PiePresetOptions` a pie chart, `secondaryGroups` is a dual-axis line chart, `zoomBar`
  * adds the overview brush.
  */
 export function makeSemioticReact(optionCode: string): string {
@@ -182,42 +182,52 @@ export function makeSemioticReact(optionCode: string): string {
     /^export \{[^}]*\} from '\.\.\/\.\.\/datasets\/[^']*'\n/m,
     '// The rows are listed in the "Chart data" tab.\nexport const data: ChartTabularData = []\n',
   )
-  const kind = /PiePresetOptions/.test(optionCode)
+  const kind = /DonutPresetOptions/.test(optionCode)
     ? {
-        chart: 'PieChart',
-        create: 'createPieProps',
+        chart: 'DonutChart',
+        create: 'createDonutProps',
         rows: 'props.data',
         subpath: 'ordinal',
-        type: 'pie',
+        type: 'donut',
+        centered: true,
       }
-    : /secondaryGroups/.test(optionCode)
+    : /PiePresetOptions/.test(optionCode)
       ? {
-          chart: 'MultiAxisLineChart',
-          create: 'createMultiAxisLineProps',
-          rows: 'data',
-          subpath: 'xy',
-          type: 'line',
+          chart: 'PieChart',
+          create: 'createPieProps',
+          rows: 'props.data',
+          subpath: 'ordinal',
+          type: 'pie',
         }
-      : /zoomBar/.test(optionCode)
+      : /secondaryGroups/.test(optionCode)
         ? {
-            chart: 'MinimapChart',
-            create: 'createMinimapLineProps',
+            chart: 'MultiAxisLineChart',
+            create: 'createMultiAxisLineProps',
             rows: 'data',
             subpath: 'xy',
             type: 'line',
           }
-        : {
-            chart: 'LineChart',
-            create: 'createLineProps',
-            rows: 'props.data',
-            subpath: 'line',
-            type: 'line',
-          }
+        : /zoomBar/.test(optionCode)
+          ? {
+              chart: 'MinimapChart',
+              create: 'createMinimapLineProps',
+              rows: 'data',
+              subpath: 'xy',
+              type: 'line',
+            }
+          : {
+              chart: 'LineChart',
+              create: 'createLineProps',
+              rows: 'props.data',
+              subpath: 'line',
+              type: 'line',
+            }
+  const donut = 'centered' in kind
   return `import { useEffect, useMemo, useRef } from 'react'
 import { ${kind.chart} } from 'semiotic/${kind.subpath}'
 import { ThemeProvider } from 'semiotic/themes/react'
 import { tokens, type ChartTabularData } from '@carbon/echarts-theme'
-import { ${kind.create}, createSemioticTheme } from '@carbon/echarts-theme/semiotic'
+import { ${kind.create}, ${donut ? 'donutCenterText, ' : ''}createSemioticTheme } from '@carbon/echarts-theme/semiotic'
 import { createChartToolbar } from '@carbon/echarts-toolbar/vanilla'
 // Import once at your app entry point:
 // import '@carbon/echarts-toolbar/styles'
@@ -226,7 +236,7 @@ ${code}
 export function MyChart() {
   const wrapRef = useRef<HTMLDivElement>(null)
   const props = useMemo(() => ${kind.create}(data, { ...options, themeKey: 'white' }), [])
-
+${donut ? '  const center = donutCenterText(props.data, options)\n' : ''}
   // ── Toolbar instantiation ────────────────────────────────────────────────
   useEffect(() => {
     const wrap = wrapRef.current
@@ -242,7 +252,25 @@ export function MyChart() {
   return (
     <div ref={wrapRef} style={{ position: 'relative' }}>
       <ThemeProvider theme={createSemioticTheme('white')}>
-        <${kind.chart} {...props} />
+${
+  donut
+    ? `        <DonutChart
+          {...props}
+          centerContent={
+            <g textAnchor="middle">
+              <text y={options.centerLabel ? 0 : 10} fontSize={28} fill={tokens.white.textPrimary}>
+                {center.total}
+              </text>
+              {center.label && (
+                <text y={20} fontSize={12} fill={tokens.white.textSecondary}>
+                  {center.label}
+                </text>
+              )}
+            </g>
+          }
+        />`
+    : `        <${kind.chart} {...props} />`
+}
       </ThemeProvider>
     </div>
   )

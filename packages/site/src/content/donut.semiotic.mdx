@@ -1,0 +1,9 @@
+---
+title: Donut chart — Semiotic
+---
+
+## Semiotic implementation notes
+
+`createDonutProps` returns the same props as `createPieProps` (slices summed by `group`, sorted largest first) plus `innerRadius` in pixels, for Semiotic's `DonutChart`. Semiotic sizes the hole in pixels, so when `height` is set the preset estimates Carbon's 3/4 hole from it and the legend position; pass `innerRadius` to override. Semiotic draws the hole content from a React node, so `donutCenterText` returns the formatted total and `centerLabel` and the wrapper renders them as SVG text. Carbon's `pie.valueMapsTo` maps to `valueMapsTo`, `donut.center.label` to `centerLabel`, `legend.position` to `legendPosition`, and `data: { loading: true }` to `loading`. With no rows Semiotic shows its built-in empty state.
+
+Differences from Carbon Charts: a Semiotic donut is always centred in its container, so Carbon's `donut.alignment` has no equivalent. Slices have no outer percentage labels. The empty state and loading state are Semiotic's own ("No data available" and shimmer bars), and the hole text is not drawn while there are no rows.
