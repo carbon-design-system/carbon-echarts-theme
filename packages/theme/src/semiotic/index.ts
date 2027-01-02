@@ -19,5 +19,7 @@ export type {
   SemioticMultiAxisLineProps,
   SemioticMultiAxisSeries,
 } from './line'
+export { createPieProps } from './pie'
+export type { PiePresetOptions, PieRow, SemioticPieProps } from './pie'
 export { createHeatmapProps } from './heatmap'
 export type { HeatmapPresetOptions, HeatmapRow, SemioticHeatmapProps } from './heatmap'

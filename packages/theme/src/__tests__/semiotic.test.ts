@@ -7,6 +7,7 @@ import {
   createStepLineProps,
   createTimeSeriesLineProps,
   createHeatmapProps,
+  createPieProps,
   createSemioticTheme,
   colorSchemeFor,
 } from '../semiotic'
@@ -344,5 +345,80 @@ describe('createHeatmapProps', () => {
   it('lets an explicit cellBorderColor win over themeKey', () => {
     const props = createHeatmapProps(heatmapData, { themeKey: 'g100', cellBorderColor: '#ff0000' })
     expect(props.cellBorderColor).toBe('#ff0000')
+  })
+})
+
+const pieData = [
+  { group: 'Small', value: 10 },
+  { group: 'Large', value: 70 },
+  { group: 'Large', value: 5 },
+  { group: 'Missing', value: null },
+  { group: 'Medium', value: 20 },
+]
+
+describe('createPieProps', () => {
+  it('sums each group, drops rows without a number and sorts largest first', () => {
+    const props = createPieProps(pieData)
+    expect(props.data).toEqual([
+      { group: 'Large', value: 75 },
+      { group: 'Medium', value: 20 },
+      { group: 'Small', value: 10 },
+    ])
+    expect(props.categoryAccessor).toBe('group')
+    expect(props.valueAccessor).toBe('value')
+  })
+
+  it('reads slice values from the valueMapsTo field', () => {
+    const props = createPieProps(
+      [
+        { group: 'A', value: 0, count: 3 },
+        { group: 'B', value: 0, count: 9 },
+      ],
+      { valueMapsTo: 'count' },
+    )
+    expect(props.data).toEqual([
+      { group: 'B', value: 9 },
+      { group: 'A', value: 3 },
+    ])
+  })
+
+  it('maps slices to the Carbon categorical palette in slice order', () => {
+    const props = createPieProps(pieData)
+    expect(Object.keys(props.colorScheme)).toEqual(['Large', 'Medium', 'Small'])
+    expect(Object.values(props.colorScheme)).toEqual(pickColors(3, 'light'))
+    const dark = createPieProps(pieData, { themeKey: 'g100' })
+    expect(Object.values(dark.colorScheme)).toEqual(pickColors(3, 'dark'))
+  })
+
+  it('applies per-group colour overrides', () => {
+    const props = createPieProps(pieData, { colors: { Large: '#ff0000' } })
+    expect(props.colorScheme.Large).toBe('#ff0000')
+    expect(props.colorScheme.Medium).toBe(pickColors(3, 'light')[1])
+  })
+
+  it('defaults to a responsive bottom legend and forwards loading, sizes and a11y text', () => {
+    const props = createPieProps(pieData)
+    expect(props.showLegend).toBe(true)
+    expect(props.legendPosition).toBe('bottom')
+    expect(props.responsiveWidth).toBe(true)
+    expect(props).not.toHaveProperty('loading')
+
+    const custom = createPieProps([], {
+      loading: true,
+      width: 300,
+      height: 400,
+      startAngle: 90,
+      description: 'Browser share',
+      summary: 'Summary',
+      valueFormatter: (v) => `${v}%`,
+    })
+    expect(custom.loading).toBe(true)
+    expect(custom.width).toBe(300)
+    expect(custom.height).toBe(400)
+    expect(custom).not.toHaveProperty('responsiveWidth')
+    expect(custom.startAngle).toBe(90)
+    expect(custom.description).toBe('Browser share')
+    expect(custom.summary).toBe('Summary')
+    expect(custom.valueFormat?.(5)).toBe('5%')
   })
 })
