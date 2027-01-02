@@ -1,0 +1,26 @@
+---
+title: Choropleth map — Semiotic
+---
+
+## Semiotic implementation notes
+
+Use `createChoroplethProps` from `@carbon/echarts-theme/semiotic` with Semiotic's `ChoroplethMap` (`semiotic/geo`). Pass the map regions as GeoJSON features in `areas`; the preset merges each `{ name, value }` row into the feature whose `NAME` property matches (`nameProperty` changes the property).
+
+```tsx
+import { feature } from 'topojson-client'
+import { ChoroplethMap } from 'semiotic/geo'
+import { createChoroplethProps } from '@carbon/echarts-theme/semiotic'
+
+const areas = feature(worldTopoJson, worldTopoJson.objects.countries).features
+const props = createChoroplethProps(data, { areas, pairing: 1, themeKey: 'white' })
+// <ChoroplethMap {...props} />
+```
+
+`pairing`, `colors`, `diverging`, `divergingPairing` and `colorDomainMin` / `colorDomainMax` mirror the ECharts preset and Carbon Charts' `color.pairing.option` and `color.gradient.colors`.
+
+**Known differences from Carbon Charts**
+
+- Semiotic's `colorScheme` only accepts a d3 scheme name, so the preset applies the Carbon ramp itself (`frameProps.areaStyle`) and replaces the gradient legend (`frameProps.legend`). The ramp is blended continuously between the palette stops, as in the ECharts tab. Carbon Charts quantizes the ramp into steps.
+- Regions without data are drawn in the Carbon `layerAccent01` token.
+- Like the ECharts preset, the map can be panned and zoomed (`roam`); Carbon Charts' choropleth cannot.
+- Semiotic's tooltip is its own dark tooltip, not Carbon's.

@@ -43,6 +43,18 @@ export const customColorsOptions: ChoroplethChartOptions = {
 
 export { data, missingData }
 
+export const choroplethGeoDataExample: Example = { options, data, tags: ['test'] }
+export const choroplethMissingDataExample: Example = {
+  options: missingDataOptions,
+  data: missingData,
+  tags: ['test'],
+}
+export const choroplethCustomColorsExample: Example = {
+  options: customColorsOptions,
+  data,
+  tags: ['test'],
+}
+
 export const examples: Example[] = [
   {
     options,

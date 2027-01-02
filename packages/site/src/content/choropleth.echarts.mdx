@@ -1,0 +1,34 @@
+---
+title: Choropleth map — ECharts
+---
+
+## Additional dependency
+
+Choropleth charts require geographic boundary data. The most compact format is **TopoJSON**, which encodes shared borders once rather than duplicating them across every feature. To convert TopoJSON to the GeoJSON that `echarts.registerMap()` expects, install `topojson-client` — only needed if you are rendering a choropleth:
+
+```
+npm install topojson-client
+```
+
+`topojson-client` is already a runtime dependency of `@carbon/charts` (it uses the same conversion internally), so if you have Carbon Charts installed it will already be present in your lock file.
+
+## ECharts implementation notes
+
+Use `createChoroplethOptions` from `@carbon/echarts-theme/presets`. It selects the correct Carbon palette internally — no hex values needed in your code:
+
+```js
+import * as echarts from 'echarts'
+import { feature } from 'topojson-client'
+import { createChoroplethOptions } from '@carbon/echarts-theme/presets'
+import worldTopoJson from './world-110m.json'
+
+// Register the map once at app startup
+echarts.registerMap('world', feature(worldTopoJson, worldTopoJson.objects.countries))
+
+// pairing: 1=purple (default), 2=blue, 3=cyan, 4=teal
+const option = createChoroplethOptions(data, { pairing: 1 })
+```
+
+The `pairing` option mirrors Carbon Charts' `color.pairing.option`. For a custom ramp pass `colors: [...]`, which mirrors `color.gradient.colors`. For a diverging scale pass `diverging: true` with `divergingPairing: 1` (red↔cyan) or `2` (purple↔teal).
+
+Under the hood the palette stops are passed to `visualMap.inRange.color`.

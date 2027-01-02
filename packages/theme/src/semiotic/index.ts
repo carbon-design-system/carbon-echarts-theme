@@ -21,3 +21,10 @@ export type {
 } from './line'
 export { createHeatmapProps } from './heatmap'
 export type { HeatmapPresetOptions, HeatmapRow, SemioticHeatmapProps } from './heatmap'
+export { createChoroplethProps } from './choropleth'
+export type {
+  ChoroplethPresetOptions,
+  ChoroplethRow,
+  SemioticChoroplethProps,
+  SemioticGeoFeature,
+} from './choropleth'

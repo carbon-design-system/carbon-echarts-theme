@@ -1,10 +1,4 @@
-export interface ChoroplethDatum {
-  name: string
-  id: string
-  value: number
-}
-
-export const choroplethData: ChoroplethDatum[] = [
+export const choroplethData = [
   { name: 'Fiji', id: 'FJI', value: 45 },
   { name: 'Tanzania', id: 'TZA', value: 71 },
   { name: 'W. Sahara', id: 'B28', value: 24 },
@@ -184,7 +178,7 @@ export const choroplethData: ChoroplethDatum[] = [
   { name: 'S. Sudan', id: 'SSD', value: 74 },
 ]
 
-export const choroplethMissingData: ChoroplethDatum[] = [
+export const choroplethMissingData = [
   { name: 'Fiji', id: 'FJI', value: 45 },
   { name: 'Tanzania', id: 'TZA', value: 71 },
   { name: 'W. Sahara', id: 'B28', value: 24 },
@@ -241,11 +235,8 @@ export const choroplethMissingData: ChoroplethDatum[] = [
   { name: 'Liberia', id: 'LBR', value: 55 },
   { name: 'Sierra Leone', id: 'SLE', value: 17 },
   { name: 'Burkina Faso', id: 'BFA', value: 41 },
-  { name: 'Central African Rep.', id: 'CAF', value: 46 },
-  { name: 'Congo', id: 'COG', value: 90 },
   { name: 'Gabon', id: 'GAB', value: 6 },
   { name: 'Eq. Guinea', id: 'GNQ', value: 83 },
-  { name: 'Zambia', id: 'ZMB', value: 46 },
   { name: 'Malawi', id: 'MWI', value: 70 },
   { name: 'Mozambique', id: 'MOZ', value: 89 },
   { name: 'eSwatini', id: 'SWZ', value: 57 },
@@ -254,7 +245,6 @@ export const choroplethMissingData: ChoroplethDatum[] = [
   { name: 'Israel', id: 'ISR', value: 40 },
   { name: 'Lebanon', id: 'LBN', value: 28 },
   { name: 'Madagascar', id: 'MDG', value: 13 },
-  { name: 'Palestine', id: 'PSX', value: 26 },
   { name: 'Gambia', id: 'GMB', value: 88 },
   { name: 'Tunisia', id: 'TUN', value: 94 },
   { name: 'Algeria', id: 'DZA', value: 95 },
@@ -281,9 +271,6 @@ export const choroplethMissingData: ChoroplethDatum[] = [
   { name: 'Afghanistan', id: 'AFG', value: 88 },
   { name: 'Tajikistan', id: 'TJK', value: 21 },
   { name: 'Kyrgyzstan', id: 'KGZ', value: 15 },
-  { name: 'Turkmenistan', id: 'TKM', value: 76 },
-  { name: 'Iran', id: 'IRN', value: 23 },
-  { name: 'Syria', id: 'SYR', value: 67 },
   { name: 'Armenia', id: 'ARM', value: 92 },
   { name: 'Sweden', id: 'SWE', value: 51 },
   { name: 'Belarus', id: 'BLR', value: 58 },
@@ -293,9 +280,6 @@ export const choroplethMissingData: ChoroplethDatum[] = [
   { name: 'Hungary', id: 'HUN', value: 100 },
   { name: 'Moldova', id: 'MDA', value: 88 },
   { name: 'Romania', id: 'ROU', value: 42 },
-  { name: 'Lithuania', id: 'LTU', value: 31 },
-  { name: 'Latvia', id: 'LVA', value: 27 },
-  { name: 'Estonia', id: 'EST', value: 82 },
   { name: 'Germany', id: 'DEU', value: 53 },
   { name: 'Bulgaria', id: 'BGR', value: 1 },
   { name: 'Greece', id: 'GRC', value: 1 },
@@ -351,5 +335,4 @@ export const choroplethMissingData: ChoroplethDatum[] = [
   { name: 'Montenegro', id: 'MNE', value: 89 },
   { name: 'Kosovo', id: 'SRB', value: 40 },
   { name: 'Trinidad and Tobago', id: 'TTO', value: 97 },
-  { name: 'S. Sudan', id: 'SSD', value: 74 },
 ]

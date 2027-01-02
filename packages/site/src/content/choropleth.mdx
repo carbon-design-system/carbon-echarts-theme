@@ -2,6 +2,8 @@
 title: Choropleth map
 ---
 
+Choropleth Charts are specialized maps that use variations in shading, coloring, or patterning within predefined areas to represent the magnitude of a statistical variable. This type of chart is particularly effective for visualizing geographic data distributions, allowing for easy comparisons across different regions or territories. Commonly used to represent variables such as population density, economic metrics, or election results, Choropleth Charts provide a clear visual distinction between different data intensities. They are invaluable in fields such as demographics, public policy, and epidemiology, where geographic patterns play a crucial role in data analysis. The intuitive nature of these charts makes complex data sets accessible and understandable, highlighting spatial relationships and trends that might not be as apparent in other forms of data representation. Choropleth Charts are a fundamental tool in the visualization toolkit for anyone looking to convey geographic data insights effectively.
+
 ## Usage
 
 Choropleth maps encode a quantitative variable as a color fill across geographic regions (countries, states, postal codes). They are effective for showing regional variation at a glance.
@@ -30,34 +32,3 @@ Carbon Charts does not hardcode hex values — it applies CSS classes (`fill-mon
 | `2`              | Blue    |
 | `3`              | Cyan    |
 | `4`              | Teal    |
-
-For ECharts, pass the equivalent hex stops to `visualMap.inRange.color`. The `SEQUENTIAL_RAMPS` object in the code examples below contains all four palettes sourced directly from Carbon Charts' `_color-palette.scss`.
-
-## Additional dependency
-
-Choropleth charts require geographic boundary data. The most compact format is **TopoJSON**, which encodes shared borders once rather than duplicating them across every feature. To convert TopoJSON to the GeoJSON that `echarts.registerMap()` expects, install `topojson-client` — only needed if you are rendering a choropleth:
-
-```
-npm install topojson-client
-```
-
-`topojson-client` is already a runtime dependency of `@carbon/charts` (it uses the same conversion internally), so if you have Carbon Charts installed it will already be present in your lock file.
-
-## ECharts implementation
-
-Use `createChoroplethOptions` from `@carbon/echarts-theme/presets`. It selects the correct Carbon palette internally — no hex values needed in your code:
-
-```js
-import * as echarts from 'echarts'
-import { feature } from 'topojson-client'
-import { createChoroplethOptions } from '@carbon/echarts-theme/presets'
-import worldTopoJson from './world-110m.json'
-
-// Register the map once at app startup
-echarts.registerMap('world', feature(worldTopoJson, worldTopoJson.objects.countries))
-
-// pairing: 1=purple (default), 2=blue, 3=cyan, 4=teal
-const option = createChoroplethOptions(data, { pairing: 1 })
-```
-
-The `pairing` option mirrors Carbon Charts' `color.pairing.option`. For a custom ramp pass `colors: [...]`, which mirrors `color.gradient.colors`. For a diverging scale pass `diverging: true` with `divergingPairing: 1` (red↔cyan) or `2` (purple↔teal).
