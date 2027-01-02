@@ -728,10 +728,21 @@ describe('createGaugeOptions', () => {
 })
 
 describe('createMeterOptions', () => {
-  it('simple meter — produces a bar series', () => {
+  it('simple meter — uses external label position without text border halo', () => {
     const opt = createMeterOptions([{ group: 'Progress', value: 60 }], { total: 100 })
-    const s = opt.series as Array<{ type: string }>
+    const s = opt.series as Array<{
+      type: string
+      label?: {
+        position?: [number, number] | string
+        textBorderWidth?: number
+        rich?: { bold?: { textBorderWidth?: number }; normal?: { textBorderWidth?: number } }
+      }
+    }>
     expect(s[0]?.type).toBe('bar')
+    expect(Array.isArray(s[0]?.label?.position)).toBe(true)
+    expect(s[0]?.label?.textBorderWidth).toBe(0)
+    expect(s[0]?.label?.rich?.bold?.textBorderWidth).toBe(0)
+    expect(s[0]?.label?.rich?.normal?.textBorderWidth).toBe(0)
   })
 
   it('proportional meter — produces stacked bar series', () => {
