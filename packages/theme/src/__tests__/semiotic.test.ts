@@ -7,10 +7,12 @@ import {
   createStepLineProps,
   createTimeSeriesLineProps,
   createHeatmapProps,
+  createChoroplethProps,
   createSemioticTheme,
   colorSchemeFor,
 } from '../semiotic'
-import { pickColors } from '../index'
+import type { SemioticGeoFeature } from '../semiotic'
+import { pickColors, sequentialPurple } from '../index'
 import { tokens } from '../tokens'
 
 const data = [
@@ -346,3 +348,78 @@ describe('createHeatmapProps', () => {
     expect(props.cellBorderColor).toBe('#ff0000')
   })
 })
+
+describe('createChoroplethProps', () => {
+  const feature = (name: string): SemioticGeoFeature => ({
+    type: 'Feature',
+    properties: { NAME: name },
+    geometry: null,
+  })
+  const areas = [feature('Canada'), feature('Brazil'), feature('Chad')]
+  const rows = [
+    { name: 'Canada', value: 0 },
+    { name: 'Brazil', value: 50 },
+  ]
+
+  it('merges row values into the matching features by NAME and leaves the rest untouched', () => {
+    const props = createChoroplethProps(rows, { areas })
+    expect(props.valueAccessor).toBe('value')
+    expect(props.areas.map((a) => a.properties?.value)).toEqual([0, 50, undefined])
+    expect(areas[0].properties).toEqual({ NAME: 'Canada' })
+  })
+
+  it('honours nameProperty', () => {
+    const custom: SemioticGeoFeature[] = [
+      { type: 'Feature', properties: { iso: 'Brazil' }, geometry: null },
+    ]
+    const props = createChoroplethProps(rows, { areas: custom, nameProperty: 'iso' })
+    expect(props.areas[0].properties?.value).toBe(50)
+  })
+
+  it('colours from the Carbon purple ramp end stops and draws no-data regions in layerAccent01', () => {
+    const props = createChoroplethProps(rows, { areas, themeKey: 'g100' })
+    const fills = props.areas.map((a) => props.frameProps.areaStyle(a).fill)
+    expect(fills[0]).toBe('rgb(' + hexRgb(sequentialPurple[0]) + ')')
+    expect(fills[1]).toBe('rgb(' + hexRgb(sequentialPurple[sequentialPurple.length - 1]) + ')')
+    expect(fills[2]).toBe(tokens.g100.layerAccent01)
+  })
+
+  it('lets explicit colors win over pairing and diverging', () => {
+    const props = createChoroplethProps(rows, {
+      areas,
+      colors: ['#000000', '#ffffff'],
+      pairing: 2,
+      diverging: true,
+    })
+    expect(props.frameProps.legend?.gradient.colorFn(-50)).toBe('rgb(0, 0, 0)')
+    expect(props.frameProps.legend?.gradient.colorFn(50)).toBe('rgb(255, 255, 255)')
+  })
+
+  it('centres a diverging scale at zero and lets the colour domain be overridden', () => {
+    const negative = [
+      { name: 'Canada', value: -10 },
+      { name: 'Brazil', value: 40 },
+    ]
+    expect(
+      createChoroplethProps(negative, { areas, diverging: true }).frameProps.legend?.gradient
+        .domain,
+    ).toEqual([-40, 40])
+    expect(
+      createChoroplethProps(rows, { areas, colorDomainMin: 0, colorDomainMax: 100 }).frameProps
+        .legend?.gradient.domain,
+    ).toEqual([0, 100])
+  })
+
+  it('omits the legend when showLegend is false and fills the container by default', () => {
+    const props = createChoroplethProps(rows, { areas, showLegend: false })
+    expect(props.showLegend).toBe(false)
+    expect(props.frameProps.legend).toBeUndefined()
+    expect(props.responsiveWidth).toBe(true)
+    expect(props.width).toBeUndefined()
+  })
+})
+
+function hexRgb(hex: string): string {
+  const n = parseInt(hex.slice(1), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(', ')
+}
