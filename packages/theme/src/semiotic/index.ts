@@ -21,5 +21,7 @@ export type {
 } from './line'
 export { createPieProps } from './pie'
 export type { PiePresetOptions, PieRow, SemioticPieProps } from './pie'
+export { createDonutProps, donutCenterText } from './donut'
+export type { DonutPresetOptions, SemioticDonutProps } from './donut'
 export { createHeatmapProps } from './heatmap'
 export type { HeatmapPresetOptions, HeatmapRow, SemioticHeatmapProps } from './heatmap'

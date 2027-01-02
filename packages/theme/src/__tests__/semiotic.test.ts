@@ -8,6 +8,8 @@ import {
   createTimeSeriesLineProps,
   createHeatmapProps,
   createPieProps,
+  createDonutProps,
+  donutCenterText,
   createSemioticTheme,
   colorSchemeFor,
 } from '../semiotic'
@@ -420,5 +422,41 @@ describe('createPieProps', () => {
     expect(custom.description).toBe('Browser share')
     expect(custom.summary).toBe('Summary')
     expect(custom.valueFormat?.(5)).toBe('5%')
+  })
+})
+
+describe('createDonutProps', () => {
+  it('returns the pie props for the same rows', () => {
+    expect(createDonutProps(pieData)).toEqual(createPieProps(pieData))
+  })
+
+  it('leaves innerRadius to Semiotic without a height or an explicit radius', () => {
+    expect(createDonutProps(pieData)).not.toHaveProperty('innerRadius')
+    expect(createDonutProps(pieData, { innerRadius: 90 }).innerRadius).toBe(90)
+  })
+
+  it("derives Carbon's 3/4 hole from the height", () => {
+    expect(createDonutProps(pieData, { height: 400, legendPosition: 'left' }).innerRadius).toBe(139)
+    expect(createDonutProps(pieData, { height: 400, showLegend: false }).innerRadius).toBe(139)
+    // A bottom legend (the default) takes vertical space, so the ring is smaller.
+    expect(createDonutProps(pieData, { height: 400 }).innerRadius).toBe(113)
+    expect(createDonutProps(pieData, { height: 400, innerRadius: 90 }).innerRadius).toBe(90)
+  })
+})
+
+describe('donutCenterText', () => {
+  it('formats the total of all slices and adds the centre label', () => {
+    expect(donutCenterText(pieData, { centerLabel: 'Browsers' })).toEqual({
+      total: '105',
+      label: 'Browsers',
+    })
+  })
+
+  it('omits the label when none is given and reads valueMapsTo', () => {
+    const rows = [
+      { group: 'A', value: 0, count: 1200 },
+      { group: 'B', value: 0, count: 34000 },
+    ]
+    expect(donutCenterText(rows, { valueMapsTo: 'count' })).toEqual({ total: '35,200' })
   })
 })
