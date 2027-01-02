@@ -1,0 +1,8 @@
+Semiotic renders gauges via `GaugeChart` (`semiotic/ordinal`) with `showNeedle: false`, `showScaleLabels: false`, and `fillZones: true` to match Carbon Charts' clean progress-arc appearance. Semicircular gauges use `sweep: 180` and circular gauges use `sweep: 360`.
+
+Known differences from Carbon Charts:
+
+- Carbon Charts renders a compact center readout with an inline delta triangle (`▼` / `▲`). Semiotic's default `centerContent` renders the value and optional `centerLabel` caption; the `CarbonGaugeChart` wrapper supplies a native SVG `<g>` via `centerContent` to match the lightweight IBM Plex Sans value and colored delta indicator.
+- For full-circle gauges (`sweep: 360`), Semiotic's `GaugeChart` computes `startAngleDeg = 180 + (360 - sweep) / 2`, so the arc starts at 6 o'clock (bottom) rather than 12 o'clock (top) as in Carbon Charts and ECharts.
+- In `data/carboncharts/gauge.ts`, the custom-color example uses `orange20` (`#ffd9be`); the upstream Carbon Charts docs bundle uses `#FFE5B4`. Both engines follow the repo's Carbon baseline (`orange20`).
+- Semiotic's `GaugeChart` accepts a single value and optional threshold zones rather than Carbon's flat `{ group: 'delta', value }` row; `createGaugeProps` extracts the `value` and `delta` rows automatically from the shared dataset.
