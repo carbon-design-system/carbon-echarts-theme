@@ -73,28 +73,24 @@ export const pieDataMapsTo: ChartTabularData = [
 
 const noData: ChartTabularData = []
 
+export const pieExample: Example = { options: pieOptions, data: pieData, tags: ['test'] }
+export const pieCenteredExample: Example = {
+  options: pieCenteredOptions,
+  data: pieData,
+  tags: ['test'],
+}
+export const pieValueMapsToExample: Example = {
+  options: pieMapToOptions,
+  data: pieDataMapsTo,
+  tags: ['test'],
+}
+export const pieEmptyStateExample: Example = { options: pieEmptyStateOptions, data: noData }
+export const pieSkeletonExample: Example = { options: pieSkeletonOptions, data: noData }
+
 export const examples: Example[] = [
-  {
-    options: pieOptions,
-    data: pieData,
-    tags: ['test'],
-  },
-  {
-    options: pieCenteredOptions,
-    data: pieData,
-    tags: ['test'],
-  },
-  {
-    options: pieMapToOptions,
-    data: pieDataMapsTo,
-    tags: ['test'],
-  },
-  {
-    options: pieEmptyStateOptions,
-    data: noData,
-  },
-  {
-    options: pieSkeletonOptions,
-    data: noData,
-  },
+  pieExample,
+  pieCenteredExample,
+  pieValueMapsToExample,
+  pieEmptyStateExample,
+  pieSkeletonExample,
 ]
