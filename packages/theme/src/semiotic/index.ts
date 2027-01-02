@@ -29,3 +29,12 @@ export type {
   SemioticGaugeStatus,
   SemioticGaugeType,
 } from './gauge'
+export { createMeterProps, METER_TRACK_GROUP, resolveMeterMeta } from './meter'
+export type {
+  MeterRow,
+  MeterSummaryMeta,
+  SemioticMeterPresetOptions,
+  SemioticMeterProps,
+  SemioticMeterStatus,
+  SemioticMeterStatusRange,
+} from './meter'

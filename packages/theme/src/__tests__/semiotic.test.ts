@@ -12,6 +12,9 @@ import {
   createGaugeProps,
   extractGaugeValue,
   resolveGaugeDelta,
+  createMeterProps,
+  METER_TRACK_GROUP,
+  resolveMeterMeta,
 } from '../semiotic'
 import { pickColors } from '../index'
 import { alertColors } from '../palettes'
@@ -406,5 +409,57 @@ describe('createGaugeProps', () => {
       triangle: '▲',
       color: alertColors[3],
     })
+  })
+})
+
+describe('createMeterProps', () => {
+  const meterData = [{ group: 'Dataset 1', value: 56 }]
+  const propData = [
+    { group: 'emails', value: 202 },
+    { group: 'photos', value: 654 },
+    { group: 'text messages', value: 723 },
+    { group: 'other', value: 120 },
+  ]
+
+  it('shapes a simple meter with status color and remainder track', () => {
+    const props = createMeterProps(meterData, {
+      total: 100,
+      themeKey: 'g100',
+      statusRanges: [
+        { range: [0, 50], status: 'success' },
+        { range: [50, 60], status: 'warning' },
+        { range: [60, 100], status: 'danger' },
+      ],
+    })
+    expect(props.data).toEqual([
+      { category: '', group: 'Dataset 1', value: 56 },
+      { category: '', group: METER_TRACK_GROUP, value: 44 },
+    ])
+    expect(props.colorScheme['Dataset 1']).toBe(alertColors[1])
+    expect(props.colorScheme[METER_TRACK_GROUP]).toBe(tokens.g100.borderSubtle01)
+    expect(props.valueExtent).toEqual([0, 100])
+    expect(props.orientation).toBe('horizontal')
+  })
+
+  it('lets barColor override matched status range color', () => {
+    const props = createMeterProps(meterData, {
+      total: 100,
+      barColor: '#9f1853',
+      statusRanges: [{ range: [0, 100], status: 'success' }],
+    })
+    expect(props.colorScheme['Dataset 1']).toBe('#9f1853')
+  })
+
+  it('shapes a proportional meter with N-optimised colours and track remainder', () => {
+    const props = createMeterProps(propData, { proportional: true, total: 2000 })
+    const palette = pickColors(4, 'light')
+    expect(props.data).toHaveLength(5)
+    expect(props.data[4]).toEqual({ category: '', group: METER_TRACK_GROUP, value: 301 })
+    expect(props.colorScheme.emails).toBe(palette[0])
+    expect(props.colorScheme.other).toBe(palette[3])
+    const meta = resolveMeterMeta(propData, { proportional: true, total: 2000, unit: 'GB' })
+    expect(meta.datasetsTotal).toBe(1699)
+    expect(meta.percentage).toBe(85)
+    expect(meta.legend).toHaveLength(4)
   })
 })

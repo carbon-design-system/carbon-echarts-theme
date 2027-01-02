@@ -337,19 +337,23 @@ export function createMeterOptions(
         ...(markLine ? { markLine } : {}),
         label: {
           show: true,
-          position: 'insideTopLeft' as const,
-          offset: [0, -(labelTextStyle.fontSize * 2)],
+          // Use explicit coordinates (not 'inside*') so ECharts never auto-flips the
+          // label text colour or adds a bar-coloured halo based on bar fill luminance.
+          position: [0, -(labelTextStyle.fontSize * 2)],
+          textBorderWidth: 0,
           formatter: `{bold|${group}}{normal|  ${pct}%}`,
           rich: {
             bold: {
               fontWeight: 600 as const,
               fontSize: labelTextStyle.fontSize,
+              textBorderWidth: 0,
               ...(opts.fontFamily ? { fontFamily: opts.fontFamily } : {}),
               ...(opts.color ? { color: opts.color } : {}),
             },
             normal: {
               fontWeight: 400 as const,
               fontSize: labelTextStyle.fontSize,
+              textBorderWidth: 0,
               ...(opts.fontFamily ? { fontFamily: opts.fontFamily } : {}),
               ...(opts.color ? { color: opts.color } : {}),
             },

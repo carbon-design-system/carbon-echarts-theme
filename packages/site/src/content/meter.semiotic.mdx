@@ -1,0 +1,7 @@
+Semiotic does not ship a dedicated `MeterChart` component, so meters are built with horizontal `StackedBarChart` (`semiotic/ordinal`) plus an explicit unfilled remainder track segment (`borderSubtle01`).
+
+Known differences from Carbon Charts:
+
+- Carbon Charts' inline peak marker and status indicator icon are rendered by the `CarbonMeterChart` wrapper around the Semiotic `StackedBarChart` frame so the bar stays pure SVG/Canvas and theme-aware across all four Carbon themes.
+- Status range bands behind the bar track are not rendered on Semiotic; the active status colours the bar fill (unless `barColor` overrides it) and the header status indicator.
+- On the truncated proportional meter, breakdown text truncates with CSS ellipsis and a native `title` tooltip.
